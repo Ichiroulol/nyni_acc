@@ -8,9 +8,11 @@ import {
   Compass,
   Home,
   MessageCircle,
+  PlusSquare,
   Search,
   Tag,
   Trash2,
+  User,
   Users,
   X,
 } from "lucide-react";
@@ -41,6 +43,7 @@ export function Shell({
 }) {
   const pathname = usePathname() || "/";
   const {
+    authUser,
     savedListingIds,
     savedDealIds,
     toggleSavedListing,
@@ -119,18 +122,39 @@ export function Shell({
             </nav>
           </div>
 
-          <button
-            type="button"
-            aria-label="Saved shortlist"
-            onClick={() => setShortlistOpen(true)}
-            className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
-          >
-            <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
-            <span>Saved</span>
-            <span className="tabular-nums rounded-full bg-[#EFECE6] px-2 py-1 font-mono text-xs font-semibold text-[#111827]">
-              {savedTotal}
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/host"
+              className="btn-tactile hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+            >
+              <PlusSquare className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+              <span>List home</span>
+            </Link>
+
+            <Link
+              href="/account"
+              aria-label="Account"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+            >
+              <User className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+              <span className="hidden sm:inline">
+                {authUser ? authUser.name.split(" ")[0] : "Account"}
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              aria-label="Saved shortlist"
+              onClick={() => setShortlistOpen(true)}
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+            >
+              <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+              <span>Saved</span>
+              <span className="tabular-nums rounded-full bg-[#EFECE6] px-2 py-1 font-mono text-xs font-semibold text-[#111827]">
+                {savedTotal}
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 

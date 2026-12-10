@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, MapPin, ShieldCheck, Train } from "lucide-react";
-import { LISTINGS } from "@/data/listings";
+import { dbRepo } from "@/db/repo";
 import { MediaTourGallery } from "@/components/media-tour-gallery";
 import { CostBreakdownCard } from "@/components/cost-breakdown-card";
+
+export const dynamic = "force-dynamic";
 
 export default async function ListingDetailPage({
   params,
@@ -11,7 +13,7 @@ export default async function ListingDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const listing = LISTINGS.find((item) => item.id === id);
+  const listing = await dbRepo.getListingById(id);
   if (!listing) {
     notFound();
   }

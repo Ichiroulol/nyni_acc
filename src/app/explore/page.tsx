@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LayoutGrid, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
 import { LISTINGS } from "@/data/listings";
 import { filterListings, formatAed } from "@/lib/domain";
-import type { DubaiArea, HousingType, ListingFilters } from "@/lib/types";
+import type { DubaiArea, HousingType, Listing, ListingFilters } from "@/lib/types";
 import { DUBAI_AREAS } from "@/lib/types";
 import { ListingCard } from "@/components/listing-card";
 import { UaeMapPanel } from "@/components/uae-map-panel";
@@ -37,10 +37,27 @@ function ExploreContent() {
     (searchParams.get("sort") as NonNullable<ListingFilters["sortBy"]>) || "recommended"
   );
 
+  const [allListings, setAllListings] = useState<Listing[]>(LISTINGS);
   const [viewMode, setViewMode] = useState<"split" | "grid">("split");
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [activeListingId, setActiveListingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof fetch !== "function") return;
+    let active = true;
+    void fetch("/api/listings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { listings?: Listing[] } | null) => {
+        if (active && data && Array.isArray(data.listings) && data.listings.length > 0) {
+          setAllListings(data.listings);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -94,7 +111,7 @@ function ExploreContent() {
     ]
   );
 
-  const results = useMemo(() => filterListings(LISTINGS, filters), [filters]);
+  const results = useMemo(() => filterListings(allListings, filters), [allListings, filters]);
 
   const activeChips: { label: string; clear: () => void }[] = [];
   if (query.trim()) activeChips.push({ label: `Search: ${query}`, clear: () => setQuery("") });

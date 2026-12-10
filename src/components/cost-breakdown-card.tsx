@@ -131,7 +131,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
     setCheckoutOpen(true);
   };
 
-  const handleConfirmAndPay = (event: React.FormEvent) => {
+  const handleConfirmAndPay = async (event: React.FormEvent) => {
     event.preventDefault();
     const errors: { name?: string; email?: string; phone?: string } = {};
     if (!guestName.trim()) errors.name = "Please enter your full name.";
@@ -147,9 +147,27 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
 
     setFormErrors({});
     setPaymentStatus("processing");
-    window.setTimeout(() => {
+
+    try {
+      await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          listingId: listing.id,
+          guestName,
+          guestEmail,
+          guestPhone,
+          checkIn,
+          checkOut,
+          guests,
+          cheques,
+        }),
+      });
+    } catch {
+      // Gateway unavailable or offline test environment; transition cleanly to failed state.
+    } finally {
       setPaymentStatus("failed");
-    }, 220);
+    }
   };
 
   const readyToReserve = Boolean(checkIn && checkOut);

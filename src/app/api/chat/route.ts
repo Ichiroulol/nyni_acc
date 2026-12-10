@@ -1,16 +1,23 @@
 import { NextResponse } from "next/server";
 import { chatBroker } from "@/lib/chat-broker";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  return NextResponse.json(chatBroker.getSnapshot());
+export async function GET(request?: Request) {
+  const since = request
+    ? new URL(request.url).searchParams.get("since")?.trim()
+    : undefined;
+  const snapshot = since
+    ? await chatBroker.getSnapshotSince(since)
+    : await chatBroker.getSnapshot();
+  return NextResponse.json(snapshot);
 }
 
 export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as {
-      action?: "send" | "react" | "typing" | "read" | "ensure";
+      action?: "send" | "react" | "typing" | "read" | "ensure" | "create_group";
       threadId?: string;
       senderId?: string;
       body?: string;
@@ -21,21 +28,31 @@ export async function POST(request: Request) {
       userId?: string;
       isTyping?: boolean;
       readerId?: string;
+      name?: string;
+      memberIds?: string[];
     };
 
     const action = payload.action ?? "send";
     const threadId = payload.threadId ?? "";
 
     if (action === "ensure") {
-      const thread = chatBroker.ensureThread(threadId);
+      const thread = await chatBroker.ensureThread(threadId);
       if (!thread) {
         return NextResponse.json({ error: "Thread not found" }, { status: 404 });
       }
       return NextResponse.json({ thread });
     }
 
+    if (action === "create_group") {
+      const thread = await chatBroker.createGroup({
+        name: payload.name ?? "",
+        memberIds: Array.isArray(payload.memberIds) ? payload.memberIds : [],
+      });
+      return NextResponse.json({ thread }, { status: 201 });
+    }
+
     if (action === "send") {
-      const message = chatBroker.sendMessage({
+      const message = await chatBroker.sendMessage({
         threadId,
         senderId: payload.senderId ?? "me",
         body: payload.body ?? "",
@@ -46,7 +63,7 @@ export async function POST(request: Request) {
     }
 
     if (action === "react") {
-      const reactions = chatBroker.toggleReaction({
+      const reactions = await chatBroker.toggleReaction({
         threadId,
         messageId: payload.messageId ?? "",
         emoji: payload.emoji ?? "❤️",
@@ -65,7 +82,7 @@ export async function POST(request: Request) {
     }
 
     if (action === "read") {
-      chatBroker.markRead({
+      await chatBroker.markRead({
         threadId,
         readerId: payload.readerId ?? "me",
       });

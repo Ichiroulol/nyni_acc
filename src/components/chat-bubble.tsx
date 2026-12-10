@@ -14,6 +14,7 @@ export function ChatBubble({
   isFirstInGroup,
   isLastInGroup,
   showReceipt,
+  showSenderName = false,
   senderInitials,
   senderTone,
   replyToMessage,
@@ -26,6 +27,7 @@ export function ChatBubble({
   isFirstInGroup: boolean;
   isLastInGroup: boolean;
   showReceipt: boolean;
+  showSenderName?: boolean;
   senderInitials: string;
   senderTone: string;
   replyToMessage?: ChatMessage;
@@ -56,6 +58,16 @@ export function ChatBubble({
       ).trueMonthlyAed
     : 0;
 
+  const resolvedTone = message.senderTone ?? senderTone;
+  const resolvedInitials = message.senderName
+    ? message.senderName
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase() ?? "")
+        .join("") || senderInitials
+    : senderInitials;
+
   return (
     <div
       className={`motion-bubble group flex flex-col ${isOwn ? "items-end" : "items-start"} ${
@@ -72,16 +84,21 @@ export function ChatBubble({
           <div className="w-7 shrink-0">
             {isLastInGroup && (
               <div
-                style={{ backgroundColor: senderTone }}
+                style={{ backgroundColor: resolvedTone }}
                 className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold text-white"
               >
-                {senderInitials}
+                {resolvedInitials}
               </div>
             )}
           </div>
         )}
 
         <div className="min-w-0 flex-1">
+          {!isOwn && showSenderName && isFirstInGroup && message.senderName && (
+            <span className="mb-1 block px-1 text-[11px] font-semibold text-[#525C68]">
+              {message.senderName}
+            </span>
+          )}
           {replyToMessage && (
             <div
               className={`mb-1 rounded-lg border-l-2 border-[#0B5D5D] bg-white px-3 py-1 text-xs text-[#374151] ${

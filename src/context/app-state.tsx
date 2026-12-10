@@ -1,7 +1,16 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { UserLifestyleProfile } from "@/lib/types";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import type { AuthUser, UserLifestyleProfile } from "@/lib/types";
 
 const STORAGE_KEY = "propsearch_uae_state_v1";
 
@@ -25,6 +34,8 @@ interface PersistedState {
 }
 
 interface AppStateContextValue extends PersistedState {
+  authUser: AuthUser | null;
+  refreshAuth: () => Promise<void>;
   toggleSavedListing: (id: string) => void;
   toggleSavedDeal: (id: string) => void;
   setUserProfile: (profile: UserLifestyleProfile) => void;
@@ -49,9 +60,44 @@ const INITIAL_PERSISTED: PersistedState = {
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [persisted, setPersisted] = useState<PersistedState>(INITIAL_PERSISTED);
   const [hydrated, setHydrated] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(2);
   const [isMobileThreadOpen, setMobileThreadOpen] = useState(false);
   const [isShortlistOpen, setShortlistOpen] = useState(false);
+  const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const refreshAuth = useCallback(async () => {
+    if (typeof fetch !== "function") return;
+    try {
+      const res = await fetch("/api/auth/me");
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        user?: AuthUser | null;
+        state?: {
+          savedListingIds?: string[];
+          savedDealIds?: string[];
+          lifestyleProfile?: UserLifestyleProfile | null;
+        } | null;
+      };
+      setAuthUser(data.user ?? null);
+      if (data.user && data.state) {
+        setPersisted((prev) => ({
+          ...prev,
+          savedListingIds: Array.isArray(data.state?.savedListingIds)
+            ? data.state.savedListingIds
+            : prev.savedListingIds,
+          savedDealIds: Array.isArray(data.state?.savedDealIds)
+            ? data.state.savedDealIds
+            : prev.savedDealIds,
+          userProfile: data.state?.lifestyleProfile
+            ? { ...DEFAULT_USER_PROFILE, ...data.state.lifestyleProfile }
+            : prev.userProfile,
+        }));
+      }
+    } catch {
+      // Ignore offline/test fetch failures.
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -78,7 +124,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     } finally {
       setHydrated(true);
     }
-  }, []);
+    void refreshAuth();
+  }, [refreshAuth]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -87,11 +134,30 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage quota errors in private mode.
     }
-  }, [persisted, hydrated]);
+    if (authUser && typeof fetch === "function") {
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = setTimeout(() => {
+        void fetch("/api/account/state", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            savedListingIds: persisted.savedListingIds,
+            savedDealIds: persisted.savedDealIds,
+            lifestyleProfile: persisted.userProfile,
+          }),
+        }).catch(() => {});
+      }, 300);
+    }
+    return () => {
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+    };
+  }, [persisted, hydrated, authUser]);
 
   const value = useMemo<AppStateContextValue>(
     () => ({
       ...persisted,
+      authUser,
+      refreshAuth,
       toggleSavedListing: (id: string) =>
         setPersisted((prev) => ({
           ...prev,
@@ -122,7 +188,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       isShortlistOpen,
       setShortlistOpen,
     }),
-    [persisted, unreadMessagesCount, isMobileThreadOpen, isShortlistOpen]
+    [persisted, authUser, refreshAuth, unreadMessagesCount, isMobileThreadOpen, isShortlistOpen]
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

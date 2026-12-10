@@ -5,10 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Building2,
+  Check,
   Info,
+  MessageSquarePlus,
   Search,
   Send,
   UserCheck,
+  Users,
   X,
 } from "lucide-react";
 import { LISTINGS } from "@/data/listings";
@@ -29,7 +32,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     initialThreadId &&
     (INITIAL_THREADS.some((t) => t.id === initialThreadId) ||
       initialThreadId.startsWith("roommate-") ||
-      initialThreadId.startsWith("landlord-"))
+      initialThreadId.startsWith("landlord-") ||
+      initialThreadId.startsWith("group-"))
       ? initialThreadId
       : INITIAL_THREADS[0]?.id ?? "";
 
@@ -38,12 +42,22 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     Boolean(initialThreadId && validInitial === initialThreadId)
   );
   const [inboxQuery, setInboxQuery] = useState("");
-  const [inboxFilter, setInboxFilter] = useState<"all" | "roommate" | "landlord">("all");
+  const [inboxFilter, setInboxFilter] = useState<
+    "all" | "group" | "roommate" | "landlord"
+  >("all");
   const [infoOpen, setInfoOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
 
-  // Acting identity allows live 2-way real-time testing across tabs or on 1 screen
-  const [actingAs, setActingAs] = useState<"me" | "partner">("me");
+  // New chat / group modal state
+  const [newChatOpen, setNewChatOpen] = useState(false);
+  const [newChatMode, setNewChatMode] = useState<"dm" | "group">("dm");
+  const [groupName, setGroupName] = useState("");
+  const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);
+  const [newChatError, setNewChatError] = useState("");
+  const [newChatSubmitting, setNewChatSubmitting] = useState(false);
+
+  // Acting identity allows live multi-person real-time testing across tabs or on 1 screen
+  const [actingAsId, setActingAsId] = useState<string>("me");
   const [autoReplyDemo, setAutoReplyDemo] = useState(true);
 
   const [composerText, setComposerText] = useState("");
@@ -53,6 +67,9 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
+  const lastSyncedAtRef = useRef<string>(
+    INITIAL_MESSAGES[INITIAL_MESSAGES.length - 1]?.createdAt ?? new Date(0).toISOString()
+  );
 
   useEffect(() => {
     setMobileThreadOpen(mobileShowThread);
@@ -80,6 +97,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
         if (mounted && Array.isArray(data.threads) && Array.isArray(data.messages)) {
           setThreads(data.threads);
           setMessages(data.messages);
+          const latestMsg = data.messages[data.messages.length - 1];
+          if (latestMsg?.createdAt) {
+            lastSyncedAtRef.current = latestMsg.createdAt;
+          }
           if (initialThreadId && !data.threads.some((t) => t.id === initialThreadId)) {
             setActiveThreadId(data.threads[0]?.id ?? "");
             setMobileShowThread(false);
@@ -97,6 +118,9 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   const applyRealtimeEvent = (event: ChatRealtimeEvent) => {
     if (event.type === "message") {
+      if (event.message.createdAt > lastSyncedAtRef.current) {
+        lastSyncedAtRef.current = event.message.createdAt;
+      }
       setMessages((prev) =>
         prev.some((m) => m.id === event.message.id) ? prev : [...prev, event.message]
       );
@@ -171,6 +195,65 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     };
   }, [activeThreadId]);
 
+  // Visibility-aware 2500ms delta sync poll for cross-device serverless parity
+  useEffect(() => {
+    const isVitest =
+      typeof process !== "undefined" && Boolean(process.env?.VITEST);
+    if (isVitest) return;
+
+    const pollDelta = async () => {
+      if (
+        typeof document !== "undefined" &&
+        document.visibilityState !== "visible"
+      ) {
+        return;
+      }
+      try {
+        const since = lastSyncedAtRef.current;
+        const res = await fetch(
+          `/api/chat?since=${encodeURIComponent(since)}`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          threads?: ChatThread[];
+          messages?: ChatMessage[];
+        };
+        if (Array.isArray(data.threads)) {
+          setThreads(data.threads);
+        }
+        if (Array.isArray(data.messages) && data.messages.length > 0) {
+          const newest = data.messages[data.messages.length - 1];
+          if (newest?.createdAt && newest.createdAt > lastSyncedAtRef.current) {
+            lastSyncedAtRef.current = newest.createdAt;
+          }
+          setMessages((prev) => {
+            const existingIds = new Set(prev.map((m) => m.id));
+            const fresh = data.messages!.filter((m) => !existingIds.has(m.id));
+            return fresh.length > 0 ? [...prev, ...fresh] : prev;
+          });
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    const interval = window.setInterval(() => {
+      void pollDelta();
+    }, 2500);
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void pollDelta();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
   useEffect(() => {
     const totalUnread = threads.reduce((sum, t) => sum + t.unreadCount, 0);
     setUnreadMessagesCount(totalUnread);
@@ -185,8 +268,29 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     [threads, activeThreadId]
   );
 
-  const currentActorId =
-    actingAs === "me" ? "me" : activeThread?.participantId ?? "partner";
+  const availableActors = useMemo(() => {
+    if (!activeThread) return [{ id: "me", label: "You" }];
+    if (activeThread.kind === "group" && activeThread.members?.length) {
+      return activeThread.members.map((m) => ({
+        id: m.id,
+        label: m.id === "me" ? "You" : m.name.split(" ")[0],
+      }));
+    }
+    return [
+      { id: "me", label: "You" },
+      { id: activeThread.participantId, label: "Partner" },
+    ];
+  }, [activeThread]);
+
+  const currentActor =
+    availableActors.find((a) => a.id === actingAsId) ?? availableActors[0];
+  const currentActorId = currentActor?.id ?? "me";
+
+  const cycleActingAs = () => {
+    const idx = availableActors.findIndex((a) => a.id === currentActorId);
+    const next = availableActors[(idx + 1) % availableActors.length];
+    if (next) setActingAsId(next.id);
+  };
 
   const activeMessages = useMemo(
     () => messages.filter((m) => m.threadId === activeThread?.id),
@@ -264,17 +368,22 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
     // Optional instant single-tab demo partner reply
     if (autoReplyDemo && currentActorId === "me") {
+      const responderId =
+        activeThread.kind === "group"
+          ? activeThread.members?.find((m) => m.id !== "me")?.id ??
+            activeThread.participantId
+          : activeThread.participantId;
       broadcastLocal({
         type: "typing",
         threadId: activeThread.id,
-        userId: activeThread.participantId,
+        userId: responderId,
         isTyping: true,
       });
       window.setTimeout(async () => {
         broadcastLocal({
           type: "typing",
           threadId: activeThread.id,
-          userId: activeThread.participantId,
+          userId: responderId,
           isTyping: false,
         });
         const replyBody = sharedListingId
@@ -286,7 +395,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
           body: JSON.stringify({
             action: "send",
             threadId: activeThread.id,
-            senderId: activeThread.participantId,
+            senderId: responderId,
             body: replyBody,
           }),
         });
@@ -354,6 +463,85 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     ? LISTINGS.find((l) => l.id === activeThread.listingId)
     : undefined;
 
+  const openNewChatModal = () => {
+    setNewChatError("");
+    setGroupName("");
+    setSelectedMemberIds([]);
+    setNewChatMode("dm");
+    setNewChatOpen(true);
+  };
+
+  const toggleMemberSelection = (memberId: string) => {
+    setSelectedMemberIds((prev) =>
+      prev.includes(memberId)
+        ? prev.filter((id) => id !== memberId)
+        : [...prev, memberId]
+    );
+    if (newChatError) setNewChatError("");
+  };
+
+  const handleStartDm = async (threadId: string) => {
+    setNewChatSubmitting(true);
+    setNewChatError("");
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "ensure", threadId }),
+      });
+      if (!res.ok) {
+        const err = (await res.json()) as { error?: string };
+        setNewChatError(err.error ?? "Unable to open conversation.");
+        return;
+      }
+      const { thread } = (await res.json()) as { thread: ChatThread };
+      setThreads((prev) =>
+        prev.some((t) => t.id === thread.id) ? prev : [thread, ...prev]
+      );
+      setNewChatOpen(false);
+      await selectThread(thread.id);
+    } finally {
+      setNewChatSubmitting(false);
+    }
+  };
+
+  const handleCreateGroup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!groupName.trim()) {
+      setNewChatError("Please enter a group name.");
+      return;
+    }
+    if (selectedMemberIds.length < 2) {
+      setNewChatError("Select at least 2 roommates to create a group chat.");
+      return;
+    }
+    setNewChatSubmitting(true);
+    setNewChatError("");
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "create_group",
+          name: groupName.trim(),
+          memberIds: selectedMemberIds,
+        }),
+      });
+      if (!res.ok) {
+        const err = (await res.json()) as { error?: string };
+        setNewChatError(err.error ?? "Unable to create group chat.");
+        return;
+      }
+      const { thread } = (await res.json()) as { thread: ChatThread };
+      setThreads((prev) => [thread, ...prev]);
+      setNewChatOpen(false);
+      setInboxFilter("all");
+      await selectThread(thread.id);
+    } finally {
+      setNewChatSubmitting(false);
+    }
+  };
+
   return (
     <div
       className={`${
@@ -369,14 +557,25 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
         <div className="border-b border-[#E5E0D8] p-4">
           <div className="flex items-center justify-between gap-2">
             <h1 className="text-lg font-bold text-[#14191F]">Messages</h1>
-            <button
-              type="button"
-              onClick={() => setActingAs((a) => (a === "me" ? "partner" : "me"))}
-              className="btn-tactile rounded-full border border-[#BDB7AC] bg-[#F7F6F2] px-3 py-1 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
-              title="Switch demo sender for live two-way testing"
-            >
-              Acting as: {actingAs === "me" ? "You" : "Partner"}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openNewChatModal}
+                aria-label="New chat"
+                className="btn-tactile inline-flex h-11 items-center gap-1 rounded-full bg-[#0F5C5C] px-3 text-xs font-semibold text-white hover:bg-[#0B4747]"
+              >
+                <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+                <span>New chat</span>
+              </button>
+              <button
+                type="button"
+                onClick={cycleActingAs}
+                className="btn-tactile h-11 rounded-full border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
+                title="Switch demo sender for live multi-person testing"
+              >
+                Acting as: {currentActor?.label ?? "You"}
+              </button>
+            </div>
           </div>
 
           <div className="relative mt-3">
@@ -394,10 +593,11 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             />
           </div>
 
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             {(
               [
                 { id: "all", label: "All" },
+                { id: "group", label: "Groups" },
                 { id: "roommate", label: "Roommates" },
                 { id: "landlord", label: "Landlords" },
               ] as const
@@ -406,7 +606,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 key={tab.id}
                 type="button"
                 onClick={() => setInboxFilter(tab.id)}
-                className={`btn-tactile rounded-full px-3 py-1 text-xs font-semibold ${
+                className={`btn-tactile rounded-full px-3 py-2 text-xs font-semibold ${
                   inboxFilter === tab.id
                     ? "bg-[#14191F] text-white"
                     : "bg-[#FAF8F5] text-[#4A525D] hover:text-[#14191F]"
@@ -518,12 +718,26 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 </div>
 
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-[#14191F]">
-                    {activeThread.participantName}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <p className="truncate text-sm font-bold text-[#14191F]">
+                      {activeThread.participantName}
+                    </p>
+                    {activeThread.kind === "group" && activeThread.members && (
+                      <span className="shrink-0 rounded-full bg-[#E6F2F2] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
+                        {activeThread.members.length} members
+                      </span>
+                    )}
+                  </div>
                   <p className="truncate text-xs text-[#6E7781]">
-                    {activeThread.activeNow ? "Active now" : activeThread.lastActiveText} ·{" "}
-                    {activeThread.participantSubtitle}
+                    {activeThread.kind === "group" && activeThread.members
+                      ? `${activeThread.members
+                          .map((m) => (m.id === "me" ? "You" : m.name.split(" ")[0]))
+                          .join(", ")} · ${activeThread.participantSubtitle}`
+                      : `${
+                          activeThread.activeNow
+                            ? "Active now"
+                            : activeThread.lastActiveText
+                        } · ${activeThread.participantSubtitle}`}
                   </p>
                 </div>
               </div>
@@ -594,6 +808,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     ? LISTINGS.find((l) => l.id === msg.sharedListingId)
                     : undefined;
 
+                  const senderMember = activeThread.members?.find(
+                    (m) => m.id === msg.senderId
+                  );
+
                   return (
                     <ChatBubble
                       key={msg.id}
@@ -602,8 +820,13 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       isFirstInGroup={!sameAsPrev}
                       isLastInGroup={!sameAsNext}
                       showReceipt={isLastOwn}
-                      senderInitials={activeThread.avatarInitials}
-                      senderTone={activeThread.avatarTone}
+                      showSenderName={activeThread.kind === "group"}
+                      senderInitials={
+                        senderMember?.avatarInitials ?? activeThread.avatarInitials
+                      }
+                      senderTone={
+                        senderMember?.avatarTone ?? activeThread.avatarTone
+                      }
                       replyToMessage={replyMsg}
                       sharedListing={sharedListing}
                       onReply={(m) => setReplyingTo(m)}
@@ -793,6 +1016,30 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             </div>
           )}
 
+          {activeThread.kind === "group" && activeThread.members && (
+            <div className="mt-5 border-t border-[#E5E0D8] pt-4">
+              <p className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
+                <Users className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+                <span>Group Members ({activeThread.members.length})</span>
+              </p>
+              <ul className="mt-3 space-y-2">
+                {activeThread.members.map((member) => (
+                  <li key={member.id} className="flex items-center gap-3">
+                    <div
+                      style={{ backgroundColor: member.avatarTone }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+                    >
+                      {member.avatarInitials}
+                    </div>
+                    <span className="truncate text-xs font-medium text-[#14191F]">
+                      {member.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {linkedListing && (
             <div className="mt-5 border-t border-[#E5E0D8] pt-4">
               <p className="text-xs font-semibold text-[#6E7781]">Property Inquiry</p>
@@ -806,6 +1053,227 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             </div>
           )}
         </aside>
+      )}
+
+      {/* New Chat / Group Modal */}
+      {newChatOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Start a new chat"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        >
+          <div className="w-full max-w-lg rounded-2xl border border-[#E5E0D8] bg-white p-5 shadow-flat-card">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-bold text-[#14191F]">New conversation</h2>
+              <button
+                type="button"
+                aria-label="Close new chat modal"
+                onClick={() => setNewChatOpen(false)}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#525C68] hover:bg-[#FAF8F5] hover:text-[#14191F]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setNewChatMode("dm");
+                  setNewChatError("");
+                }}
+                className={`btn-tactile h-11 flex-1 rounded-full px-4 text-xs font-semibold ${
+                  newChatMode === "dm"
+                    ? "bg-[#14191F] text-white"
+                    : "border border-[#E5E0D8] bg-[#FAF8F5] text-[#4A525D]"
+                }`}
+              >
+                1:1 Direct Message
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setNewChatMode("group");
+                  setNewChatError("");
+                }}
+                className={`btn-tactile h-11 flex-1 rounded-full px-4 text-xs font-semibold ${
+                  newChatMode === "group"
+                    ? "bg-[#14191F] text-white"
+                    : "border border-[#E5E0D8] bg-[#FAF8F5] text-[#4A525D]"
+                }`}
+              >
+                New Group Chat
+              </button>
+            </div>
+
+            {newChatMode === "dm" ? (
+              <div className="mt-4 max-h-80 space-y-4 overflow-y-auto overscroll-contain pr-1">
+                <div>
+                  <p className="mb-2 text-xs font-semibold text-[#525C68]">
+                    Verified Dubai Roommates
+                  </p>
+                  <div className="space-y-2">
+                    {ROOMMATES.map((rm) => (
+                      <button
+                        key={rm.id}
+                        type="button"
+                        disabled={newChatSubmitting}
+                        onClick={() => void handleStartDm(`roommate-${rm.id}`)}
+                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3 text-left hover:border-[#0B5D5D]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div
+                            style={{ backgroundColor: rm.avatarTone }}
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                          >
+                            {rm.avatarInitials}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-[#14191F]">
+                              {rm.name}
+                            </p>
+                            <p className="truncate text-xs text-[#525C68]">
+                              {rm.institutionOrCompany} · {rm.neighborhood}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs font-semibold text-[#0B5D5D]">
+                          Message
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-xs font-semibold text-[#525C68]">
+                    Verified Dubai Landlords
+                  </p>
+                  <div className="space-y-2">
+                    {LISTINGS.map((listing) => (
+                      <button
+                        key={listing.id}
+                        type="button"
+                        disabled={newChatSubmitting}
+                        onClick={() => void handleStartDm(`landlord-${listing.id}`)}
+                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3 text-left hover:border-[#0B5D5D]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C86D4B] text-xs font-bold text-white">
+                            {listing.landlord.avatarInitials}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-[#14191F]">
+                              {listing.landlord.name}
+                            </p>
+                            <p className="truncate text-xs text-[#525C68]">
+                              {listing.title} · {listing.area}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs font-semibold text-[#0B5D5D]">
+                          Inquire
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={(e) => void handleCreateGroup(e)} className="mt-4 space-y-4">
+                <div>
+                  <label
+                    htmlFor="group-chat-name"
+                    className="mb-2 block text-xs font-semibold text-[#14191F]"
+                  >
+                    Group name
+                  </label>
+                  <input
+                    id="group-chat-name"
+                    type="text"
+                    value={groupName}
+                    onChange={(e) => {
+                      setGroupName(e.target.value);
+                      if (newChatError) setNewChatError("");
+                    }}
+                    placeholder="e.g. Marina 3BR Flatmate Search"
+                    className="h-11 w-full rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-4 text-sm text-[#14191F] focus-visible:outline-2 focus-visible:outline-[#0F5C5C]"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#14191F]">
+                      Select 2+ roommates
+                    </span>
+                    <span className="text-xs font-medium text-[#525C68]">
+                      {selectedMemberIds.length} selected
+                    </span>
+                  </div>
+                  <div className="max-h-56 space-y-2 overflow-y-auto overscroll-contain pr-1">
+                    {ROOMMATES.map((rm) => {
+                      const selected = selectedMemberIds.includes(rm.id);
+                      return (
+                        <button
+                          key={rm.id}
+                          type="button"
+                          onClick={() => toggleMemberSelection(rm.id)}
+                          aria-pressed={selected}
+                          className={`btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left ${
+                            selected
+                              ? "border-[#0B5D5D] bg-[#E6F2F2]/60"
+                              : "border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#0B5D5D]"
+                          }`}
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div
+                              style={{ backgroundColor: rm.avatarTone }}
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                            >
+                              {rm.avatarInitials}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold text-[#14191F]">
+                                {rm.name}
+                              </p>
+                              <p className="truncate text-xs text-[#525C68]">
+                                {rm.neighborhood}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                              selected
+                                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                                : "border-[#BDB7AC] bg-white"
+                            }`}
+                          >
+                            {selected && <Check className="h-4 w-4" aria-hidden="true" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {newChatError && (
+                  <p aria-live="polite" className="text-xs font-medium text-[#C13515]">
+                    {newChatError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={newChatSubmitting}
+                  className="btn-tactile h-11 w-full rounded-full bg-[#0F5C5C] px-4 text-sm font-semibold text-white hover:bg-[#0B4747] disabled:opacity-60"
+                >
+                  {newChatSubmitting ? "Creating group…" : "Create group"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
