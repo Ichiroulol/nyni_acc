@@ -77,27 +77,27 @@ export function Shell({
         Skip to main content
       </a>
 
-      {/* Top Navigation: Elevated 3-column architectural bar */}
+      {/* Top Nav: standard bar on mobile, floating glassmorphism capsule on PC */}
       <header
         className={`${
           hideMobileChrome ? "hidden md:block" : "block"
-        } sticky top-0 z-40 border-b border-[#EBEBEB] bg-white/95 backdrop-blur-md`}
+        } sticky top-0 z-40 border-b border-[#EBEBEB] bg-white/95 backdrop-blur-md md:top-3 md:border-b-0 md:bg-transparent md:px-6 md:backdrop-blur-none md:pointer-events-none`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:pointer-events-auto md:h-16 md:max-w-6xl md:rounded-full md:border md:border-white/70 md:bg-white/75 md:px-5 md:backdrop-blur-xl md:shadow-[0_8px_30px_rgba(17,24,39,0.08)] md:ring-1 md:ring-[#111827]/5">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D]"
+            className="flex shrink-0 items-center gap-3 rounded-full pl-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D]"
           >
             <img
               src="/brand/propsearch-logo.png"
               alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-xl border border-[#E6E4DF] bg-white object-cover shadow-corporate-card"
+              width={34}
+              height={34}
+              className="h-8 w-8 rounded-full border border-[#E6E4DF] bg-white object-cover"
             />
             <span
               translate="no"
-              className="text-lg font-semibold tracking-[-0.02em] text-[#111827]"
+              className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#111827]"
             >
               PropSearch
             </span>
@@ -105,7 +105,7 @@ export function Shell({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#E6E4DF] bg-[#F7F7F5] p-1 shadow-corporate-card"
+            className="hidden md:inline-flex items-center gap-1 rounded-full bg-[#111827]/5 p-1"
           >
             {NAV_ITEMS.map((item) => {
               const active = pathname.startsWith(item.href);
@@ -114,10 +114,10 @@ export function Shell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`btn-tactile inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
+                  className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
                     active
                       ? "bg-white font-semibold text-[#111827] shadow-corporate-card"
-                      : "font-medium text-[#4B5563] hover:text-[#111827]"
+                      : "font-medium text-[#4B5563] hover:bg-white/50 hover:text-[#111827]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -134,7 +134,7 @@ export function Shell({
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/host"
-              className="btn-tactile hidden lg:inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-[#4B5563] hover:bg-[#F7F7F5] hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile hidden lg:inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-[#4B5563] hover:bg-white/70 hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <PlusSquare className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>List home</span>
@@ -143,7 +143,7 @@ export function Shell({
             <Link
               href="/account"
               aria-label="Account"
-              className="btn-tactile inline-flex h-10 items-center gap-2 rounded-full border border-[#E6E4DF] bg-white px-3 sm:px-4 text-sm font-medium text-[#111827] shadow-corporate-card hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#E6E4DF]/80 bg-white/85 px-3 text-sm font-medium text-[#111827] hover:bg-white hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               {authUser ? (
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5D5D] text-xs font-semibold text-white">
@@ -161,10 +161,10 @@ export function Shell({
               type="button"
               aria-label="Saved shortlist"
               onClick={() => setShortlistOpen(true)}
-              className="btn-tactile inline-flex h-10 items-center gap-2 rounded-full border border-[#E6E4DF] bg-white px-3 sm:px-4 text-sm font-medium text-[#111827] shadow-corporate-card hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#E6E4DF]/80 bg-white/85 px-3 sm:px-4 text-sm font-medium text-[#111827] hover:bg-white hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
-              <span>Saved</span>
+              <span className="hidden sm:inline">Saved</span>
               <span className="tabular-nums rounded-full bg-[#F2F1EE] px-2 py-0 font-mono text-xs font-semibold leading-5 text-[#111827]">
                 {savedTotal}
               </span>
@@ -258,9 +258,9 @@ export function Shell({
       {!hideBottomBar && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-[#E6E4DF] bg-white/95 backdrop-blur-md shadow-corporate-hover pb-[env(safe-area-inset-bottom)]"
+          className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#EBEBEB] bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         >
-          <div className="grid grid-cols-4 px-2 py-2">
+          <div className="grid grid-cols-4 px-2 py-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = pathname.startsWith(item.href);
@@ -269,20 +269,22 @@ export function Shell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`btn-tactile relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
-                    active ? "text-[#0B5D5D] font-semibold" : "text-[#4B5563] font-medium"
+                  className={`btn-tactile relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
+                    active ? "text-[#0B5D5D] font-semibold" : "text-[#4B5563]"
                   }`}
                 >
-                  <span
-                    className={`relative flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                      active ? "bg-[#ECF5F5]" : ""
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 h-[2px] w-8 rounded-full bg-[#0B5D5D]"
+                    />
+                  )}
+                  <span className="relative">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                     {isMessages && unreadMessagesCount > 0 && (
                       <span
                         aria-label={`${unreadMessagesCount} unread messages`}
-                        className="absolute right-0 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0B5D5D] px-1 font-mono text-[10px] font-semibold text-white"
+                        className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0B5D5D] px-1 font-mono text-[10px] font-semibold text-white"
                       >
                         {unreadMessagesCount}
                       </span>

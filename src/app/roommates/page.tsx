@@ -40,7 +40,7 @@ export default function RoommatesPage() {
               {userProfile.preferredArea}
             </strong>{" "}
             · {userProfile.sleepSchedule} · {userProfile.noiseLevel} · Up to{" "}
-            <span className="tabular-nums font-mono font-semibold text-[#111827]">
+            <span className="tabular-nums whitespace-nowrap font-mono font-semibold text-[#111827]">
               {formatAed(userProfile.budgetMaxAed)}
             </span>
           </p>

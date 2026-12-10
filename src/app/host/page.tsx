@@ -384,23 +384,23 @@ export default function HostPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap gap-6 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-4">
-                <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#111827]">
+              <div className="flex flex-wrap gap-4 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-4">
+                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] whitespace-nowrap">
                   <input
                     type="checkbox"
                     checked={billsIncluded}
                     onChange={(e) => setBillsIncluded(e.target.checked)}
-                    className="h-4 w-4 accent-[#0B5D5D]"
+                    className="h-4 w-4 shrink-0 accent-[#0B5D5D]"
                   />
                   <span>All bills included (DEWA, chiller &amp; Wi-Fi)</span>
                 </label>
 
-                <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#111827]">
+                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] whitespace-nowrap">
                   <input
                     type="checkbox"
                     checked={chillerFree}
                     onChange={(e) => setChillerFree(e.target.checked)}
-                    className="h-4 w-4 accent-[#0B5D5D]"
+                    className="h-4 w-4 shrink-0 accent-[#0B5D5D]"
                   />
                   <span>Chiller-free AC</span>
                 </label>
@@ -610,8 +610,8 @@ export default function HostPage() {
                     </span>
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#E2ECEC] px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-[#ECF5F5] px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
+                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Dubai AED</span>
                 </span>
               </div>

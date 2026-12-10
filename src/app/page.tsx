@@ -46,7 +46,7 @@ export default function HomePage() {
             {/* Airbnb/Stripe-inspired Pill-Segmented Search Bar + 1 primary CTA */}
             <form
               onSubmit={handleSearch}
-              className="mt-8 grid grid-cols-1 gap-2 rounded-2xl border border-[#E6E4DF] bg-white p-2 shadow-search-pill sm:grid-cols-4 sm:items-center sm:gap-0 sm:rounded-full sm:divide-x sm:divide-[#EBEBEB]"
+              className="mt-8 grid grid-cols-1 gap-2 rounded-2xl border border-[#E6E4DF] bg-white p-2 shadow-search-pill sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:divide-x sm:divide-[#EBEBEB]"
             >
               <div className="px-3 py-1">
                 <label
@@ -114,7 +114,7 @@ export default function HomePage() {
               <div className="sm:pl-2">
                 <button
                   type="submit"
-                  className="btn-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl sm:rounded-full bg-[#0B5D5D] px-5 text-sm font-semibold text-white hover:bg-[#084949] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+                  className="btn-tactile inline-flex h-12 w-full sm:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl sm:rounded-full bg-[#0B5D5D] px-5 text-sm font-semibold text-white hover:bg-[#084949] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   <span>Search homes</span>

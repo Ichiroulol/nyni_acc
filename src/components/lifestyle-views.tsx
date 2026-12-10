@@ -107,7 +107,7 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
         )}
       </div>
 
-      <div className="h-[260px] bg-[#F2F1EE] lg:h-[360px]">
+      <div className="h-[260px] bg-[#F2F1EE] lg:h-[380px]">
         <iframe
           title="Dubai Lifestyle Google Map"
           src={src}
@@ -118,11 +118,8 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
       </div>
 
       {target && (
-        <div className="border-t border-[#E6E4DF] bg-[#F7F7F5] px-4 py-3">
-          <p className="text-xs font-medium text-[#111827]">{target.subtitle}</p>
-          <p className="mt-1 text-[11px] text-[#6B7280]">
-            Click “Show on map” on any card to update this Dubai Google Map view.
-          </p>
+        <div className="border-t border-[#EBEBEB] bg-white px-4 py-3">
+          <p className="text-xs font-medium text-[#4B5563]">{target.subtitle}</p>
         </div>
       )}
     </div>
@@ -165,10 +162,10 @@ export function TransitExplorer({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E6E4DF] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#E6E4DF] bg-white p-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="tr-from" className="block text-xs font-semibold text-[#4B5563]">
+            <label htmlFor="tr-from" className="block whitespace-nowrap text-xs font-semibold text-[#4B5563]">
               From area
             </label>
             <select
@@ -186,7 +183,7 @@ export function TransitExplorer({
             </select>
           </div>
           <div>
-            <label htmlFor="tr-to" className="block text-xs font-semibold text-[#4B5563]">
+            <label htmlFor="tr-to" className="block whitespace-nowrap text-xs font-semibold text-[#4B5563]">
               To campus or work hub
             </label>
             <select
@@ -216,7 +213,7 @@ export function TransitExplorer({
           No direct routes match that combination. Reset one of the selectors above.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           {visibleRoutes.map((route) => (
             <article
               key={route.id}
@@ -257,12 +254,12 @@ export function TransitExplorer({
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E4DF] pt-3 text-xs text-[#4B5563]">
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1 whitespace-nowrap">
                   <Clock className="h-4 w-4 text-[#6B7280]" aria-hidden="true" />
                   Every {route.frequencyMinutes} min
                 </span>
-                <div className="flex items-center gap-2">
-                  <span className="tabular-nums font-mono">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="tabular-nums whitespace-nowrap font-mono">
                     Standard {formatAed(route.nolFareAed)} · Student{" "}
                     <strong className="text-[#0B5D5D]">AED {route.studentFareAed}</strong>
                   </span>
@@ -272,13 +269,13 @@ export function TransitExplorer({
                       aria-label={`Show ${route.fromArea} to ${route.toHub} on map`}
                       aria-pressed={selectedMapId === route.id}
                       onClick={() => onSelectOnMap(routeToMapTarget(route))}
-                      className={`btn-tactile inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
+                      className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
                         selectedMapId === route.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
                           : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
                       }`}
                     >
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>Show on map</span>
                     </button>
                   )}
@@ -367,7 +364,7 @@ export function FoodSpotsGrid({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           {visibleSpots.map((spot) => (
             <article
               key={spot.id}
@@ -412,13 +409,13 @@ export function FoodSpotsGrid({
                       aria-label={`Show ${spot.name} on map`}
                       aria-pressed={selectedMapId === spot.id}
                       onClick={() => onSelectOnMap(foodToMapTarget(spot))}
-                      className={`btn-tactile inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
+                      className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
                         selectedMapId === spot.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
                           : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
                       }`}
                     >
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>Show on map</span>
                     </button>
                   )}
@@ -486,7 +483,7 @@ export function DiscountDealsGrid({
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4">
         {visibleDeals.map((deal) => {
           const isSaved = savedDealIds.includes(deal.id);
           const isCopied = copiedId === deal.id;
@@ -541,13 +538,13 @@ export function DiscountDealsGrid({
                       aria-label={`Show ${deal.brand} on map`}
                       aria-pressed={selectedMapId === deal.id}
                       onClick={() => onSelectOnMap(dealToMapTarget(deal))}
-                      className={`btn-tactile inline-flex h-10 items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
+                      className={`btn-tactile inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
                         selectedMapId === deal.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
                           : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
                       }`}
                     >
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>Show on map</span>
                     </button>
                   )}
@@ -556,7 +553,7 @@ export function DiscountDealsGrid({
                     type="button"
                     aria-label={`Copy code ${deal.promoCode}`}
                     onClick={() => void handleCopy(deal)}
-                    className="btn-tactile inline-flex h-10 items-center gap-2 rounded-lg border border-[#111827] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#F7F7F5]"
+                    className="btn-tactile inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-[#111827] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#F7F7F5]"
                   >
                     {isCopied ? (
                       <>

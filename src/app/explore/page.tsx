@@ -161,7 +161,7 @@ function ExploreContent() {
     (genderPolicy !== "All" ? 1 : 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
+    <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-10">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#111827] md:text-3xl">
@@ -481,12 +481,12 @@ function ExploreContent() {
 
           {/* Grid / Split Layout */}
           <div
-            className={`${mobileView === "map" ? "hidden md:grid" : "grid"} gap-6 ${
+            className={`${mobileView === "map" ? "hidden md:grid" : "grid"} gap-8 ${
               viewMode === "split" ? "lg:grid-cols-12" : "lg:grid-cols-1"
             }`}
           >
             <div
-              className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+              className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
                 viewMode === "split" ? "lg:col-span-7" : "lg:grid-cols-3"
               }`}
             >

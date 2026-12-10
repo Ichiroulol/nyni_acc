@@ -64,7 +64,7 @@ function LifestyleContent() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
+    <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-10">
       <div>
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#111827] md:text-3xl">
           Everyday Dubai Living
@@ -126,7 +126,7 @@ function LifestyleContent() {
         </button>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-7">
           {activeTab === "transit" && (
             <TransitExplorer

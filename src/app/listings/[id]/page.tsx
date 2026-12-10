@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, MapPin, ShieldCheck, Train } from "lucide-react";
+import { ArrowLeft, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
 import { dbRepo } from "@/db/repo";
 import { MediaTourGallery } from "@/components/media-tour-gallery";
 import { CostBreakdownCard } from "@/components/cost-breakdown-card";
@@ -111,33 +111,14 @@ export default async function ListingDetailPage({
           </section>
 
           {/* Location, Google Map & Public Transport */}
-          <section className="rounded-2xl border border-[#E6E4DF] bg-white p-5">
-            <h2 className="text-lg font-bold text-[#111827]">Location &amp; Public Transport</h2>
-            <p className="mt-2 flex items-center gap-2 text-sm text-[#4B5563]">
-              <Train className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
-              <span>
-                <strong className="font-semibold text-[#111827]">
-                  {listing.transit.walkMinutes} min walk
-                </strong>{" "}
-                to {listing.transit.nearestStation} ({listing.transit.line})
+          <section className="space-y-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <h2 className="text-lg font-semibold text-[#111827]">Location &amp; Public Transport</h2>
+              <span className="whitespace-nowrap text-xs font-medium text-[#6B7280]">
+                {listing.transit.walkMinutes} min to {listing.transit.nearestStation}
               </span>
-            </p>
-            <div className="mt-4">
-              <UaeMapPanel listings={[listing]} activeListingId={listing.id} singleListingMode />
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {listing.transit.hubCommutes.map((commute) => (
-                <div
-                  key={commute.hub}
-                  className="rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] p-3"
-                >
-                  <p className="text-sm font-semibold text-[#111827]">{commute.hub}</p>
-                  <p className="mt-1 tabular-nums text-xs text-[#4B5563]">
-                    {commute.minutes} min · {commute.mode}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <UaeMapPanel listings={[listing]} activeListingId={listing.id} singleListingMode />
           </section>
         </div>
 

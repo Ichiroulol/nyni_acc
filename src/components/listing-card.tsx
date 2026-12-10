@@ -128,32 +128,32 @@ export function ListingCard({
           </div>
         </div>
 
-        <div className="flex items-end justify-between border-t border-[#EBEBEB] pt-3">
-          <div>
-            <p className="tabular-nums font-mono text-base font-semibold text-[#111827]">
+        <div className="flex items-end justify-between gap-2 border-t border-[#EBEBEB] pt-3">
+          <div className="min-w-0">
+            <p className="tabular-nums whitespace-nowrap font-mono text-base font-semibold text-[#111827]">
               {formatAed(cost.trueMonthlyAed)}
               <span className="font-sans text-xs font-normal text-[#6B7280]">/mo</span>
             </p>
-            <p className="text-xs text-[#6B7280]">
+            <p className="truncate text-xs text-[#6B7280]">
               {listing.costs.billsIncluded
                 ? "All bills included"
                 : `Base ${formatAed(cost.baseMonthlyAed)} + utilities`}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {onFocusMap && (
               <button
                 type="button"
                 aria-label={`Show ${listing.title} on map`}
                 onClick={() => onFocusMap(listing.id)}
-                className="btn-tactile inline-flex items-center gap-1 rounded-lg border border-[#E6E4DF] bg-white px-2 py-1 text-xs font-semibold text-[#111827] hover:border-[#0B5D5D] hover:text-[#0B5D5D]"
+                className="btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border border-[#E6E4DF] bg-white px-2 py-1 text-xs font-semibold text-[#111827] hover:border-[#0B5D5D] hover:text-[#0B5D5D]"
               >
                 <MapPin className="h-3 w-3 text-[#0B5D5D]" aria-hidden="true" />
                 <span>Map</span>
               </button>
             )}
-            <span className="rounded-lg bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
+            <span className="shrink-0 whitespace-nowrap rounded-lg bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
               {listing.conditions.genderPolicy}
             </span>
           </div>
