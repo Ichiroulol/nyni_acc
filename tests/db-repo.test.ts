@@ -209,4 +209,145 @@ describe("dbRepo (local/in-memory fallback in Vitest)", () => {
     expect(updatedThread?.unreadCount).toBe(0);
     expect(updatedMsg?.status).toBe("seen");
   });
+
+  it("enforces ownership in cancelBooking for missing userId and guest bookings", async () => {
+    const targetListing = (await dbRepo.listListings())[0];
+    await dbRepo.createBooking({
+      id: "bk-owned",
+      listingId: targetListing.id,
+      userId: "owner-1",
+      guestName: "Owner One",
+      guestEmail: "owner1@example.ae",
+      guestPhone: "+971501111111",
+      checkIn: "2027-04-01",
+      checkOut: "2027-04-05",
+      guests: 1,
+      cheques: 1,
+      totalDueAed: 4000,
+      status: "inquiry_hold",
+      createdAt: new Date().toISOString(),
+    });
+    await dbRepo.createBooking({
+      id: "bk-guest",
+      listingId: targetListing.id,
+      userId: null,
+      guestName: "Guest User",
+      guestEmail: "guest@example.ae",
+      guestPhone: "+971502222222",
+      checkIn: "2027-05-01",
+      checkOut: "2027-05-05",
+      guests: 1,
+      cheques: 1,
+      totalDueAed: 4000,
+      status: "inquiry_hold",
+      createdAt: new Date().toISOString(),
+    });
+
+    expect(await dbRepo.cancelBooking("bk-owned", null)).toBeNull();
+    expect(await dbRepo.cancelBooking("bk-owned", "other-user")).toBeNull();
+    expect(await dbRepo.cancelBooking("bk-guest", "other-user")).toBeNull();
+
+    const ownedCancelled = await dbRepo.cancelBooking("bk-owned", "owner-1");
+    expect(ownedCancelled?.status).toBe("cancelled");
+  });
+
+  it("rejects duplicate email registration in local fallback just like Postgres", async () => {
+    const nowIso = new Date().toISOString();
+    await dbRepo.createUser({
+      id: "usr-dup-1",
+      email: "dup@uowd.ac.ae",
+      name: "First User",
+      passwordHash: "hash1",
+      role: "student",
+      isVerifiedStudent: true,
+      createdAt: nowIso,
+    });
+
+    await expect(
+      dbRepo.createUser({
+        id: "usr-dup-2",
+        email: "DUP@uowd.ac.ae",
+        name: "Second User",
+        passwordHash: "hash2",
+        role: "student",
+        isVerifiedStudent: true,
+        createdAt: nowIso,
+      })
+    ).rejects.toThrow();
+  });
+
+  it("handles missing/null bookedDateRanges safely when merging active bookings", async () => {
+    const base = (await dbRepo.listListings())[0];
+    const malformedListing = {
+      ...base,
+      id: "malformed-ranges-listing",
+      bookedDateRanges: undefined as unknown as Listing["bookedDateRanges"],
+    };
+    await dbRepo.createListing(malformedListing, "host-1");
+    await dbRepo.createBooking({
+      id: "bk-malformed-1",
+      listingId: "malformed-ranges-listing",
+      userId: "usr-1",
+      guestName: "Test",
+      guestEmail: "test@example.ae",
+      guestPhone: "+971500000000",
+      checkIn: "2027-06-01",
+      checkOut: "2027-06-03",
+      guests: 1,
+      cheques: 1,
+      totalDueAed: 2000,
+      status: "inquiry_hold",
+      createdAt: new Date().toISOString(),
+    });
+
+    const fetched = await dbRepo.getListingById("malformed-ranges-listing");
+    expect(fetched?.bookedDateRanges).toEqual([
+      { start: "2027-06-01", end: "2027-06-03" },
+    ]);
+  });
+
+  it("orders chat threads by updatedAt descending in local fallback", async () => {
+    const t1: ChatThread = {
+      id: "thread-order-1",
+      kind: "roommate",
+      participantId: "p1",
+      participantName: "Older Thread",
+      participantSubtitle: "Sub",
+      avatarInitials: "OT",
+      avatarTone: "#0F5C5C",
+      activeNow: false,
+      lastActiveText: "1h ago",
+      unreadCount: 0,
+    };
+    const t2: ChatThread = {
+      id: "thread-order-2",
+      kind: "roommate",
+      participantId: "p2",
+      participantName: "Newer Thread",
+      participantSubtitle: "Sub",
+      avatarInitials: "NT",
+      avatarTone: "#0F5C5C",
+      activeNow: true,
+      lastActiveText: "Active now",
+      unreadCount: 0,
+    };
+    await dbRepo.upsertChatThread(t1);
+    await new Promise((r) => setTimeout(r, 10));
+    await dbRepo.upsertChatThread(t2);
+    await new Promise((r) => setTimeout(r, 10));
+    await dbRepo.appendChatMessage({
+      id: "msg-order-1",
+      threadId: "thread-order-1",
+      senderId: "me",
+      body: "Bumping older thread to top",
+      createdAt: new Date().toISOString(),
+      reactions: {},
+      status: "sent",
+    });
+
+    const snapshot = await dbRepo.getChatSnapshot();
+    const idx1 = snapshot.threads.findIndex((t) => t.id === "thread-order-1");
+    const idx2 = snapshot.threads.findIndex((t) => t.id === "thread-order-2");
+    expect(idx1).toBeLessThan(idx2);
+  });
 });

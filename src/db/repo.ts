@@ -255,11 +255,13 @@ function mergeBookedRanges(
   listing: Listing,
   activeBookings: { checkIn: string; checkOut: string }[]
 ): Listing {
-  const seen = new Set(
-    listing.bookedDateRanges.map((r) => `${r.start}::${r.end}`)
-  );
-  const merged = [...listing.bookedDateRanges];
+  const baseRanges = Array.isArray(listing.bookedDateRanges)
+    ? listing.bookedDateRanges
+    : [];
+  const seen = new Set(baseRanges.map((r) => `${r.start}::${r.end}`));
+  const merged = [...baseRanges];
   for (const b of activeBookings) {
+    if (!b.checkIn || !b.checkOut) continue;
     const key = `${b.checkIn}::${b.checkOut}`;
     if (!seen.has(key)) {
       seen.add(key);
@@ -553,7 +555,7 @@ export const dbRepo = {
       const store = getLocalStore();
       const target = store.bookings.find((b) => b.id === id);
       if (!target) return null;
-      if (userId && target.userId && target.userId !== userId) {
+      if ((target.userId ?? null) !== (userId ?? null)) {
         return null;
       }
       target.status = "cancelled";
@@ -567,7 +569,7 @@ export const dbRepo = {
       .where(eq(bookings.id, id))
       .limit(1);
     if (!existing) return null;
-    if (userId && existing.userId && existing.userId !== userId) {
+    if ((existing.userId ?? null) !== (userId ?? null)) {
       return null;
     }
     const [updated] = await db
@@ -633,6 +635,13 @@ export const dbRepo = {
     const db = getDb();
     if (!db) {
       const store = getLocalStore();
+      const duplicate = store.users.some(
+        (u) =>
+          u.email.toLowerCase() === normalized.email || u.id === normalized.id
+      );
+      if (duplicate) {
+        throw new Error("User with this email or id already exists.");
+      }
       store.users.push(clone(normalized));
       persistLocalStore(store);
       return toAuthUser(normalized);
@@ -779,9 +788,9 @@ export const dbRepo = {
     if (!db) {
       const store = getLocalStore();
       return {
-        threads: store.chatThreads.map(
-          ({ updatedAt: _u, ...thread }) => clone(thread)
-        ),
+        threads: [...store.chatThreads]
+          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+          .map(({ updatedAt: _u, ...thread }) => clone(thread)),
         messages: clone(store.chatMessages).sort((a, b) =>
           a.createdAt.localeCompare(b.createdAt)
         ),
@@ -806,9 +815,9 @@ export const dbRepo = {
     if (!db) {
       const store = getLocalStore();
       return {
-        threads: store.chatThreads.map(
-          ({ updatedAt: _u, ...thread }) => clone(thread)
-        ),
+        threads: [...store.chatThreads]
+          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+          .map(({ updatedAt: _u, ...thread }) => clone(thread)),
         messages: clone(
           store.chatMessages.filter((m) => m.createdAt > sinceIso)
         ).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
