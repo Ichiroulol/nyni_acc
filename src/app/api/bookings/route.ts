@@ -12,6 +12,12 @@ const VALID_CHEQUES: ChequePlan[] = [1, 4, 12];
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function isValidIsoDate(iso: string): boolean {
+  if (!ISO_DATE_RE.test(iso)) return false;
+  const parsed = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === iso;
+}
+
 function parseSessionTokenFromHeader(cookieHeader: string | null): string | null {
   if (!cookieHeader) return null;
   for (const part of cookieHeader.split(";")) {
@@ -41,6 +47,13 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const email = searchParams.get("email")?.trim() || undefined;
   const userId = (await getOptionalSessionUserId(request)) ?? undefined;
+
+  if (!userId && !email) {
+    return NextResponse.json(
+      { error: "Authentication or email filter required." },
+      { status: 401 }
+    );
+  }
 
   const bookings = await dbRepo.listBookings({ userId, email });
   return NextResponse.json({ bookings }, { status: 200 });
@@ -93,8 +106,8 @@ export async function POST(request: Request) {
     );
   }
   if (
-    !ISO_DATE_RE.test(checkIn) ||
-    !ISO_DATE_RE.test(checkOut) ||
+    !isValidIsoDate(checkIn) ||
+    !isValidIsoDate(checkOut) ||
     checkIn >= checkOut
   ) {
     return NextResponse.json(
@@ -118,6 +131,13 @@ export async function POST(request: Request) {
   const listing = await dbRepo.getListingById(listingId);
   if (!listing) {
     return NextResponse.json({ error: "Listing not found" }, { status: 404 });
+  }
+
+  if (Math.round(guests) > listing.maxGuests) {
+    return NextResponse.json(
+      { error: `This listing allows at most ${listing.maxGuests} guests.` },
+      { status: 400 }
+    );
   }
 
   if (rangeHasBlockedDate(checkIn, checkOut, listing)) {

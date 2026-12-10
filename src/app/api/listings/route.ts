@@ -248,7 +248,9 @@ export async function POST(request: Request) {
     housingType,
     monthlyRentAed: Math.round(monthlyRentAed),
     maxGuests:
-      typeof body.maxGuests === "number" && body.maxGuests >= 1
+      typeof body.maxGuests === "number" &&
+      Number.isFinite(body.maxGuests) &&
+      body.maxGuests >= 1
         ? Math.round(body.maxGuests)
         : housingType === "1BR Apartment"
         ? 3
@@ -268,7 +270,9 @@ export async function POST(request: Request) {
     },
     conditions: {
       minStayMonths:
-        typeof body.minStayMonths === "number" && body.minStayMonths >= 1
+        typeof body.minStayMonths === "number" &&
+        Number.isFinite(body.minStayMonths) &&
+        body.minStayMonths >= 1
           ? Math.round(body.minStayMonths)
           : 3,
       noticePeriodDays: 30,

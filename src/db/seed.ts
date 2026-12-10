@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getDb } from "./index";
+import { chatMessages, chatThreads } from "./schema";
+import { INITIAL_MESSAGES, INITIAL_THREADS } from "../data/messages";
 import { dbRepo, seedPostgresIfEmpty } from "./repo";
 
 function loadEnvLocalIfNeeded(): void {
@@ -32,6 +34,46 @@ async function main(): Promise<void> {
   const db = getDb();
   if (db) {
     await seedPostgresIfEmpty(db);
+    // Ensure newly added seed threads & messages (such as Dubai group chats) are present idempotently
+    for (const thread of INITIAL_THREADS) {
+      await db
+        .insert(chatThreads)
+        .values({
+          id: thread.id,
+          kind: thread.kind,
+          participantId: thread.participantId,
+          participantName: thread.participantName,
+          participantSubtitle: thread.participantSubtitle,
+          avatarInitials: thread.avatarInitials,
+          avatarTone: thread.avatarTone,
+          activeNow: thread.activeNow,
+          lastActiveText: thread.lastActiveText,
+          unreadCount: thread.unreadCount,
+          listingId: thread.listingId ?? null,
+          roommateId: thread.roommateId ?? null,
+          members: thread.members ?? null,
+          updatedAt: new Date().toISOString(),
+        })
+        .onConflictDoNothing();
+    }
+    for (const msg of INITIAL_MESSAGES) {
+      await db
+        .insert(chatMessages)
+        .values({
+          id: msg.id,
+          threadId: msg.threadId,
+          senderId: msg.senderId,
+          senderName: msg.senderName ?? null,
+          senderTone: msg.senderTone ?? null,
+          body: msg.body,
+          replyToId: msg.replyToId ?? null,
+          sharedListingId: msg.sharedListingId ?? null,
+          reactions: msg.reactions,
+          status: msg.status,
+          createdAt: msg.createdAt,
+        })
+        .onConflictDoNothing();
+    }
     const [allListings, allRoommates, chat] = await Promise.all([
       dbRepo.listListings(),
       dbRepo.listRoommates(),

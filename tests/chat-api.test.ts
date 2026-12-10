@@ -20,6 +20,32 @@ describe("Real-time Instagram DM chat API and broker", () => {
     expect(data.error).toMatch(/message/i);
   });
 
+  it("rejects blank reaction emoji and non-object JSON payloads with 400", async () => {
+    const nullRes = await POST(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "null",
+      })
+    );
+    expect(nullRes.status).toBe(400);
+
+    const blankEmojiRes = await POST(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "react",
+          threadId: "roommate-rm-layla",
+          messageId: "msg-1",
+          emoji: "   ",
+          userId: "me",
+        }),
+      })
+    );
+    expect(blankEmojiRes.status).toBe(400);
+  });
+
   it("stores valid messages, publishes real-time SSE events, toggles reactions, and marks read", async () => {
     const listener = vi.fn();
     const unsubscribe = chatBroker.subscribe(listener);

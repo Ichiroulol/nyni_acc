@@ -171,4 +171,47 @@ describe("Listings & Bookings API routes", () => {
     const cancelData = await cancelRes.json();
     expect(cancelData.booking.status).toBe("cancelled");
   });
+
+  it("GET /api/bookings rejects unauthenticated requests without email (401) and POST /api/bookings rejects impossible dates or excess guests (400)", async () => {
+    const unauthListRes = await getBookings(
+      new Request("http://localhost/api/bookings")
+    );
+    expect(unauthListRes.status).toBe(401);
+
+    const invalidDateRes = await createBooking(
+      new Request("http://localhost/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          listingId: "dubai-jlt-cluster-d-studio",
+          guestName: "Amina Tariq",
+          guestEmail: "amina@student.ac.ae",
+          guestPhone: "+971 50 123 4567",
+          checkIn: "2026-02-31",
+          checkOut: "2026-03-05",
+          guests: 1,
+          cheques: 4,
+        }),
+      })
+    );
+    expect(invalidDateRes.status).toBe(400);
+
+    const tooManyGuestsRes = await createBooking(
+      new Request("http://localhost/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          listingId: "dubai-jlt-cluster-d-studio",
+          guestName: "Amina Tariq",
+          guestEmail: "amina@student.ac.ae",
+          guestPhone: "+971 50 123 4567",
+          checkIn: "2027-02-15",
+          checkOut: "2027-02-20",
+          guests: 99,
+          cheques: 4,
+        }),
+      })
+    );
+    expect(tooManyGuestsRes.status).toBe(400);
+  });
 });

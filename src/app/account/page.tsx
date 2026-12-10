@@ -12,6 +12,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { LISTINGS } from "@/data/listings";
+import { useAppState } from "@/context/app-state";
 import { formatAed } from "@/lib/domain";
 import type { AuthUser, BookingRecord } from "@/lib/types";
 
@@ -39,6 +40,7 @@ function getBookingStatusStyle(status: BookingRecord["status"]): string {
 }
 
 export default function AccountPage() {
+  const { refreshAuth } = useAppState();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<AuthMode>("login");
@@ -129,7 +131,7 @@ export default function AccountPage() {
 
       setUser(data.user);
       setPassword("");
-      await loadBookings();
+      await Promise.all([loadBookings(), refreshAuth()]);
     } catch {
       setAuthError("Network error while contacting PropSearch auth.");
     } finally {
@@ -143,6 +145,7 @@ export default function AccountPage() {
       await fetch("/api/auth/logout", { method: "POST" });
       setUser(null);
       setBookings([]);
+      await refreshAuth();
     } finally {
       setSubmitting(false);
     }

@@ -16,7 +16,14 @@ export async function GET(request?: Request) {
 
 export async function POST(request: Request) {
   try {
-    const payload = (await request.json()) as {
+    const raw = await request.json();
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      return NextResponse.json(
+        { error: "Request body must be a JSON object." },
+        { status: 400 }
+      );
+    }
+    const payload = raw as {
       action?: "send" | "react" | "typing" | "read" | "ensure" | "create_group";
       threadId?: string;
       senderId?: string;
@@ -63,10 +70,22 @@ export async function POST(request: Request) {
     }
 
     if (action === "react") {
+      const emoji =
+        payload.emoji === undefined
+          ? "❤️"
+          : typeof payload.emoji === "string"
+            ? payload.emoji.trim()
+            : "";
+      if (!emoji) {
+        return NextResponse.json(
+          { error: "Reaction emoji is required." },
+          { status: 400 }
+        );
+      }
       const reactions = await chatBroker.toggleReaction({
         threadId,
         messageId: payload.messageId ?? "",
-        emoji: payload.emoji ?? "❤️",
+        emoji,
         userId: payload.userId ?? "me",
       });
       return NextResponse.json({ reactions });
