@@ -150,7 +150,7 @@ export const FOOD_SPOTS: FoodSpot[] = [
   {
     id: "food-calicut",
     name: "Calicut Paragon Express",
-    area: "Al Karama / Academic City",
+    area: "Al Karama / Dubai Academic City",
     cuisine: "South Indian",
     avgMealAed: 24,
     studentCombo: "Vegetable thali + chai (AED 19)",

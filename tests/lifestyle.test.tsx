@@ -49,4 +49,23 @@ describe("Everyday Dubai Living hub", () => {
     await user.click(saveDealBtn);
     expect(saveDealBtn).toHaveAttribute("aria-pressed", "true");
   });
+
+  it("matches Dubai Academic City food spots and shows empty-state reset when no spots match", async () => {
+    const user = userEvent.setup();
+    render(
+      <AppStateProvider>
+        <LifestylePage />
+      </AppStateProvider>
+    );
+
+    await user.click(screen.getByRole("tab", { name: /affordable eats/i }));
+
+    await user.selectOptions(screen.getByLabelText(/dubai area/i), "Dubai Academic City");
+    expect(screen.getByText("Calicut Paragon Express")).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText(/dubai area/i), "DIFC");
+    expect(screen.getByText(/no food spots match/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /reset food filters/i }));
+    expect(screen.getByText("Al Ustad Special Kabab")).toBeInTheDocument();
+  });
 });

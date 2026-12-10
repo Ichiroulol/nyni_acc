@@ -195,48 +195,64 @@ export function FoodSpotsGrid({ spots }: { spots: FoodSpot[] }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visibleSpots.map((spot) => (
-          <article
-            key={spot.id}
-            className="card-hover-lift flex flex-col justify-between rounded-[14px] border border-[#D6D1C7] bg-white p-5"
+      {visibleSpots.length === 0 ? (
+        <div className="rounded-[14px] border border-[#D6D1C7] bg-white p-6 text-sm text-[#374151]">
+          <p>No food spots match this area and budget combination.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setArea("All");
+              setMaxPrice("All");
+            }}
+            className="btn-tactile mt-4 inline-flex h-11 items-center rounded-lg bg-[#0B5D5D] px-4 text-sm font-semibold text-white hover:bg-[#084949]"
           >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h2 className="text-base font-bold text-[#111827]">{spot.name}</h2>
-                  <p className="mt-1 text-xs text-[#374151]">{spot.area}, Dubai · {spot.cuisine}</p>
-                </div>
-                <span className="tabular-nums shrink-0 rounded-full bg-[#F7F6F2] border border-[#D6D1C7] px-3 py-1 font-mono text-xs font-semibold text-[#0B5D5D]">
-                  {formatAed(spot.avgMealAed)}
-                </span>
-              </div>
-
-              <div className="mt-3 rounded-lg bg-[#F7F6F2] p-3 text-xs text-[#111827]">
-                <span className="flex items-center gap-2 font-semibold text-[#B85635]">
-                  <Utensils className="h-4 w-4" aria-hidden="true" />
-                  Student pick
-                </span>
-                <p className="mt-1 text-[#374151]">{spot.studentCombo}</p>
-              </div>
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E0D8] pt-3">
-              <div className="flex flex-wrap gap-1">
-                {spot.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md bg-[#EFECE6] px-2 py-1 text-[11px] font-medium text-[#111827]"
-                  >
-                    {tag}
+            Reset food filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {visibleSpots.map((spot) => (
+            <article
+              key={spot.id}
+              className="card-hover-lift flex flex-col justify-between rounded-[14px] border border-[#D6D1C7] bg-white p-5"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 className="text-base font-bold text-[#111827]">{spot.name}</h2>
+                    <p className="mt-1 text-xs text-[#374151]">{spot.area}, Dubai · {spot.cuisine}</p>
+                  </div>
+                  <span className="tabular-nums shrink-0 rounded-full bg-[#F7F6F2] border border-[#D6D1C7] px-3 py-1 font-mono text-xs font-semibold text-[#0B5D5D]">
+                    {formatAed(spot.avgMealAed)}
                   </span>
-                ))}
+                </div>
+
+                <div className="mt-3 rounded-lg bg-[#F7F6F2] p-3 text-xs text-[#111827]">
+                  <span className="flex items-center gap-2 font-semibold text-[#B85635]">
+                    <Utensils className="h-4 w-4" aria-hidden="true" />
+                    Student pick
+                  </span>
+                  <p className="mt-1 text-[#374151]">{spot.studentCombo}</p>
+                </div>
               </div>
-              <span className="text-[11px] text-[#6E7781]">{spot.hours}</span>
-            </div>
-          </article>
-        ))}
-      </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E0D8] pt-3">
+                <div className="flex flex-wrap gap-1">
+                  {spot.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-[#EFECE6] px-2 py-1 text-[11px] font-medium text-[#111827]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-[11px] text-[#6E7781]">{spot.hours}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
