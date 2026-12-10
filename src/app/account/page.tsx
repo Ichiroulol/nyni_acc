@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -40,7 +41,9 @@ function getBookingStatusStyle(status: BookingRecord["status"]): string {
 }
 
 export default function AccountPage() {
+  const router = useRouter();
   const { refreshAuth } = useAppState();
+  const [nextPath, setNextPath] = useState<string | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<AuthMode>("login");
@@ -101,6 +104,12 @@ export default function AccountPage() {
   }, [loadBookings]);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const rawNext = new URLSearchParams(window.location.search).get("next");
+      if (rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
+        setNextPath(rawNext);
+      }
+    }
     void loadSession();
   }, [loadSession]);
 
@@ -132,6 +141,9 @@ export default function AccountPage() {
       setUser(data.user);
       setPassword("");
       await Promise.all([loadBookings(), refreshAuth()]);
+      if (nextPath) {
+        router.push(nextPath);
+      }
     } catch {
       setAuthError("Network error while contacting PropSearch auth.");
     } finally {

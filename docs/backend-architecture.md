@@ -31,9 +31,10 @@
   - `POST /api/bookings`: Validates guest fields, ISO dates (`checkIn < checkOut`), `guests <= listing.maxGuests`, cheque plan (`1 | 4 | 12`), and overlapping `bookedDateRanges` (`409`). Computes authoritative AED quote via `calculateStayQuote`, persists `payment_failed` inquiry row, and returns `503`.
   - `PATCH /api/bookings/[id]`: Cancels booking if `(existing.userId ?? null) === (userId ?? null)` (`200` / `404`).
 - **Chat (`/api/chat`, `/api/chat/stream`):**
-  - `GET /api/chat`: Returns full snapshot or `?since=<iso>` delta snapshot (`threads` + new `messages`).
-  - `POST /api/chat`: Supports `action`: `ensure` (`404` if unknown), `create_group` (`201`, requires name + >= 2 valid roommates), `send` (`201`), `react` (`200`, requires non-empty `emoji`), `typing` (`200`), and `read` (`200`).
-  - `GET /api/chat/stream`: `text/event-stream` SSE stream subscribed to `chatBroker` with 15s keep-alive pings.
+  - Both routes are auth-locked via `getCurrentUserFromRequest` (`401` when unauthenticated).
+  - `GET /api/chat`: Returns full snapshot (with permanent `group-dubai-community` pinned first) or `?since=<iso>` delta snapshot (`threads` + new `messages`).
+  - `POST /api/chat`: Supports `action`: `ensure` (`404` if unknown), `create_group` (`201`, requires name + >= 2 valid roommates), `send` (`201`, enforces authenticated `user.id` on `group-dubai-community`), `react` (`200`, requires non-empty `emoji`), `typing` (`200`), and `read` (`200`).
+  - `GET /api/chat/stream`: Auth-locked `text/event-stream` SSE stream subscribed to `chatBroker` with 15s keep-alive pings.
 
 ## Frontend App Routes & State (`src/app/*`, `src/context/app-state.tsx`)
 - **`AppStateProvider` (`src/context/app-state.tsx`):** Hydrates from `localStorage` (`propsearch_uae_state_v1`), syncs authenticated state from `GET /api/auth/me`, and debounces authenticated writes to `PATCH /api/account/state`.

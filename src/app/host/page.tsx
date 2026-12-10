@@ -86,7 +86,7 @@ export default function HostPage() {
       area,
       neighborhood: neighborhood.trim() || area,
       addressSummary: `${neighborhood.trim() || area}, ${area}, Dubai`,
-      coordinates: { x: 50, y: 50 },
+      coordinates: { x: 50, y: 50, lat: 25.1865, lng: 55.2644 },
       housingType,
       monthlyRentAed: parsedNumbers.monthlyRentAed,
       maxGuests: housingType === "1BR Apartment" ? 3 : housingType === "Studio" ? 2 : 1,

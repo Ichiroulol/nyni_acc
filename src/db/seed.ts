@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getDb } from "./index";
-import { chatMessages, chatThreads } from "./schema";
+import { chatMessages, chatThreads, listings } from "./schema";
+import { LISTINGS } from "../data/listings";
 import { INITIAL_MESSAGES, INITIAL_THREADS } from "../data/messages";
 import { dbRepo, seedPostgresIfEmpty } from "./repo";
 
@@ -34,27 +35,72 @@ async function main(): Promise<void> {
   const db = getDb();
   if (db) {
     await seedPostgresIfEmpty(db);
-    // Ensure newly added seed threads & messages (such as Dubai group chats) are present idempotently
-    for (const thread of INITIAL_THREADS) {
+    const nowIso = new Date().toISOString();
+
+    // Upsert listings so updated coordinates (lat/lng) in LISTINGS are written to Neon Postgres
+    for (const item of LISTINGS) {
       await db
-        .insert(chatThreads)
+        .insert(listings)
         .values({
-          id: thread.id,
-          kind: thread.kind,
-          participantId: thread.participantId,
-          participantName: thread.participantName,
-          participantSubtitle: thread.participantSubtitle,
-          avatarInitials: thread.avatarInitials,
-          avatarTone: thread.avatarTone,
-          activeNow: thread.activeNow,
-          lastActiveText: thread.lastActiveText,
-          unreadCount: thread.unreadCount,
-          listingId: thread.listingId ?? null,
-          roommateId: thread.roommateId ?? null,
-          members: thread.members ?? null,
-          updatedAt: new Date().toISOString(),
+          id: item.id,
+          ownerUserId: null,
+          title: item.title,
+          area: item.area,
+          neighborhood: item.neighborhood,
+          housingType: item.housingType,
+          monthlyRentAed: item.monthlyRentAed,
+          payload: item,
+          createdAt: nowIso,
         })
-        .onConflictDoNothing();
+        .onConflictDoUpdate({
+          target: listings.id,
+          set: {
+            title: item.title,
+            area: item.area,
+            neighborhood: item.neighborhood,
+            housingType: item.housingType,
+            monthlyRentAed: item.monthlyRentAed,
+            payload: item,
+          },
+        });
+    }
+
+    // Ensure newly added seed threads & messages (including permanent Dubai Community Chat) are present idempotently
+    for (const thread of INITIAL_THREADS) {
+      const values = {
+        id: thread.id,
+        kind: thread.kind,
+        participantId: thread.participantId,
+        participantName: thread.participantName,
+        participantSubtitle: thread.participantSubtitle,
+        avatarInitials: thread.avatarInitials,
+        avatarTone: thread.avatarTone,
+        activeNow: thread.activeNow,
+        lastActiveText: thread.lastActiveText,
+        unreadCount: thread.unreadCount,
+        listingId: thread.listingId ?? null,
+        roommateId: thread.roommateId ?? null,
+        members: thread.members ?? null,
+        updatedAt: nowIso,
+      };
+      if (thread.id === "group-dubai-community") {
+        await db
+          .insert(chatThreads)
+          .values(values)
+          .onConflictDoUpdate({
+            target: chatThreads.id,
+            set: {
+              participantName: thread.participantName,
+              participantSubtitle: thread.participantSubtitle,
+              avatarInitials: thread.avatarInitials,
+              avatarTone: thread.avatarTone,
+              activeNow: thread.activeNow,
+              lastActiveText: thread.lastActiveText,
+            },
+          });
+      } else {
+        await db.insert(chatThreads).values(values).onConflictDoNothing();
+      }
     }
     for (const msg of INITIAL_MESSAGES) {
       await db

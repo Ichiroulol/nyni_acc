@@ -188,12 +188,12 @@ function ExploreContent() {
         </div>
       </div>
 
-      {/* Mobile compact filter + sort bar */}
+      {/* Mobile compact filter + sort + [List | Map] bar */}
       <div className="mt-4 flex items-center gap-2 md:hidden">
         <button
           type="button"
           onClick={() => setMobileSheetOpen(true)}
-          className="btn-tactile inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-4 text-sm font-semibold text-[#111827]"
+          className="btn-tactile inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#0B5D5D]"
         >
           <SlidersHorizontal className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
           <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
@@ -206,13 +206,46 @@ function ExploreContent() {
           id="mobile-sort"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as NonNullable<ListingFilters["sortBy"]>)}
-          className="h-11 rounded-lg border border-[#BDB7AC] bg-white px-3 text-base font-medium text-[#111827]"
+          className="h-11 min-w-0 flex-1 rounded-lg border border-[#BDB7AC] bg-white px-3 text-sm font-medium text-[#111827]"
         >
           <option value="recommended">Recommended</option>
           <option value="price-asc">Lowest true cost</option>
           <option value="price-desc">Highest cost</option>
           <option value="walk-asc">Closest to transit</option>
         </select>
+
+        <div
+          role="group"
+          aria-label="Mobile view mode"
+          className="inline-flex h-11 shrink-0 items-center rounded-lg border border-[#D6D1C7] bg-white p-1"
+        >
+          <button
+            type="button"
+            aria-pressed={mobileView === "list"}
+            onClick={() => setMobileView("list")}
+            className={`inline-flex h-9 items-center gap-1 rounded-md px-2 text-xs font-semibold transition-colors ${
+              mobileView === "list"
+                ? "bg-[#0B5D5D] text-white"
+                : "text-[#374151] hover:text-[#111827]"
+            }`}
+          >
+            <LayoutGrid className="h-3 w-3" aria-hidden="true" />
+            <span>List</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={mobileView === "map"}
+            onClick={() => setMobileView("map")}
+            className={`inline-flex h-9 items-center gap-1 rounded-md px-2 text-xs font-semibold transition-colors ${
+              mobileView === "map"
+                ? "bg-[#0B5D5D] text-white"
+                : "text-[#374151] hover:text-[#111827]"
+            }`}
+          >
+            <MapIcon className="h-3 w-3" aria-hidden="true" />
+            <span>Map</span>
+          </button>
+        </div>
       </div>
 
       {/* Desktop inline filter bar */}
@@ -403,7 +436,7 @@ function ExploreContent() {
         <div className="mt-6">
           {/* Mobile Map View */}
           {mobileView === "map" && (
-            <div className="md:hidden h-[68dvh]">
+            <div className="md:hidden">
               <UaeMapPanel
                 listings={results}
                 activeListingId={activeListingId}
@@ -449,29 +482,6 @@ function ExploreContent() {
         </div>
       )}
 
-      {/* Mobile Floating Map/List Toggle Pill */}
-      {results.length > 0 && (
-        <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 md:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileView((v) => (v === "list" ? "map" : "list"))}
-            className="btn-tactile inline-flex h-11 items-center gap-2 rounded-full bg-[#14191F] px-5 text-sm font-semibold text-white shadow-flat-card"
-          >
-            {mobileView === "list" ? (
-              <>
-                <MapIcon className="h-4 w-4" aria-hidden="true" />
-                <span>Map</span>
-              </>
-            ) : (
-              <>
-                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-                <span>List</span>
-              </>
-            )}
-          </button>
-        </div>
-      )}
-
       {/* Mobile Filter Bottom Sheet */}
       {mobileSheetOpen && (
         <div
@@ -483,23 +493,23 @@ function ExploreContent() {
           <div
             aria-hidden="true"
             onClick={() => setMobileSheetOpen(false)}
-            className="motion-scrim fixed inset-0 bg-[#14191F]/40"
+            className="motion-scrim fixed inset-0 bg-[#111827]/40"
           />
           <div className="motion-sheet-up relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white">
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] px-4 py-3">
-              <h2 className="text-base font-semibold text-[#14191F]">Filter homes</h2>
+            <div className="flex items-center justify-between border-b border-[#D6D1C7] px-4 py-3">
+              <h2 className="text-base font-semibold text-[#111827]">Filter homes</h2>
               <button
                 type="button"
                 aria-label="Close filters"
                 onClick={() => setMobileSheetOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4A525D]"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#374151]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
             <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4">
               <div>
-                <label htmlFor="m-query" className="block text-xs font-semibold text-[#4A525D]">
+                <label htmlFor="m-query" className="block text-xs font-semibold text-[#374151]">
                   Search area or station
                 </label>
                 <input
@@ -508,7 +518,7 @@ function ExploreContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="JLT, DMCC, Academic City…"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base text-[#14191F]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-base text-[#111827]"
                 />
               </div>
               <div>
@@ -530,14 +540,14 @@ function ExploreContent() {
                 </select>
               </div>
               <div>
-                <label htmlFor="m-type" className="block text-xs font-semibold text-[#4A525D]">
+                <label htmlFor="m-type" className="block text-xs font-semibold text-[#374151]">
                   Housing Type
                 </label>
                 <select
                   id="m-type"
                   value={housingType}
                   onChange={(e) => setHousingType(e.target.value as HousingType | "All")}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base text-[#14191F]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-base text-[#111827]"
                 >
                   <option value="All">All types</option>
                   <option value="Studio">Studio</option>
@@ -547,14 +557,14 @@ function ExploreContent() {
                 </select>
               </div>
               <div>
-                <label htmlFor="m-budget" className="block text-xs font-semibold text-[#4A525D]">
+                <label htmlFor="m-budget" className="block text-xs font-semibold text-[#374151]">
                   Max Monthly Budget
                 </label>
                 <select
                   id="m-budget"
                   value={maxBudget}
                   onChange={(e) => setMaxBudget(e.target.value)}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base text-[#14191F]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-base text-[#111827]"
                 >
                   <option value="All">Any budget</option>
                   <option value="1500">AED 1,500</option>
@@ -570,8 +580,8 @@ function ExploreContent() {
                   onClick={() => setBillsIncludedOnly((v) => !v)}
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     billsIncludedOnly
-                      ? "border-[#0F5C5C] bg-[#0F5C5C] text-white"
-                      : "border-[#E5E0D8] bg-[#FAF8F5] text-[#14191F]"
+                      ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                      : "border-[#D6D1C7] bg-[#F7F6F2] text-[#111827]"
                   }`}
                 >
                   Bills included
@@ -581,8 +591,8 @@ function ExploreContent() {
                   onClick={() => setNearMetroOnly((v) => !v)}
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     nearMetroOnly
-                      ? "border-[#0F5C5C] bg-[#0F5C5C] text-white"
-                      : "border-[#E5E0D8] bg-[#FAF8F5] text-[#14191F]"
+                      ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                      : "border-[#D6D1C7] bg-[#F7F6F2] text-[#111827]"
                   }`}
                 >
                   ≤10 min transit
@@ -592,19 +602,19 @@ function ExploreContent() {
                   onClick={() => setVideoTourOnly((v) => !v)}
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     videoTourOnly
-                      ? "border-[#0F5C5C] bg-[#0F5C5C] text-white"
-                      : "border-[#E5E0D8] bg-[#FAF8F5] text-[#14191F]"
+                      ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                      : "border-[#D6D1C7] bg-[#F7F6F2] text-[#111827]"
                   }`}
                 >
                   Video tour
                 </button>
               </div>
             </div>
-            <div className="flex items-center gap-3 border-t border-[#E5E0D8] p-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+            <div className="flex items-center gap-3 border-t border-[#D6D1C7] p-4 pb-[max(16px,env(safe-area-inset-bottom))]">
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="h-12 rounded-lg border border-[#E5E0D8] px-4 text-sm font-semibold text-[#14191F]"
+                className="h-12 rounded-lg border border-[#D6D1C7] px-4 text-sm font-semibold text-[#111827]"
               >
                 Reset
               </button>
@@ -625,7 +635,7 @@ function ExploreContent() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#4A525D]">Loading homes…</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#374151]">Loading homes…</div>}>
       <ExploreContent />
     </Suspense>
   );

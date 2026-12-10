@@ -1,5 +1,7 @@
+import { DUBAI_TRANSIT_STATIONS } from "@/data/lifestyle";
 import type {
   ChequePlan,
+  DubaiTransitStation,
   Listing,
   ListingFilters,
   RoommateProfile,
@@ -276,4 +278,53 @@ export function findTransitRoutes(
       route.toHub.toLowerCase().includes(toNeedle);
     return fromMatch && toMatch;
   });
+}
+
+const EARTH_RADIUS_M = 6371000;
+
+export function calculateDistanceMeters(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(EARTH_RADIUS_M * c);
+}
+
+export function formatDistance(meters: number): string {
+  if (!Number.isFinite(meters) || meters < 0) return "0 m";
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  return `${(meters / 1000).toFixed(1)} km`;
+}
+
+export interface NearbyTransitResult {
+  station: DubaiTransitStation;
+  distanceMeters: number;
+  distanceLabel: string;
+  walkMinutes: number;
+}
+
+export function getNearestDubaiTransit(
+  lat: number,
+  lng: number,
+  limit = 3
+): NearbyTransitResult[] {
+  return DUBAI_TRANSIT_STATIONS.map((station) => {
+    const distanceMeters = calculateDistanceMeters(lat, lng, station.lat, station.lng);
+    return {
+      station,
+      distanceMeters,
+      distanceLabel: formatDistance(distanceMeters),
+      walkMinutes: Math.max(1, Math.round(distanceMeters / 75)),
+    };
+  })
+    .sort((a, b) => a.distanceMeters - b.distanceMeters)
+    .slice(0, limit);
 }

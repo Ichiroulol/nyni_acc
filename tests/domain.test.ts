@@ -1,11 +1,14 @@
 import { describe, it, expect } from "vitest";
 import {
   calculateCompatibility,
+  calculateDistanceMeters,
   calculateStayQuote,
   calculateTrueCost,
   filterListings,
   findTransitRoutes,
   formatAed,
+  formatDistance,
+  getNearestDubaiTransit,
   isDateBlocked,
   rangeHasBlockedDate,
 } from "@/lib/domain";
@@ -17,7 +20,7 @@ const inclusiveListing: Listing = {
   area: "Dubai Academic City",
   neighborhood: "Dubai Academic City",
   addressSummary: "Academic City, Dubai",
-  coordinates: { x: 64, y: 42 },
+  coordinates: { x: 64, y: 42, lat: 25.128, lng: 55.414 },
   housingType: "Private Room",
   monthlyRentAed: 2250,
   maxGuests: 1,
@@ -210,5 +213,18 @@ describe("Domain engines", () => {
     expect(findTransitRoutes(routes, "jlt", "knowledge")).toHaveLength(1);
     expect(findTransitRoutes(routes, "All", "All")).toHaveLength(1);
     expect(findTransitRoutes(routes, "Business Bay", "All")).toHaveLength(0);
+  });
+
+  it("computes Haversine distances, formats meters/km, and finds nearest Dubai transit", () => {
+    expect(calculateDistanceMeters(25.0695, 55.1413, 25.0695, 55.1413)).toBe(0);
+    expect(formatDistance(150)).toBe("150 m");
+    expect(formatDistance(1240)).toBe("1.2 km");
+    expect(formatDistance(-5)).toBe("0 m");
+
+    const nearestToJlt = getNearestDubaiTransit(25.0695, 55.1413, 3);
+    expect(nearestToJlt).toHaveLength(3);
+    expect(nearestToJlt[0].station.name).toMatch(/DMCC Metro/i);
+    expect(nearestToJlt[0].distanceMeters).toBeLessThanOrEqual(500);
+    expect(nearestToJlt[0].walkMinutes).toBeGreaterThanOrEqual(1);
   });
 });

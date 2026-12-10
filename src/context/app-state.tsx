@@ -35,6 +35,7 @@ interface PersistedState {
 
 interface AppStateContextValue extends PersistedState {
   authUser: AuthUser | null;
+  authLoading: boolean;
   refreshAuth: () => Promise<void>;
   toggleSavedListing: (id: string) => void;
   toggleSavedDeal: (id: string) => void;
@@ -61,13 +62,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [persisted, setPersisted] = useState<PersistedState>(INITIAL_PERSISTED);
   const [hydrated, setHydrated] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(2);
   const [isMobileThreadOpen, setMobileThreadOpen] = useState(false);
   const [isShortlistOpen, setShortlistOpen] = useState(false);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refreshAuth = useCallback(async () => {
-    if (typeof fetch !== "function") return;
+    if (typeof fetch !== "function") {
+      setAuthLoading(false);
+      return;
+    }
     try {
       const res = await fetch("/api/auth/me");
       if (!res.ok) return;
@@ -96,6 +101,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       }
     } catch {
       // Ignore offline/test fetch failures.
+    } finally {
+      setAuthLoading(false);
     }
   }, []);
 
@@ -157,6 +164,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     () => ({
       ...persisted,
       authUser,
+      authLoading,
       refreshAuth,
       toggleSavedListing: (id: string) =>
         setPersisted((prev) => ({
@@ -188,7 +196,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       isShortlistOpen,
       setShortlistOpen,
     }),
-    [persisted, authUser, refreshAuth, unreadMessagesCount, isMobileThreadOpen, isShortlistOpen]
+    [persisted, authUser, authLoading, refreshAuth, unreadMessagesCount, isMobileThreadOpen, isShortlistOpen]
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

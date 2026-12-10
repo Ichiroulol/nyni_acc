@@ -2,6 +2,19 @@ import type { ChatMessage, ChatThread } from "@/lib/types";
 
 export const INITIAL_THREADS: ChatThread[] = [
   {
+    id: "group-dubai-community",
+    kind: "group",
+    isPermanent: true,
+    participantId: "dubai-community",
+    participantName: "Dubai Community Chat",
+    participantSubtitle: "Permanent public group · All verified accounts",
+    avatarInitials: "DC",
+    avatarTone: "teal",
+    activeNow: true,
+    lastActiveText: "Live",
+    unreadCount: 0,
+  },
+  {
     id: "roommate-rm-layla",
     kind: "roommate",
     participantId: "rm-layla",
@@ -108,6 +121,28 @@ const now = Date.now();
 const minsAgo = (m: number) => new Date(now - m * 60000).toISOString();
 
 export const INITIAL_MESSAGES: ChatMessage[] = [
+  {
+    id: "msg-community-1",
+    threadId: "group-dubai-community",
+    senderId: "rm-layla",
+    senderName: "Layla Al Mazrouei",
+    senderTone: "#0F5C5C",
+    body: "Marhaba everyone! Welcome to Dubai Community Chat — share chiller-free flat leads, DEWA tips, or Nol Metro commute advice.",
+    createdAt: minsAgo(45),
+    reactions: { "👋": ["rm-zayd"] },
+    status: "seen",
+  },
+  {
+    id: "msg-community-2",
+    threadId: "group-dubai-community",
+    senderId: "rm-zayd",
+    senderName: "Zayd Rahman",
+    senderTone: "#C86D4B",
+    body: "Tip for newcomers: check DMCC & Sobha Realty Metro walk times before signing 1-cheque vs 4-cheque leases.",
+    createdAt: minsAgo(22),
+    reactions: {},
+    status: "seen",
+  },
   {
     id: "msg-1",
     threadId: "roommate-rm-layla",

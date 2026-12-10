@@ -25,7 +25,7 @@ export interface Listing {
   area: DubaiArea;
   neighborhood: string;
   addressSummary: string;
-  coordinates: { x: number; y: number };
+  coordinates: { x: number; y: number; lat: number; lng: number };
   housingType: HousingType;
   monthlyRentAed: number;
   maxGuests: number;
@@ -161,6 +161,7 @@ export interface ChatThread {
   listingId?: string;
   roommateId?: string;
   members?: ChatMember[];
+  isPermanent?: boolean;
 }
 
 export interface ChatMessage {
@@ -218,4 +219,14 @@ export interface DiscountStore {
   discountLabel: string;
   promoCode: string;
   eligibility: string;
+}
+
+export interface DubaiTransitStation {
+  id: string;
+  name: string;
+  line: TransitLine;
+  lat: number;
+  lng: number;
+  frequencyMinutes: number;
+  nolZone: string;
 }

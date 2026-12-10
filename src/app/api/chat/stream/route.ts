@@ -1,3 +1,5 @@
+import { NextResponse } from "next/server";
+import { getCurrentUserFromRequest } from "@/lib/auth";
 import { chatBroker } from "@/lib/chat-broker";
 import type { ChatRealtimeEvent } from "@/lib/types";
 
@@ -5,6 +7,14 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
+  const user = await getCurrentUserFromRequest(request);
+  if (!user) {
+    return NextResponse.json(
+      { error: "Sign in required to access PropSearch messages." },
+      { status: 401 }
+    );
+  }
+
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({

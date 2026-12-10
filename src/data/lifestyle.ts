@@ -1,4 +1,4 @@
-import type { DiscountStore, FoodSpot, TransitRoute } from "@/lib/types";
+import type { DiscountStore, DubaiTransitStation, FoodSpot, TransitRoute } from "@/lib/types";
 
 export const TRANSIT_ROUTES: TransitRoute[] = [
   {
@@ -272,4 +272,22 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     promoCode: "DXBSTUDY10",
     eligibility: "Dubai university student card",
   },
+];
+
+export const DUBAI_TRANSIT_STATIONS: DubaiTransitStation[] = [
+  { id: "st-dmcc", name: "DMCC Metro Station", line: "Red", lat: 25.0706, lng: 55.1404, frequencyMinutes: 4, nolZone: "Zone 2" },
+  { id: "st-sobha", name: "Sobha Realty Metro Station", line: "Red", lat: 25.0785, lng: 55.1462, frequencyMinutes: 4, nolZone: "Zone 2" },
+  { id: "st-dic", name: "Dubai Internet City Metro", line: "Red", lat: 25.0989, lng: 55.1714, frequencyMinutes: 4, nolZone: "Zone 2" },
+  { id: "st-mashreq", name: "InsuranceMarket (Mashreq) Metro", line: "Red", lat: 25.1112, lng: 55.1903, frequencyMinutes: 4, nolZone: "Zone 2" },
+  { id: "st-gardens", name: "The Gardens Metro Station", line: "Red", lat: 25.0433, lng: 55.1342, frequencyMinutes: 5, nolZone: "Zone 2" },
+  { id: "st-ibn-battuta", name: "Ibn Battuta Metro Station", line: "Red", lat: 25.0405, lng: 55.1173, frequencyMinutes: 5, nolZone: "Zone 2" },
+  { id: "st-business-bay", name: "Business Bay Metro Station", line: "Red", lat: 25.1916, lng: 55.2602, frequencyMinutes: 4, nolZone: "Zone 6" },
+  { id: "st-emirates-towers", name: "Emirates Towers Metro", line: "Red", lat: 25.2175, lng: 55.2825, frequencyMinutes: 4, nolZone: "Zone 6" },
+  { id: "st-financial-centre", name: "Financial Centre Metro", line: "Red", lat: 25.2102, lng: 55.2768, frequencyMinutes: 4, nolZone: "Zone 6" },
+  { id: "st-stadium", name: "Stadium Metro Station", line: "Green", lat: 25.2804, lng: 55.3636, frequencyMinutes: 5, nolZone: "Zone 5" },
+  { id: "st-al-nahda", name: "Al Nahda Metro Station", line: "Green", lat: 25.2845, lng: 55.3676, frequencyMinutes: 5, nolZone: "Zone 5" },
+  { id: "st-knowledge-village", name: "Knowledge Village Tram", line: "Tram", lat: 25.1032, lng: 55.1649, frequencyMinutes: 6, nolZone: "Zone 2" },
+  { id: "st-jbr-1", name: "Jumeirah Beach Residence 1 Tram", line: "Tram", lat: 25.0779, lng: 55.1333, frequencyMinutes: 6, nolZone: "Zone 2" },
+  { id: "st-academic-city-bus", name: "Dubai Academic City Bus Hub (F29)", line: "Bus", lat: 25.1225, lng: 55.4148, frequencyMinutes: 12, nolZone: "Zone 3" },
+  { id: "st-dso-hq", name: "DSO Headquarters Bus Stop (320/X25)", line: "Bus", lat: 25.1211, lng: 55.3779, frequencyMinutes: 10, nolZone: "Zone 3" },
 ];

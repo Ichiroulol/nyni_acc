@@ -304,10 +304,17 @@ function toChatThread(row: typeof chatThreads.$inferSelect): ChatThread {
     activeNow: row.activeNow,
     lastActiveText: row.lastActiveText,
     unreadCount: row.unreadCount,
+    ...(row.id === "group-dubai-community" ? { isPermanent: true } : {}),
     ...(row.listingId ? { listingId: row.listingId } : {}),
     ...(row.roommateId ? { roommateId: row.roommateId } : {}),
     ...(row.members ? { members: row.members } : {}),
   };
+}
+
+function pinPermanentThreads(threads: ChatThread[]): ChatThread[] {
+  const isPerm = (t: ChatThread) =>
+    Boolean(t.isPermanent || t.id === "group-dubai-community");
+  return [...threads].sort((a, b) => Number(isPerm(b)) - Number(isPerm(a)));
 }
 
 function toChatMessage(row: typeof chatMessages.$inferSelect): ChatMessage {
@@ -787,10 +794,11 @@ export const dbRepo = {
     const db = getDb();
     if (!db) {
       const store = getLocalStore();
+      const sortedThreads = [...store.chatThreads]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .map(({ updatedAt: _u, ...thread }) => clone(thread));
       return {
-        threads: [...store.chatThreads]
-          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-          .map(({ updatedAt: _u, ...thread }) => clone(thread)),
+        threads: pinPermanentThreads(sortedThreads),
         messages: clone(store.chatMessages).sort((a, b) =>
           a.createdAt.localeCompare(b.createdAt)
         ),
@@ -802,7 +810,7 @@ export const dbRepo = {
       db.select().from(chatMessages).orderBy(asc(chatMessages.createdAt)),
     ]);
     return {
-      threads: threadRows.map(toChatThread),
+      threads: pinPermanentThreads(threadRows.map(toChatThread)),
       messages: messageRows.map(toChatMessage),
     };
   },
@@ -814,10 +822,11 @@ export const dbRepo = {
     const db = getDb();
     if (!db) {
       const store = getLocalStore();
+      const sortedThreads = [...store.chatThreads]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .map(({ updatedAt: _u, ...thread }) => clone(thread));
       return {
-        threads: [...store.chatThreads]
-          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-          .map(({ updatedAt: _u, ...thread }) => clone(thread)),
+        threads: pinPermanentThreads(sortedThreads),
         messages: clone(
           store.chatMessages.filter((m) => m.createdAt > sinceIso)
         ).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
@@ -833,7 +842,7 @@ export const dbRepo = {
         .orderBy(asc(chatMessages.createdAt)),
     ]);
     return {
-      threads: threadRows.map(toChatThread),
+      threads: pinPermanentThreads(threadRows.map(toChatThread)),
       messages: messageRows.map(toChatMessage),
     };
   },

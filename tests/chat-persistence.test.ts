@@ -1,19 +1,58 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { GET, POST } from "@/app/api/chat/route";
+import { dbRepo } from "@/db/repo";
+import {
+  createSessionCookieValue,
+  hashPassword,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth";
 
 describe("Chat persistence, delta sync, and Dubai group chats API", () => {
+  const testUser = {
+    id: `user-chat-persist-${Date.now()}`,
+    email: `chat-persist-${Date.now()}@uowd.ac.ae`,
+    name: "Noura Al Kaabi",
+    role: "student" as const,
+    isVerifiedStudent: true,
+    createdAt: new Date().toISOString(),
+  };
+  let sessionCookie = "";
+
+  beforeAll(async () => {
+    await dbRepo.createUser({
+      ...testUser,
+      passwordHash: hashPassword("Secret123!"),
+    });
+    const { token, tokenHash, expiresAt } = createSessionCookieValue();
+    await dbRepo.createSession({
+      id: `sess-persist-${Date.now()}`,
+      userId: testUser.id,
+      tokenHash,
+      expiresAt,
+      createdAt: new Date().toISOString(),
+    });
+    sessionCookie = `${SESSION_COOKIE_NAME}=${token}`;
+  });
+
   it("includes seeded Dubai group chats alongside 1:1 threads in GET /api/chat", async () => {
-    const res = await GET(new Request("http://localhost/api/chat"));
+    const res = await GET(
+      new Request("http://localhost/api/chat", {
+        headers: { Cookie: sessionCookie },
+      })
+    );
     expect(res.status).toBe(200);
     const data = await res.json();
+
+    expect(data.threads[0]?.id).toBe("group-dubai-community");
 
     const groupIds = data.threads
       .filter((t: { kind: string }) => t.kind === "group")
       .map((t: { id: string }) => t.id);
 
+    expect(groupIds).toContain("group-dubai-community");
     expect(groupIds).toContain("group-dubai-flatmates");
     expect(groupIds).toContain("group-dubai-students");
-    expect(data.threads.length).toBeGreaterThanOrEqual(7);
+    expect(data.threads.length).toBeGreaterThanOrEqual(8);
   });
 
   it("persists send, react, and read mutations and supports GET /api/chat?since= delta fetch", async () => {
@@ -25,7 +64,10 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     const sendRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "send",
           threadId: "group-dubai-flatmates",
@@ -42,7 +84,8 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     // Delta fetch since beforeIso should include only the newly sent message
     const deltaRes = await GET(
       new Request(
-        `http://localhost/api/chat?since=${encodeURIComponent(beforeIso)}`
+        `http://localhost/api/chat?since=${encodeURIComponent(beforeIso)}`,
+        { headers: { Cookie: sessionCookie } }
       )
     );
     expect(deltaRes.status).toBe(200);
@@ -54,7 +97,10 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     const reactRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "react",
           threadId: "group-dubai-flatmates",
@@ -66,13 +112,16 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     );
     expect(reactRes.status).toBe(200);
     const reactData = await reactRes.json();
-    expect(reactData.reactions["✅"]).toContain("me");
+    expect(reactData.reactions["✅"]).toContain(testUser.id);
 
     // Mark thread as read and verify persisted status
     const readRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "read",
           threadId: "group-dubai-flatmates",
@@ -82,7 +131,11 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     );
     expect(readRes.status).toBe(200);
 
-    const afterRes = await GET(new Request("http://localhost/api/chat"));
+    const afterRes = await GET(
+      new Request("http://localhost/api/chat", {
+        headers: { Cookie: sessionCookie },
+      })
+    );
     const after = await afterRes.json();
     const updatedThread = after.threads.find(
       (t: { id: string }) => t.id === "group-dubai-flatmates"
@@ -91,7 +144,7 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
       (m: { id: string }) => m.id === message.id
     );
     expect(updatedThread.unreadCount).toBe(0);
-    expect(updatedMsg.reactions["✅"]).toContain("me");
+    expect(updatedMsg.reactions["✅"]).toContain(testUser.id);
     expect(updatedMsg.status).toBe("seen");
   });
 
@@ -99,7 +152,10 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     const blankNameRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "create_group",
           name: "   ",
@@ -112,7 +168,10 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     const tooFewMembersRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "create_group",
           name: "Marina Trio",
@@ -125,7 +184,10 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     const validGroupRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "create_group",
           name: "Marina 3BR Search",
@@ -138,11 +200,16 @@ describe("Chat persistence, delta sync, and Dubai group chats API", () => {
     expect(thread.kind).toBe("group");
     expect(thread.participantName).toBe("Marina 3BR Search");
     expect(thread.members).toHaveLength(3);
+    expect(thread.members[0]?.id).toBe(testUser.id);
+    expect(thread.members[0]?.name).toBe("Noura Al Kaabi");
 
     const unknownEnsureRes = await POST(
       new Request("http://localhost/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
         body: JSON.stringify({
           action: "ensure",
           threadId: "roommate-does-not-exist",

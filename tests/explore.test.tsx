@@ -54,4 +54,38 @@ describe("Explore page", () => {
     await user.click(saveBtn);
     expect(saveBtn).toHaveAttribute("aria-pressed", "true");
   });
+
+  it("renders mobile [List | Map] toggle in top bar without floating pill and shows Google Map + Dubai transit", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <AppStateProvider>
+        <ExplorePage />
+      </AppStateProvider>
+    );
+
+    expect(container.querySelector(".fixed.bottom-20")).toBeNull();
+
+    const toggleGroup = screen.getByRole("group", { name: /mobile view mode/i });
+    const listBtn = toggleGroup.querySelector('button:nth-of-type(1)') as HTMLButtonElement;
+    const mapBtn = toggleGroup.querySelector('button:nth-of-type(2)') as HTMLButtonElement;
+    expect(listBtn).toHaveAttribute("aria-pressed", "true");
+    expect(mapBtn).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(mapBtn);
+    expect(mapBtn).toHaveAttribute("aria-pressed", "true");
+
+    const iframes = screen.getAllByTitle("Dubai Google Map");
+    expect(iframes.length).toBeGreaterThan(0);
+    expect(iframes[0]).toHaveAttribute("src", expect.stringContaining("maps.google.com/maps?q="));
+
+    expect(screen.getAllByText(/nearest dubai public transport/i).length).toBeGreaterThan(0);
+
+    const routeBtns = screen.getAllByRole("button", { name: /transit route/i });
+    await user.click(routeBtns[0]);
+    expect(screen.getAllByTitle("Dubai Google Map")[0]).toHaveAttribute(
+      "src",
+      expect.stringContaining("dirflg=r")
+    );
+    expect(screen.getAllByRole("link", { name: /open in google maps/i }).length).toBeGreaterThan(0);
+  });
 });

@@ -30,21 +30,39 @@ function buildGroupInitials(name: string): string {
 
 function resolveSenderMeta(
   thread: ChatThread,
-  senderId: string
+  senderId: string,
+  explicitName?: string,
+  explicitTone?: string
 ): { senderName?: string; senderTone?: string } {
-  if (senderId === "me") {
+  const trimmedName = explicitName?.trim();
+  if (senderId === "me" && !trimmedName) {
     return { senderName: "You", senderTone: "#14191F" };
   }
   const member = thread.members?.find((m) => m.id === senderId);
   if (member) {
-    return { senderName: member.name, senderTone: member.avatarTone };
+    return {
+      senderName: trimmedName || member.name,
+      senderTone: explicitTone ?? member.avatarTone,
+    };
   }
   const roommate = ROOMMATES.find((r) => r.id === senderId);
   if (roommate) {
-    return { senderName: roommate.name, senderTone: roommate.avatarTone };
+    return {
+      senderName: trimmedName || roommate.name,
+      senderTone: explicitTone ?? roommate.avatarTone,
+    };
   }
   if (thread.participantId === senderId) {
-    return { senderName: thread.participantName, senderTone: thread.avatarTone };
+    return {
+      senderName: trimmedName || thread.participantName,
+      senderTone: explicitTone ?? thread.avatarTone,
+    };
+  }
+  if (trimmedName) {
+    return {
+      senderName: trimmedName,
+      senderTone: explicitTone ?? "#0B5D5D",
+    };
   }
   return {};
 }
@@ -123,14 +141,18 @@ export const chatBroker = {
   async createGroup(input: {
     name: string;
     memberIds: string[];
+    creator?: { id: string; name: string };
   }): Promise<ChatThread> {
     const trimmedName = input.name.trim();
     if (!trimmedName) {
       throw new Error("Please enter a group name.");
     }
 
+    const creatorId = input.creator?.id ?? "me";
+    const creatorName = input.creator?.name?.trim() || "You";
+
     const uniqueIds = Array.from(
-      new Set(input.memberIds.filter((id) => id && id !== "me"))
+      new Set(input.memberIds.filter((id) => id && id !== "me" && id !== creatorId))
     );
     const validRoommates = uniqueIds
       .map((id) => ROOMMATES.find((r) => r.id === id))
@@ -141,7 +163,12 @@ export const chatBroker = {
     }
 
     const members: ChatMember[] = [
-      { id: "me", name: "You", avatarInitials: "YO", avatarTone: "#14191F" },
+      {
+        id: creatorId,
+        name: creatorName,
+        avatarInitials: input.creator ? buildGroupInitials(creatorName) : "YO",
+        avatarTone: input.creator ? "#0B5D5D" : "#14191F",
+      },
       ...validRoommates.map((rm) => ({
         id: rm.id,
         name: rm.name,
@@ -173,6 +200,9 @@ export const chatBroker = {
   async sendMessage(input: {
     threadId: string;
     senderId: string;
+    senderName?: string;
+    senderTone?: string;
+    isSelf?: boolean;
     body: string;
     replyToId?: string;
     sharedListingId?: string;
@@ -187,7 +217,12 @@ export const chatBroker = {
       throw new Error("Conversation thread not found.");
     }
 
-    const { senderName, senderTone } = resolveSenderMeta(thread, input.senderId);
+    const { senderName, senderTone } = resolveSenderMeta(
+      thread,
+      input.senderId,
+      input.senderName,
+      input.senderTone
+    );
 
     const message: ChatMessage = {
       id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -205,7 +240,8 @@ export const chatBroker = {
 
     await dbRepo.appendChatMessage(message);
 
-    if (input.senderId !== "me") {
+    const sentBySelf = input.isSelf ?? input.senderId === "me";
+    if (!sentBySelf) {
       await dbRepo.upsertChatThread({
         ...thread,
         unreadCount: thread.unreadCount + 1,

@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
+import { getCurrentUserFromRequest } from "@/lib/auth";
 import { chatBroker } from "@/lib/chat-broker";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const UNAUTHENTICATED_ERROR = "Sign in required to access PropSearch messages.";
+
 export async function GET(request?: Request) {
+  const user = await getCurrentUserFromRequest(request);
+  if (!user) {
+    return NextResponse.json({ error: UNAUTHENTICATED_ERROR }, { status: 401 });
+  }
+
   const since = request
     ? new URL(request.url).searchParams.get("since")?.trim()
     : undefined;
@@ -15,6 +23,11 @@ export async function GET(request?: Request) {
 }
 
 export async function POST(request: Request) {
+  const user = await getCurrentUserFromRequest(request);
+  if (!user) {
+    return NextResponse.json({ error: UNAUTHENTICATED_ERROR }, { status: 401 });
+  }
+
   try {
     const raw = await request.json();
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
@@ -27,6 +40,7 @@ export async function POST(request: Request) {
       action?: "send" | "react" | "typing" | "read" | "ensure" | "create_group";
       threadId?: string;
       senderId?: string;
+      senderName?: string;
       body?: string;
       replyToId?: string;
       sharedListingId?: string;
@@ -54,14 +68,25 @@ export async function POST(request: Request) {
       const thread = await chatBroker.createGroup({
         name: payload.name ?? "",
         memberIds: Array.isArray(payload.memberIds) ? payload.memberIds : [],
+        creator: { id: user.id, name: user.name },
       });
       return NextResponse.json({ thread }, { status: 201 });
     }
 
     if (action === "send") {
+      const isPublicCommunity = threadId === "group-dubai-community";
+      const senderId = isPublicCommunity
+        ? user.id
+        : payload.senderId && payload.senderId !== "me"
+          ? payload.senderId
+          : user.id;
+      const isSelf = senderId === user.id;
+      const senderName = isSelf ? user.name : payload.senderName;
       const message = await chatBroker.sendMessage({
         threadId,
-        senderId: payload.senderId ?? "me",
+        senderId,
+        senderName,
+        isSelf,
         body: payload.body ?? "",
         replyToId: payload.replyToId,
         sharedListingId: payload.sharedListingId,
@@ -82,28 +107,34 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+      const userId =
+        payload.userId && payload.userId !== "me" ? payload.userId : user.id;
       const reactions = await chatBroker.toggleReaction({
         threadId,
         messageId: payload.messageId ?? "",
         emoji,
-        userId: payload.userId ?? "me",
+        userId,
       });
       return NextResponse.json({ reactions });
     }
 
     if (action === "typing") {
+      const userId =
+        payload.userId && payload.userId !== "me" ? payload.userId : user.id;
       chatBroker.setTyping({
         threadId,
-        userId: payload.userId ?? "me",
+        userId,
         isTyping: Boolean(payload.isTyping),
       });
       return NextResponse.json({ ok: true });
     }
 
     if (action === "read") {
+      const readerId =
+        payload.readerId && payload.readerId !== "me" ? payload.readerId : user.id;
       await chatBroker.markRead({
         threadId,
-        readerId: payload.readerId ?? "me",
+        readerId,
       });
       return NextResponse.json({ ok: true });
     }

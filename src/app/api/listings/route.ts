@@ -29,17 +29,17 @@ const DEFAULT_DUBAI_PHOTOS = [
   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
 ];
 
-const AREA_COORDINATES: Record<string, { x: number; y: number }> = {
-  JLT: { x: 34, y: 66 },
-  "Dubai Marina": { x: 28, y: 70 },
-  "Barsha Heights": { x: 40, y: 58 },
-  "Business Bay": { x: 54, y: 46 },
-  DIFC: { x: 56, y: 42 },
-  "Dubai Academic City": { x: 64, y: 58 },
-  "Knowledge Park": { x: 35, y: 62 },
-  "Al Nahda 1": { x: 74, y: 24 },
-  "Discovery Gardens": { x: 30, y: 76 },
-  "Dubai Silicon Oasis": { x: 68, y: 52 },
+const AREA_COORDINATES: Record<string, { x: number; y: number; lat: number; lng: number }> = {
+  JLT: { x: 34, y: 66, lat: 25.0695, lng: 55.1413 },
+  "Dubai Marina": { x: 28, y: 70, lat: 25.0772, lng: 55.1348 },
+  "Barsha Heights": { x: 40, y: 58, lat: 25.0985, lng: 55.1742 },
+  "Business Bay": { x: 54, y: 46, lat: 25.1865, lng: 55.2644 },
+  DIFC: { x: 56, y: 42, lat: 25.2116, lng: 55.2815 },
+  "Dubai Academic City": { x: 64, y: 58, lat: 25.1212, lng: 55.4126 },
+  "Knowledge Park": { x: 35, y: 62, lat: 25.1029, lng: 55.1624 },
+  "Al Nahda 1": { x: 74, y: 24, lat: 25.2869, lng: 55.3679 },
+  "Discovery Gardens": { x: 30, y: 76, lat: 25.0419, lng: 55.1381 },
+  "Dubai Silicon Oasis": { x: 68, y: 52, lat: 25.1257, lng: 55.3821 },
 };
 
 function slugify(value: string): string {
@@ -244,7 +244,7 @@ export async function POST(request: Request) {
       typeof body.addressSummary === "string" && body.addressSummary.trim()
         ? body.addressSummary.trim()
         : `${neighborhood}, ${area}, Dubai`,
-    coordinates: AREA_COORDINATES[area] ?? { x: 50, y: 50 },
+    coordinates: AREA_COORDINATES[area] ?? { x: 50, y: 50, lat: 25.1865, lng: 55.2644 },
     housingType,
     monthlyRentAed: Math.round(monthlyRentAed),
     maxGuests:

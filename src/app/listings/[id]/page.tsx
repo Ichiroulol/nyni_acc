@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2, MapPin, ShieldCheck, Train } from "lucide-reac
 import { dbRepo } from "@/db/repo";
 import { MediaTourGallery } from "@/components/media-tour-gallery";
 import { CostBreakdownCard } from "@/components/cost-breakdown-card";
+import { UaeMapPanel } from "@/components/uae-map-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -109,26 +110,29 @@ export default async function ListingDetailPage({
             </dl>
           </section>
 
-          {/* Transit & Commutes */}
-          <section className="rounded-[14px] border border-[#E5E0D8] bg-white p-5">
-            <h2 className="text-lg font-bold text-[#14191F]">Transit &amp; Commutes</h2>
-            <p className="mt-2 flex items-center gap-2 text-sm text-[#4A525D]">
-              <Train className="h-4 w-4 text-[#0F5C5C]" aria-hidden="true" />
+          {/* Location, Google Map & Public Transport */}
+          <section className="rounded-[14px] border border-[#D6D1C7] bg-white p-5">
+            <h2 className="text-lg font-bold text-[#111827]">Location &amp; Public Transport</h2>
+            <p className="mt-2 flex items-center gap-2 text-sm text-[#374151]">
+              <Train className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>
-                <strong className="font-semibold text-[#14191F]">
+                <strong className="font-semibold text-[#111827]">
                   {listing.transit.walkMinutes} min walk
                 </strong>{" "}
                 to {listing.transit.nearestStation} ({listing.transit.line})
               </span>
             </p>
+            <div className="mt-4">
+              <UaeMapPanel listings={[listing]} activeListingId={listing.id} singleListingMode />
+            </div>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {listing.transit.hubCommutes.map((commute) => (
                 <div
                   key={commute.hub}
-                  className="rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] p-3"
+                  className="rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-3"
                 >
-                  <p className="text-sm font-semibold text-[#14191F]">{commute.hub}</p>
-                  <p className="mt-1 tabular-nums text-xs text-[#4A525D]">
+                  <p className="text-sm font-semibold text-[#111827]">{commute.hub}</p>
+                  <p className="mt-1 tabular-nums text-xs text-[#374151]">
                     {commute.minutes} min · {commute.mode}
                   </p>
                 </div>

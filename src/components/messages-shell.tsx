@@ -23,7 +23,8 @@ import { useAppState } from "@/context/app-state";
 import { ChatBubble } from "@/components/chat-bubble";
 
 export function MessagesShell({ initialThreadId }: { initialThreadId?: string }) {
-  const { setUnreadMessagesCount, setMobileThreadOpen } = useAppState();
+  const { authUser, authLoading, setUnreadMessagesCount, setMobileThreadOpen } =
+    useAppState();
 
   const [threads, setThreads] = useState<ChatThread[]>(INITIAL_THREADS);
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -67,17 +68,25 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
+  const autoReplyTimerRef = useRef<number | null>(null);
   const lastSyncedAtRef = useRef<string>(
     INITIAL_MESSAGES[INITIAL_MESSAGES.length - 1]?.createdAt ?? new Date(0).toISOString()
   );
+
+  useEffect(() => {
+    if (authUser?.id) {
+      setActingAsId(authUser.id);
+    }
+  }, [authUser?.id]);
 
   useEffect(() => {
     setMobileThreadOpen(mobileShowThread);
     return () => setMobileThreadOpen(false);
   }, [mobileShowThread, setMobileThreadOpen]);
 
-  // Load latest snapshot + ensure deep-linked thread exists
+  // Load latest snapshot + ensure deep-linked thread exists (only when authenticated)
   useEffect(() => {
+    if (authLoading || !authUser) return;
     let mounted = true;
     const load = async () => {
       try {
@@ -114,9 +123,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     return () => {
       mounted = false;
     };
-  }, [initialThreadId]);
+  }, [initialThreadId, authLoading, authUser]);
 
   const applyRealtimeEvent = (event: ChatRealtimeEvent) => {
+    const selfId = authUser?.id ?? "me";
     if (event.type === "message") {
       if (event.message.createdAt > lastSyncedAtRef.current) {
         lastSyncedAtRef.current = event.message.createdAt;
@@ -132,7 +142,9 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 activeNow: true,
                 lastActiveText: "Active now",
                 unreadCount:
-                  event.message.senderId !== "me" && event.threadId !== activeThreadId
+                  event.message.senderId !== selfId &&
+                  event.message.senderId !== "me" &&
+                  event.threadId !== activeThreadId
                     ? t.unreadCount + 1
                     : t.unreadCount,
               }
@@ -158,7 +170,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             : m
         )
       );
-      if (event.readerId === "me") {
+      if (event.readerId === selfId || event.readerId === "me") {
         setThreads((prev) =>
           prev.map((t) => (t.id === event.threadId ? { ...t, unreadCount: 0 } : t))
         );
@@ -168,6 +180,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   // Subscribe to Server-Sent Events (/api/chat/stream) + BroadcastChannel for instant multi-tab sync
   useEffect(() => {
+    if (authLoading || !authUser) return;
     let es: EventSource | null = null;
     if (typeof EventSource !== "undefined") {
       es = new EventSource("/api/chat/stream");
@@ -192,14 +205,24 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     return () => {
       es?.close();
       channelRef.current?.close();
+      channelRef.current = null;
     };
-  }, [activeThreadId]);
+  }, [activeThreadId, authLoading, authUser]);
+
+  useEffect(() => {
+    return () => {
+      if (autoReplyTimerRef.current !== null) {
+        window.clearTimeout(autoReplyTimerRef.current);
+        autoReplyTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Visibility-aware 2500ms delta sync poll for cross-device serverless parity
   useEffect(() => {
     const isVitest =
       typeof process !== "undefined" && Boolean(process.env?.VITEST);
-    if (isVitest) return;
+    if (isVitest || authLoading || !authUser) return;
 
     const pollDelta = async () => {
       if (
@@ -252,7 +275,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [authLoading, authUser]);
 
   useEffect(() => {
     const totalUnread = threads.reduce((sum, t) => sum + t.unreadCount, 0);
@@ -269,22 +292,30 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
   );
 
   const availableActors = useMemo(() => {
-    if (!activeThread) return [{ id: "me", label: "You" }];
+    const selfActor = authUser
+      ? { id: authUser.id, label: authUser.name }
+      : { id: "me", label: "You" };
+    if (!activeThread) return [selfActor];
     if (activeThread.kind === "group" && activeThread.members?.length) {
-      return activeThread.members.map((m) => ({
-        id: m.id,
-        label: m.id === "me" ? "You" : m.name.split(" ")[0],
-      }));
+      return [
+        selfActor,
+        ...activeThread.members
+          .filter((m) => m.id !== "me" && m.id !== selfActor.id)
+          .map((m) => ({
+            id: m.id,
+            label: m.name.split(" ")[0],
+          })),
+      ];
     }
     return [
-      { id: "me", label: "You" },
+      selfActor,
       { id: activeThread.participantId, label: "Partner" },
     ];
-  }, [activeThread]);
+  }, [activeThread, authUser]);
 
   const currentActor =
     availableActors.find((a) => a.id === actingAsId) ?? availableActors[0];
-  const currentActorId = currentActor?.id ?? "me";
+  const currentActorId = currentActor?.id ?? authUser?.id ?? "me";
 
   const cycleActingAs = () => {
     const idx = availableActors.findIndex((a) => a.id === currentActorId);
@@ -321,7 +352,11 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
       await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "read", threadId, readerId: "me" }),
+        body: JSON.stringify({
+          action: "read",
+          threadId,
+          readerId: authUser?.id ?? "me",
+        }),
       });
     } catch {
       // Non-blocking
@@ -330,7 +365,11 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   const broadcastLocal = (event: ChatRealtimeEvent) => {
     applyRealtimeEvent(event);
-    channelRef.current?.postMessage(event);
+    try {
+      channelRef.current?.postMessage(event);
+    } catch {
+      // Channel closed during unmount/re-subscription.
+    }
   };
 
   const sendPayload = async (body: string, sharedListingId?: string) => {
@@ -341,6 +380,9 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     }
     setComposerError("");
 
+    const senderName =
+      authUser && currentActorId === authUser.id ? authUser.name : undefined;
+
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -348,6 +390,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
         action: "send",
         threadId: activeThread.id,
         senderId: currentActorId,
+        senderName,
         body,
         replyToId: replyingTo?.id,
         sharedListingId,
@@ -366,8 +409,9 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     setReplyingTo(null);
     setShareOpen(false);
 
-    // Optional instant single-tab demo partner reply
-    if (autoReplyDemo && currentActorId === "me") {
+    // Optional instant single-tab demo partner reply (skipped on permanent public community chat)
+    const isSelfSender = currentActorId === (authUser?.id ?? "me");
+    if (autoReplyDemo && !activeThread.isPermanent && isSelfSender) {
       const responderId =
         activeThread.kind === "group"
           ? activeThread.members?.find((m) => m.id !== "me")?.id ??
@@ -379,7 +423,11 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
         userId: responderId,
         isTyping: true,
       });
-      window.setTimeout(async () => {
+      if (autoReplyTimerRef.current !== null) {
+        window.clearTimeout(autoReplyTimerRef.current);
+      }
+      autoReplyTimerRef.current = window.setTimeout(async () => {
+        autoReplyTimerRef.current = null;
         broadcastLocal({
           type: "typing",
           threadId: activeThread.id,
@@ -542,6 +590,56 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     }
   };
 
+  if (authLoading) {
+    return (
+      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F7F6F2] p-6 md:min-h-[calc(100dvh-72px)]">
+        <div
+          role="status"
+          aria-label="Loading messages"
+          className="w-full max-w-md rounded-2xl border border-[#E5E0D8] bg-white p-8 shadow-flat-card"
+        >
+          <div className="h-6 w-40 animate-pulse rounded bg-[#EFECE6]" />
+          <div className="mt-4 h-4 w-full animate-pulse rounded bg-[#EFECE6]" />
+          <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-[#EFECE6]" />
+          <div className="mt-6 h-11 w-48 animate-pulse rounded-full bg-[#E6F2F2]" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F7F6F2] p-6 md:min-h-[calc(100dvh-72px)]">
+        <div className="w-full max-w-md rounded-2xl border border-[#E5E0D8] bg-white p-8 shadow-flat-card">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E6F2F2] text-[#0B5D5D]">
+            <Users className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h1 className="mt-4 text-xl font-bold text-[#14191F]">
+            Sign in to access PropSearch Messages
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#4A525D]">
+            Dubai Community Chat, roommate threads, and landlord inquiries require
+            a free PropSearch account so every message is tied to a real member.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href="/account?next=/messages"
+              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full bg-[#0B5D5D] px-6 text-sm font-semibold text-white hover:bg-[#084747]"
+            >
+              Sign in or create account
+            </Link>
+            <Link
+              href="/explore"
+              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full border border-[#E5E0D8] bg-[#FAF8F5] px-5 text-sm font-semibold text-[#14191F] hover:border-[#0B5D5D]"
+            >
+              Browse listings
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`${
@@ -567,14 +665,16 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
                 <span>New chat</span>
               </button>
-              <button
-                type="button"
-                onClick={cycleActingAs}
-                className="btn-tactile h-11 rounded-full border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
-                title="Switch demo sender for live multi-person testing"
-              >
-                Acting as: {currentActor?.label ?? "You"}
-              </button>
+              {!authUser && (
+                <button
+                  type="button"
+                  onClick={cycleActingAs}
+                  className="btn-tactile h-11 rounded-full border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
+                  title="Switch demo sender for live multi-person testing"
+                >
+                  Acting as: {currentActor?.label ?? "You"}
+                </button>
+              )}
             </div>
           </div>
 
@@ -652,15 +752,23 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p
-                      className={`truncate text-sm ${
-                        thread.unreadCount > 0
-                          ? "font-bold text-[#14191F]"
-                          : "font-semibold text-[#14191F]"
-                      }`}
-                    >
-                      {thread.participantName}
-                    </p>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <p
+                        className={`truncate text-sm ${
+                          thread.unreadCount > 0
+                            ? "font-bold text-[#14191F]"
+                            : "font-semibold text-[#14191F]"
+                        }`}
+                      >
+                        {thread.participantName}
+                      </p>
+                      {(thread.isPermanent ||
+                        thread.id === "group-dubai-community") && (
+                        <span className="shrink-0 rounded-full bg-[#E6F2F2] px-2 py-1 text-[10px] font-semibold leading-none text-[#0B5D5D]">
+                          Public
+                        </span>
+                      )}
+                    </div>
                     {lastMsg && (
                       <span className="tabular-nums shrink-0 font-mono text-[11px] text-[#6E7781]">
                         {formatRelativeTime(lastMsg.createdAt)}
@@ -722,6 +830,12 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     <p className="truncate text-sm font-bold text-[#14191F]">
                       {activeThread.participantName}
                     </p>
+                    {(activeThread.isPermanent ||
+                      activeThread.id === "group-dubai-community") && (
+                      <span className="shrink-0 rounded-full bg-[#E6F2F2] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
+                        Public
+                      </span>
+                    )}
                     {activeThread.kind === "group" && activeThread.members && (
                       <span className="shrink-0 rounded-full bg-[#E6F2F2] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
                         {activeThread.members.length} members
@@ -778,7 +892,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 {activeMessages.map((msg, index) => {
                   const prev = activeMessages[index - 1];
                   const next = activeMessages[index + 1];
-                  const isOwn = msg.senderId === currentActorId;
+                  const isSelfActor = currentActorId === (authUser?.id ?? "me");
+                  const isOwn =
+                    msg.senderId === currentActorId ||
+                    (isSelfActor && msg.senderId === "me");
 
                   const sameAsPrev =
                     prev &&
@@ -799,7 +916,11 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     isOwn &&
                     !activeMessages
                       .slice(index + 1)
-                      .some((later) => later.senderId === currentActorId);
+                      .some(
+                        (later) =>
+                          later.senderId === currentActorId ||
+                          (isSelfActor && later.senderId === "me")
+                      );
 
                   const replyMsg = msg.replyToId
                     ? activeMessages.find((m) => m.id === msg.replyToId)

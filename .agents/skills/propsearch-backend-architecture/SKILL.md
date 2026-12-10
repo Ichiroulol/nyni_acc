@@ -15,8 +15,8 @@ description: Use when building, migrating, or auditing PropSearch Next.js App Ro
 
 2. **Dubai-Only Schema & Contract Alignment (`src/db/schema.ts`, `src/lib/types.ts`)**
    - Keep `src/db/schema.ts`, `src/lib/types.ts`, and `dbRepo` 1:1 aligned across all 8 tables (`users`, `sessions`, `listings`, `bookings`, `roommate_profiles`, `chat_threads`, `chat_messages`, `user_states`).
-   - Listings are strictly Dubai-only (`DUBAI_AREAS`, `monthlyRentAed`, `bookedDateRanges`, `ownerUserId`).
-   - Chat schema supports both 1:1 (`roommate`, `landlord`) and `group` threads via `chat_threads.members` (`ChatMember[]`) and `chat_messages.sender_name` / `sender_tone`.
+   - Listings are strictly Dubai-only (`DUBAI_AREAS`, `monthlyRentAed`, `bookedDateRanges`, `ownerUserId`, `coordinates: { x, y, lat, lng }`).
+   - Chat schema supports both 1:1 (`roommate`, `landlord`) and `group` threads (including permanent `group-dubai-community` with `isPermanent: true`) via `chat_threads.members` (`ChatMember[]`) and `chat_messages.sender_name` / `sender_tone`.
    - Seed idempotently via `seedPostgresIfEmpty` / `npx tsx src/db/seed.ts`.
 
 3. **Node.js Runtime & Client-Bundle Isolation**
@@ -31,12 +31,14 @@ description: Use when building, migrating, or auditing PropSearch Next.js App Ro
 
 5. **Strict Server-Side Validation & Bug-Hunter Security Invariants**
    - `400` for malformed/missing fields, invalid date ranges (`checkIn >= checkOut`), invalid `DUBAI_AREAS` / `HousingType` / `genderPolicy` on `POST /api/listings`, or empty reaction emojis on `POST /api/chat`.
-   - `401` for invalid credentials, unauthenticated `PATCH /api/account/state`, or unauthenticated `GET /api/bookings` without `?email=`.
+   - `401` for invalid credentials, unauthenticated `PATCH /api/account/state`, unauthenticated `GET /api/bookings` without `?email=`, or unauthenticated `/api/chat` and `/api/chat/stream`.
    - `404` for unknown listing/thread/booking IDs or `PATCH /api/bookings/[id]` ownership mismatch.
    - `409` for duplicate email registration or overlapping booked date ranges.
    - `503` for booking payment-gateway simulation (`"Booking failed: Payment gateway unavailable (503). Your inquiry has been saved — no charge was made."`), after persisting the `payment_failed` inquiry row.
 
-6. **Cross-Device Real-Time Chat (`src/lib/chat-broker.ts`, `/api/chat`, `/api/chat/stream`)**
+6. **Auth-Locked Cross-Device Real-Time Chat (`src/lib/chat-broker.ts`, `/api/chat`, `/api/chat/stream`)**
+   - Both `/api/chat` (`GET`, `POST`) and `/api/chat/stream` (`GET`) require an authenticated session (`401` otherwise).
+   - `group-dubai-community` is a permanent public group (`isPermanent: true`, pinned first by `pinPermanentThreads` in `dbRepo`); sends to it always attribute `senderId` / `senderName` to the authenticated user.
    - Persist `ensure`, `create_group`, `send`, `react`, and `read` actions through `dbRepo` so serverless instances share truth in Postgres.
    - `create_group` requires a non-empty name and at least 2 valid roommates.
    - Broadcast immediately to local SSE listeners (`/api/chat/stream`) + `BroadcastChannel("propsearch-chat")` AND support `GET /api/chat?since=<iso>` delta sync for multi-device serverless delivery.

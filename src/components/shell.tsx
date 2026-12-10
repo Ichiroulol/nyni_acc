@@ -146,7 +146,7 @@ export function Shell({
               type="button"
               aria-label="Saved shortlist"
               onClick={() => setShortlistOpen(true)}
-              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 sm:px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>Saved</span>
@@ -274,13 +274,13 @@ export function Shell({
           <div
             aria-hidden="true"
             onClick={() => setShortlistOpen(false)}
-            className="motion-scrim fixed inset-0 bg-[#14191F]/40"
+            className="motion-scrim fixed inset-0 bg-[#111827]/40"
           />
-          <div className="motion-sheet-up md:motion-drawer-right relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-[#E5E0D8]">
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] px-5 py-4">
+          <div className="motion-sheet-up md:motion-drawer-right relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-[#D6D1C7]">
+            <div className="flex items-center justify-between border-b border-[#D6D1C7] px-5 py-4">
               <div>
-                <h2 className="text-base font-semibold text-[#14191F]">Saved Shortlist</h2>
-                <p className="text-xs text-[#6E7781]">
+                <h2 className="text-base font-semibold text-[#111827]">Saved Shortlist</h2>
+                <p className="text-xs text-[#525C68]">
                   {savedTotal} {savedTotal === 1 ? "item" : "items"} saved on this device
                 </p>
               </div>
@@ -288,7 +288,7 @@ export function Shell({
                 type="button"
                 aria-label="Close shortlist"
                 onClick={() => setShortlistOpen(false)}
-                className="btn-tactile flex h-11 w-11 items-center justify-center rounded-lg text-[#4A525D] hover:bg-[#F2EEE8] focus-visible:outline-2 focus-visible:outline-[#0F5C5C]"
+                className="btn-tactile flex h-11 w-11 items-center justify-center rounded-lg text-[#374151] hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -296,16 +296,16 @@ export function Shell({
 
             <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E7781]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#525C68]">
                   Saved Homes ({savedListingIds.length})
                 </h3>
                 {savedListingIds.length === 0 ? (
-                  <p className="mt-2 text-sm text-[#4A525D]">
+                  <p className="mt-2 text-sm text-[#374151]">
                     No saved homes yet.{" "}
                     <Link
                       href="/explore"
                       onClick={() => setShortlistOpen(false)}
-                      className="font-medium text-[#0F5C5C] underline"
+                      className="font-medium text-[#0B5D5D] underline"
                     >
                       Browse listings
                     </Link>
@@ -317,25 +317,25 @@ export function Shell({
                       return (
                         <li
                           key={id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] p-3"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-3"
                         >
                           <div className="min-w-0 flex-1">
                             <Link
                               href={info?.href ?? `/listings/${id}`}
                               onClick={() => setShortlistOpen(false)}
-                              className="block truncate text-sm font-semibold text-[#14191F] hover:text-[#0F5C5C]"
+                              className="block truncate text-sm font-semibold text-[#111827] hover:text-[#0B5D5D]"
                             >
                               {info?.title ?? id}
                             </Link>
                             {info?.subtitle && (
-                              <p className="truncate text-xs text-[#4A525D]">{info.subtitle}</p>
+                              <p className="truncate text-xs text-[#374151]">{info.subtitle}</p>
                             )}
                           </div>
                           <button
                             type="button"
                             aria-label={`Remove ${info?.title ?? id} from shortlist`}
                             onClick={() => toggleSavedListing(id)}
-                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#6E7781] hover:bg-white hover:text-[#14191F]"
+                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#525C68] hover:bg-white hover:text-[#111827]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -347,16 +347,16 @@ export function Shell({
               </section>
 
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E7781]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#525C68]">
                   Saved Student Deals ({savedDealIds.length})
                 </h3>
                 {savedDealIds.length === 0 ? (
-                  <p className="mt-2 text-sm text-[#4A525D]">
+                  <p className="mt-2 text-sm text-[#374151]">
                     No saved deals yet.{" "}
                     <Link
                       href="/lifestyle?tab=deals"
                       onClick={() => setShortlistOpen(false)}
-                      className="font-medium text-[#0F5C5C] underline"
+                      className="font-medium text-[#0B5D5D] underline"
                     >
                       View discounts
                     </Link>
@@ -368,20 +368,20 @@ export function Shell({
                       return (
                         <li
                           key={id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] p-3"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-3"
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-2">
-                            <Tag className="h-4 w-4 shrink-0 text-[#C86D4B]" aria-hidden="true" />
+                            <Tag className="h-4 w-4 shrink-0 text-[#B85635]" aria-hidden="true" />
                             <div className="min-w-0">
                               <Link
                                 href={info?.href ?? "/lifestyle?tab=deals"}
                                 onClick={() => setShortlistOpen(false)}
-                                className="block truncate text-sm font-semibold text-[#14191F] hover:text-[#0F5C5C]"
+                                className="block truncate text-sm font-semibold text-[#111827] hover:text-[#0B5D5D]"
                               >
                                 {info?.title ?? id}
                               </Link>
                               {info?.subtitle && (
-                                <p className="truncate text-xs text-[#4A525D]">{info.subtitle}</p>
+                                <p className="truncate text-xs text-[#374151]">{info.subtitle}</p>
                               )}
                             </div>
                           </div>
@@ -389,7 +389,7 @@ export function Shell({
                             type="button"
                             aria-label={`Remove ${info?.title ?? id} deal`}
                             onClick={() => toggleSavedDeal(id)}
-                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#6E7781] hover:bg-white hover:text-[#14191F]"
+                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#525C68] hover:bg-white hover:text-[#111827]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
