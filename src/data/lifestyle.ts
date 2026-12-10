@@ -10,6 +10,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 5,
     studentFareAed: 2.5,
     frequencyMinutes: 5,
+    fromLat: 25.0695,
+    fromLng: 55.1413,
+    toLat: 25.1032,
+    toLng: 55.1649,
     steps: [
       { mode: "Walk", label: "Cluster D footbridge to DMCC", minutes: 4 },
       { mode: "Metro Red", label: "DMCC -> Sobha Realty", minutes: 3 },
@@ -25,6 +29,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 5,
     studentFareAed: 2.5,
     frequencyMinutes: 4,
+    fromLat: 25.0985,
+    fromLng: 55.1742,
+    toLat: 25.2102,
+    toLng: 55.2768,
     steps: [
       { mode: "Walk", label: "Walk to Internet City Metro", minutes: 6 },
       { mode: "Metro Red", label: "Internet City -> Financial Centre", minutes: 17 },
@@ -39,6 +47,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 5,
     studentFareAed: 2.5,
     frequencyMinutes: 12,
+    fromLat: 25.1212,
+    fromLng: 55.4126,
+    toLat: 25.2302,
+    toLng: 55.3911,
     steps: [
       { mode: "Walk", label: "Academic City Campus Stop", minutes: 5 },
       { mode: "Bus", label: "RTA Bus 366 -> Centrepoint Metro", minutes: 22 },
@@ -53,6 +65,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 3,
     studentFareAed: 1.5,
     frequencyMinutes: 5,
+    fromLat: 25.2869,
+    fromLng: 55.3679,
+    toLat: 25.2547,
+    toLng: 55.3046,
     steps: [
       { mode: "Walk", label: "Walk to Stadium Metro", minutes: 7 },
       { mode: "Metro Green", label: "Stadium -> Oud Metha / BurJuman", minutes: 18 },
@@ -67,6 +83,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 5,
     studentFareAed: 2.5,
     frequencyMinutes: 5,
+    fromLat: 25.0419,
+    fromLng: 55.1381,
+    toLat: 25.0989,
+    toLng: 55.1714,
     steps: [
       { mode: "Walk", label: "Street 4 to The Gardens Metro", minutes: 6 },
       { mode: "Metro Red", label: "The Gardens -> Dubai Internet City", minutes: 14 },
@@ -81,6 +101,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 3,
     studentFareAed: 1.5,
     frequencyMinutes: 4,
+    fromLat: 25.1865,
+    fromLng: 55.2644,
+    toLat: 25.2102,
+    toLng: 55.2768,
     steps: [
       { mode: "Walk", label: "Marasi Drive to Business Bay Metro", minutes: 5 },
       { mode: "Metro Red", label: "Business Bay -> Financial Centre", minutes: 6 },
@@ -95,6 +119,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 3,
     studentFareAed: 1.5,
     frequencyMinutes: 10,
+    fromLat: 25.1257,
+    fromLng: 55.3821,
+    toLat: 25.1225,
+    toLng: 55.4148,
     steps: [
       { mode: "Walk", label: "Silicon Gates Stop", minutes: 4 },
       { mode: "Bus", label: "RTA Bus 320 -> Academic City", minutes: 9 },
@@ -109,6 +137,10 @@ export const TRANSIT_ROUTES: TransitRoute[] = [
     nolFareAed: 3,
     studentFareAed: 1.5,
     frequencyMinutes: 6,
+    fromLat: 25.0772,
+    fromLng: 55.1348,
+    toLat: 25.1032,
+    toLng: 55.1649,
     steps: [
       { mode: "Walk", label: "Marina Walk to Dubai Marina Tram", minutes: 4 },
       { mode: "Dubai Tram", label: "Dubai Marina -> Knowledge Village", minutes: 8 },
@@ -126,6 +158,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Chicken Peshawari + 2 tandoori rotis (AED 20)",
     tags: ["Halal", "Late-night", "Student Budget"],
     hours: "5:00 AM – 2:00 AM",
+    lat: 25.2248,
+    lng: 55.2742,
   },
   {
     id: "food-al-ustad",
@@ -136,6 +170,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Half yoghurt-marinated kebab plate + rice (AED 34)",
     tags: ["Halal", "Metro Accessible"],
     hours: "11:30 AM – 1:00 AM",
+    lat: 25.2587,
+    lng: 55.2974,
   },
   {
     id: "food-lallaz",
@@ -146,6 +182,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Arabic shawarma meal + garlic dip + drink (AED 18)",
     tags: ["Halal", "Late-night", "Student Combo"],
     hours: "11:00 AM – 3:00 AM",
+    lat: 25.0989,
+    lng: 55.1748,
   },
   {
     id: "food-calicut",
@@ -156,6 +194,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Vegetable thali + chai (AED 19)",
     tags: ["Veg-friendly", "Halal", "Student Budget"],
     hours: "7:00 AM – 11:30 PM",
+    lat: 25.1221,
+    lng: 55.4119,
   },
   {
     id: "food-manoushe",
@@ -166,6 +206,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "2 fresh zaatar & akkawi manakeesh (AED 15)",
     tags: ["Veg-friendly", "24 Hours", "Student Budget"],
     hours: "Open 24 hours",
+    lat: 25.0702,
+    lng: 55.1419,
   },
   {
     id: "food-zaroob-marina",
@@ -176,6 +218,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Falafel platter + mint lemonade (AED 26)",
     tags: ["Veg-friendly", "Halal", "Student Combo"],
     hours: "7:00 AM – 2:00 AM",
+    lat: 25.0764,
+    lng: 55.1328,
   },
   {
     id: "food-zahrat",
@@ -186,6 +230,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Shish tawook wrap + lentil soup (AED 24)",
     tags: ["Halal", "Late-night", "Student Budget"],
     hours: "8:00 AM – 2:30 AM",
+    lat: 25.1874,
+    lng: 55.2651,
   },
   {
     id: "food-dso-spice",
@@ -196,6 +242,8 @@ export const FOOD_SPOTS: FoodSpot[] = [
     studentCombo: "Mixed grill student box + hummus (AED 21)",
     tags: ["Halal", "Student Combo", "Near Campus"],
     hours: "10:00 AM – 1:30 AM",
+    lat: 25.1262,
+    lng: 55.3814,
   },
 ];
 
@@ -208,6 +256,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "10% off weekly fresh produce & pantry basket",
     promoCode: "PROPSEARCH10",
     eligibility: "Valid Dubai university ID or Youth Pass",
+    lat: 25.0699,
+    lng: 55.1422,
+    branchLabel: "Carrefour Market JLT Cluster D",
   },
   {
     id: "deal-viva-basket",
@@ -217,6 +268,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "AED 15 off orders over AED 90",
     promoCode: "VIVA15PROP",
     eligibility: "In-store barcode at checkout",
+    lat: 25.0424,
+    lng: 55.1375,
+    branchLabel: "VIVA Discovery Gardens",
   },
   {
     id: "deal-washmen",
@@ -226,6 +280,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "25% off first 4 Wash & Fold bags",
     promoCode: "CLEAN25DXB",
     eligibility: "App signup with .ac.ae or PropSearch code",
+    lat: 25.1859,
+    lng: 55.2639,
+    branchLabel: "Washmen Business Bay Locker",
   },
   {
     id: "deal-gymnation",
@@ -235,6 +292,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "Zero joining fee + AED 149/mo student rate",
     promoCode: "GYMSTUDENT",
     eligibility: "Active student ID",
+    lat: 25.1021,
+    lng: 55.1825,
+    branchLabel: "GymNation Al Barsha",
   },
   {
     id: "deal-aster",
@@ -244,6 +304,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "15% off vitamins, skincare & essentials",
     promoCode: "ASTER15EDU",
     eligibility: "Student & young professional pass",
+    lat: 25.0691,
+    lng: 55.1408,
+    branchLabel: "Aster Pharmacy JLT Cluster D",
   },
   {
     id: "deal-nightjar",
@@ -253,6 +316,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "20% off weekday study filter & cold brew",
     promoCode: "STUDYBREW20",
     eligibility: "Mon–Thu 8 AM – 2 PM with student ID",
+    lat: 25.1035,
+    lng: 55.1631,
+    branchLabel: "Nightjar Knowledge Park",
   },
   {
     id: "deal-lulu-dubai",
@@ -262,6 +328,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "12% off kitchen starter kits & bedding",
     promoCode: "LULUDORM12",
     eligibility: "First-year Dubai resident / student ID",
+    lat: 25.2875,
+    lng: 55.3672,
+    branchLabel: "LuLu Express Al Nahda 1",
   },
   {
     id: "deal-spinneys-dubai",
@@ -271,6 +340,9 @@ export const DISCOUNT_STORES: DiscountStore[] = [
     discountLabel: "10% off bulk staples & fresh meals",
     promoCode: "DXBSTUDY10",
     eligibility: "Dubai university student card",
+    lat: 25.1882,
+    lng: 55.2636,
+    branchLabel: "Spinneys Bay Avenue Business Bay",
   },
 ];
 

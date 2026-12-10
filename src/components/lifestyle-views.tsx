@@ -1,10 +1,133 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Bookmark, Check, Clock, Copy, CreditCard, Tag, Train, Utensils } from "lucide-react";
+import {
+  Bookmark,
+  Check,
+  Clock,
+  Copy,
+  CreditCard,
+  ExternalLink,
+  MapPin,
+  Tag,
+  Train,
+  Utensils,
+} from "lucide-react";
 import type { DiscountStore, FoodSpot, TransitRoute } from "@/lib/types";
 import { DUBAI_AREAS } from "@/lib/types";
 import { findTransitRoutes, formatAed } from "@/lib/domain";
+
+export interface LifestyleMapTarget {
+  id: string;
+  title: string;
+  subtitle: string;
+  mode: "pin" | "transit";
+  lat: number;
+  lng: number;
+  originLat?: number;
+  originLng?: number;
+  externalUrl: string;
+}
+
+export function routeToMapTarget(route: TransitRoute): LifestyleMapTarget {
+  const fromLat = route.fromLat ?? 25.1865;
+  const fromLng = route.fromLng ?? 55.2644;
+  const toLat = route.toLat ?? 25.2102;
+  const toLng = route.toLng ?? 55.2768;
+  return {
+    id: route.id,
+    title: `${route.fromArea} → ${route.toHub}`,
+    subtitle: `${route.durationMinutes} min · Every ${route.frequencyMinutes} min · Student AED ${route.studentFareAed}`,
+    mode: "transit",
+    lat: toLat,
+    lng: toLng,
+    originLat: fromLat,
+    originLng: fromLng,
+    externalUrl: `https://www.google.com/maps/dir/?api=1&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&travelmode=transit`,
+  };
+}
+
+export function foodToMapTarget(spot: FoodSpot): LifestyleMapTarget {
+  const lat = spot.lat ?? 25.1865;
+  const lng = spot.lng ?? 55.2644;
+  return {
+    id: spot.id,
+    title: spot.name,
+    subtitle: `${spot.area}, Dubai · ${spot.hours} · ${spot.studentCombo}`,
+    mode: "pin",
+    lat,
+    lng,
+    externalUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+  };
+}
+
+export function dealToMapTarget(deal: DiscountStore): LifestyleMapTarget {
+  const lat = deal.lat ?? 25.0699;
+  const lng = deal.lng ?? 55.1422;
+  return {
+    id: deal.id,
+    title: deal.branchLabel ?? deal.brand,
+    subtitle: `${deal.category} · ${deal.discountLabel} (${deal.promoCode})`,
+    mode: "pin",
+    lat,
+    lng,
+    externalUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+  };
+}
+
+export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | null }) {
+  const lat = target?.lat ?? 25.1865;
+  const lng = target?.lng ?? 55.2644;
+  const isTransit =
+    target?.mode === "transit" &&
+    typeof target.originLat === "number" &&
+    typeof target.originLng === "number";
+
+  const src = isTransit
+    ? `https://maps.google.com/maps?saddr=${target.originLat},${target.originLng}&daddr=${lat},${lng}&dirflg=r&output=embed`
+    : `https://maps.google.com/maps?q=${lat},${lng}&hl=en&z=15&output=embed`;
+
+  return (
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E4DF] bg-white shadow-corporate-card">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E6E4DF] px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#111827]">
+          <MapPin className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
+          <span className="truncate">{target?.title ?? "Dubai Lifestyle Map"}</span>
+        </div>
+        {target && (
+          <a
+            href={target.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-tactile inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0B5D5D] px-2 py-1 text-xs font-semibold text-white hover:bg-[#084949]"
+          >
+            <span>Open in Google Maps</span>
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+
+      <div className="h-[260px] bg-[#F2F1EE] lg:h-[360px]">
+        <iframe
+          title="Dubai Lifestyle Google Map"
+          src={src}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-full w-full border-0"
+        />
+      </div>
+
+      {target && (
+        <div className="border-t border-[#E6E4DF] bg-[#F7F7F5] px-4 py-3">
+          <p className="text-xs font-medium text-[#111827]">{target.subtitle}</p>
+          <p className="mt-1 text-[11px] text-[#6B7280]">
+            Click “Show on map” on any card to update this Dubai Google Map view.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const MODE_COLORS: Record<TransitRoute["steps"][number]["mode"], string> = {
   Walk: "bg-[#6B7280] text-white",
@@ -14,7 +137,15 @@ const MODE_COLORS: Record<TransitRoute["steps"][number]["mode"], string> = {
   Bus: "bg-[#2563EB] text-white",
 };
 
-export function TransitExplorer({ routes }: { routes: TransitRoute[] }) {
+export function TransitExplorer({
+  routes,
+  selectedMapId,
+  onSelectOnMap,
+}: {
+  routes: TransitRoute[];
+  selectedMapId?: string | null;
+  onSelectOnMap?: (target: LifestyleMapTarget) => void;
+}) {
   const [fromArea, setFromArea] = useState("All");
   const [toHub, setToHub] = useState("All");
 
@@ -130,10 +261,28 @@ export function TransitExplorer({ routes }: { routes: TransitRoute[] }) {
                   <Clock className="h-4 w-4 text-[#6B7280]" aria-hidden="true" />
                   Every {route.frequencyMinutes} min
                 </span>
-                <span className="tabular-nums font-mono">
-                  Standard {formatAed(route.nolFareAed)} · Student{" "}
-                  <strong className="text-[#0B5D5D]">AED {route.studentFareAed}</strong>
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="tabular-nums font-mono">
+                    Standard {formatAed(route.nolFareAed)} · Student{" "}
+                    <strong className="text-[#0B5D5D]">AED {route.studentFareAed}</strong>
+                  </span>
+                  {onSelectOnMap && (
+                    <button
+                      type="button"
+                      aria-label={`Show ${route.fromArea} to ${route.toHub} on map`}
+                      aria-pressed={selectedMapId === route.id}
+                      onClick={() => onSelectOnMap(routeToMapTarget(route))}
+                      className={`btn-tactile inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
+                        selectedMapId === route.id
+                          ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                          : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
+                      }`}
+                    >
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <span>Show on map</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -143,7 +292,15 @@ export function TransitExplorer({ routes }: { routes: TransitRoute[] }) {
   );
 }
 
-export function FoodSpotsGrid({ spots }: { spots: FoodSpot[] }) {
+export function FoodSpotsGrid({
+  spots,
+  selectedMapId,
+  onSelectOnMap,
+}: {
+  spots: FoodSpot[];
+  selectedMapId?: string | null;
+  onSelectOnMap?: (target: LifestyleMapTarget) => void;
+}) {
   const [maxPrice, setMaxPrice] = useState<string>("All");
   const [area, setArea] = useState<string>("All");
 
@@ -210,7 +367,7 @@ export function FoodSpotsGrid({ spots }: { spots: FoodSpot[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {visibleSpots.map((spot) => (
             <article
               key={spot.id}
@@ -247,7 +404,25 @@ export function FoodSpotsGrid({ spots }: { spots: FoodSpot[] }) {
                     </span>
                   ))}
                 </div>
-                <span className="text-[11px] text-[#6B7280]">{spot.hours}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] text-[#6B7280]">{spot.hours}</span>
+                  {onSelectOnMap && (
+                    <button
+                      type="button"
+                      aria-label={`Show ${spot.name} on map`}
+                      aria-pressed={selectedMapId === spot.id}
+                      onClick={() => onSelectOnMap(foodToMapTarget(spot))}
+                      className={`btn-tactile inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
+                        selectedMapId === spot.id
+                          ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                          : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
+                      }`}
+                    >
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <span>Show on map</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -261,10 +436,14 @@ export function DiscountDealsGrid({
   deals,
   savedDealIds,
   onToggleSave,
+  selectedMapId,
+  onSelectOnMap,
 }: {
   deals: DiscountStore[];
   savedDealIds: string[];
   onToggleSave: (id: string) => void;
+  selectedMapId?: string | null;
+  onSelectOnMap?: (target: LifestyleMapTarget) => void;
 }) {
   const [category, setCategory] = useState<string>("All");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -350,29 +529,48 @@ export function DiscountDealsGrid({
                 <p className="mt-1 text-xs text-[#4B5563]">{deal.eligibility}</p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6E4DF] pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E4DF] pt-3">
                 <code className="rounded-md border border-[#E6E4DF] bg-[#F7F7F5] px-3 py-2 font-mono text-xs font-semibold text-[#111827]">
                   {deal.promoCode}
                 </code>
 
-                <button
-                  type="button"
-                  aria-label={`Copy code ${deal.promoCode}`}
-                  onClick={() => void handleCopy(deal)}
-                  className="btn-tactile inline-flex h-10 items-center gap-2 rounded-lg border border-[#111827] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#F7F7F5]"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" aria-hidden="true" />
-                      <span>Copy code</span>
-                    </>
+                <div className="flex items-center gap-2">
+                  {onSelectOnMap && (
+                    <button
+                      type="button"
+                      aria-label={`Show ${deal.brand} on map`}
+                      aria-pressed={selectedMapId === deal.id}
+                      onClick={() => onSelectOnMap(dealToMapTarget(deal))}
+                      className={`btn-tactile inline-flex h-10 items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
+                        selectedMapId === deal.id
+                          ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                          : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
+                      }`}
+                    >
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <span>Show on map</span>
+                    </button>
                   )}
-                </button>
+
+                  <button
+                    type="button"
+                    aria-label={`Copy code ${deal.promoCode}`}
+                    onClick={() => void handleCopy(deal)}
+                    className="btn-tactile inline-flex h-10 items-center gap-2 rounded-lg border border-[#111827] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#F7F7F5]"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy code</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </article>
           );

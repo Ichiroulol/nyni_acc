@@ -1,28 +1,43 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Tag, Train, Utensils } from "lucide-react";
 import { DISCOUNT_STORES, FOOD_SPOTS, TRANSIT_ROUTES } from "@/data/lifestyle";
 import { useAppState } from "@/context/app-state";
 import {
+  dealToMapTarget,
   DiscountDealsGrid,
   FoodSpotsGrid,
+  foodToMapTarget,
+  LifestyleMapPanel,
+  type LifestyleMapTarget,
+  routeToMapTarget,
   TransitExplorer,
 } from "@/components/lifestyle-views";
 
 type LifestyleTab = "transit" | "food" | "deals";
+
+function getDefaultTargetForTab(tab: LifestyleTab): LifestyleMapTarget {
+  if (tab === "food") return foodToMapTarget(FOOD_SPOTS[0]);
+  if (tab === "deals") return dealToMapTarget(DISCOUNT_STORES[0]);
+  return routeToMapTarget(TRANSIT_ROUTES[0]);
+}
 
 function LifestyleContent() {
   const router = useRouter();
   const pathname = usePathname() || "/lifestyle";
   const searchParams = useSearchParams();
   const { savedDealIds, toggleSavedDeal } = useAppState();
+  const mapRef = useRef<HTMLDivElement | null>(null);
 
   const initialTab = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<LifestyleTab>(
     initialTab === "food" || initialTab === "deals" ? initialTab : "transit"
   );
+  const [customTargets, setCustomTargets] = useState<
+    Partial<Record<LifestyleTab, LifestyleMapTarget>>
+  >({});
 
   useEffect(() => {
     const param = searchParams.get("tab");
@@ -36,6 +51,18 @@ function LifestyleContent() {
     router.replace(`${pathname}?tab=${tab}`, { scroll: false });
   };
 
+  const activeMapTarget = useMemo(
+    () => customTargets[activeTab] ?? getDefaultTargetForTab(activeTab),
+    [customTargets, activeTab]
+  );
+
+  const handleSelectOnMap = (target: LifestyleMapTarget) => {
+    setCustomTargets((prev) => ({ ...prev, [activeTab]: target }));
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
       <div>
@@ -44,7 +71,7 @@ function LifestyleContent() {
         </h1>
         <p className="mt-1 text-sm text-[#4B5563]">
           Public transport routes with Nol student fares, affordable eats, and nearby student
-          discounts.
+          discounts with interactive Google Maps.
         </p>
       </div>
 
@@ -99,16 +126,38 @@ function LifestyleContent() {
         </button>
       </div>
 
-      <div className="mt-6">
-        {activeTab === "transit" && <TransitExplorer routes={TRANSIT_ROUTES} />}
-        {activeTab === "food" && <FoodSpotsGrid spots={FOOD_SPOTS} />}
-        {activeTab === "deals" && (
-          <DiscountDealsGrid
-            deals={DISCOUNT_STORES}
-            savedDealIds={savedDealIds}
-            onToggleSave={toggleSavedDeal}
-          />
-        )}
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="order-2 lg:order-1 lg:col-span-7">
+          {activeTab === "transit" && (
+            <TransitExplorer
+              routes={TRANSIT_ROUTES}
+              selectedMapId={activeMapTarget.id}
+              onSelectOnMap={handleSelectOnMap}
+            />
+          )}
+          {activeTab === "food" && (
+            <FoodSpotsGrid
+              spots={FOOD_SPOTS}
+              selectedMapId={activeMapTarget.id}
+              onSelectOnMap={handleSelectOnMap}
+            />
+          )}
+          {activeTab === "deals" && (
+            <DiscountDealsGrid
+              deals={DISCOUNT_STORES}
+              savedDealIds={savedDealIds}
+              onToggleSave={toggleSavedDeal}
+              selectedMapId={activeMapTarget.id}
+              onSelectOnMap={handleSelectOnMap}
+            />
+          )}
+        </div>
+
+        <div ref={mapRef} className="order-1 lg:order-2 lg:col-span-5">
+          <div className="lg:sticky lg:top-24">
+            <LifestyleMapPanel target={activeMapTarget} />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -116,7 +165,13 @@ function LifestyleContent() {
 
 export default function LifestylePage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#4B5563]">Loading Dubai guides…</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#4B5563]">
+          Loading Dubai guides…
+        </div>
+      }
+    >
       <LifestyleContent />
     </Suspense>
   );

@@ -41,6 +41,7 @@ function ExploreContent() {
   const [viewMode, setViewMode] = useState<"split" | "grid">("split");
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [activeListingId, setActiveListingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -153,11 +154,17 @@ function ExploreContent() {
     }
   };
 
+  const secondaryCount =
+    (billsIncludedOnly ? 1 : 0) +
+    (nearMetroOnly ? 1 : 0) +
+    (videoTourOnly ? 1 : 0) +
+    (genderPolicy !== "All" ? 1 : 0);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827] md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#111827] md:text-3xl">
             Accommodation in Dubai
           </h1>
           <p className="mt-1 text-sm text-[#4B5563]">
@@ -169,29 +176,29 @@ function ExploreContent() {
         </div>
 
         {/* Desktop view toggle */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#E6E4DF] bg-[#F2F1EE] p-1">
           <button
             type="button"
             onClick={() => setViewMode("split")}
-            className={`btn-tactile inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-medium ${
+            className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold ${
               viewMode === "split"
-                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#E6E4DF] bg-white text-[#111827]"
+                ? "bg-white text-[#111827] shadow-corporate-card"
+                : "text-[#4B5563] hover:text-[#111827]"
             }`}
           >
-            <MapIcon className="h-4 w-4" aria-hidden="true" />
+            <MapIcon className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
             <span>Split Map</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode("grid")}
-            className={`btn-tactile inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-medium ${
+            className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold ${
               viewMode === "grid"
-                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#E6E4DF] bg-white text-[#111827]"
+                ? "bg-white text-[#111827] shadow-corporate-card"
+                : "text-[#4B5563] hover:text-[#111827]"
             }`}
           >
-            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            <LayoutGrid className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
             <span>Grid</span>
           </button>
         </div>
@@ -257,149 +264,167 @@ function ExploreContent() {
         </div>
       </div>
 
-      {/* Desktop inline filter bar */}
-      <div className="mt-5 hidden md:block rounded-2xl border border-[#E6E4DF] bg-white p-4">
-        <div className="grid grid-cols-5 gap-3">
-          <div>
-            <label htmlFor="filter-query" className="block text-xs font-semibold text-[#4B5563]">
-              Search area or station
-            </label>
-            <input
-              id="filter-query"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="JLT, DMCC, Academic City…"
-              className="mt-1 h-10 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            />
+      {/* Desktop uncluttered single-row filter bar + collapsible More filters */}
+      <div className="mt-5 hidden md:block rounded-2xl border border-[#E6E4DF] bg-[#F7F7F5] p-3">
+        <div className="flex items-end gap-3">
+          <div className="grid flex-1 grid-cols-5 gap-3">
+            <div>
+              <label htmlFor="filter-query" className="block text-xs font-semibold text-[#4B5563]">
+                Search
+              </label>
+              <input
+                id="filter-query"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="JLT, DMCC, DIAC…"
+                className="mt-1 h-10 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="filter-area" className="block text-xs font-semibold text-[#4B5563]">
+                Dubai Area
+              </label>
+              <select
+                id="filter-area"
+                value={area}
+                onChange={(e) => setArea(e.target.value as DubaiArea | "All")}
+                className="mt-1 h-10 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              >
+                <option value="All">All Dubai Areas</option>
+                {DUBAI_AREAS.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="filter-type" className="block text-xs font-semibold text-[#4B5563]">
+                Housing Type
+              </label>
+              <select
+                id="filter-type"
+                value={housingType}
+                onChange={(e) => setHousingType(e.target.value as HousingType | "All")}
+                className="mt-1 h-10 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              >
+                <option value="All">All types</option>
+                <option value="Studio">Studio</option>
+                <option value="Private Room">Private Room</option>
+                <option value="Shared Room">Shared Room</option>
+                <option value="1BR Apartment">1BR Apartment</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="filter-budget" className="block text-xs font-semibold text-[#4B5563]">
+                Max Monthly Budget
+              </label>
+              <select
+                id="filter-budget"
+                value={maxBudget}
+                onChange={(e) => setMaxBudget(e.target.value)}
+                className="mt-1 h-10 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              >
+                <option value="All">Any budget</option>
+                <option value="1500">AED 1,500</option>
+                <option value="2500">AED 2,500</option>
+                <option value="3800">AED 3,800</option>
+                <option value="5000">AED 5,000</option>
+                <option value="7500">AED 7,500</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="filter-sort" className="block text-xs font-semibold text-[#4B5563]">
+                Sort by
+              </label>
+              <select
+                id="filter-sort"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as NonNullable<ListingFilters["sortBy"]>)}
+                className="mt-1 h-10 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              >
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Lowest true cost</option>
+                <option value="price-desc">Highest cost</option>
+                <option value="walk-asc">Closest to Metro/Tram</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label htmlFor="filter-area" className="block text-xs font-semibold text-[#4B5563]">
-              Dubai Area
-            </label>
-            <select
-              id="filter-area"
-              value={area}
-              onChange={(e) => setArea(e.target.value as DubaiArea | "All")}
-              className="mt-1 h-10 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            >
-              <option value="All">All Dubai Areas</option>
-              {DUBAI_AREAS.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-type" className="block text-xs font-semibold text-[#4B5563]">
-              Housing Type
-            </label>
-            <select
-              id="filter-type"
-              value={housingType}
-              onChange={(e) => setHousingType(e.target.value as HousingType | "All")}
-              className="mt-1 h-10 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            >
-              <option value="All">All types</option>
-              <option value="Studio">Studio</option>
-              <option value="Private Room">Private Room</option>
-              <option value="Shared Room">Shared Room</option>
-              <option value="1BR Apartment">1BR Apartment</option>
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-budget" className="block text-xs font-semibold text-[#4B5563]">
-              Max Monthly Budget
-            </label>
-            <select
-              id="filter-budget"
-              value={maxBudget}
-              onChange={(e) => setMaxBudget(e.target.value)}
-              className="mt-1 h-10 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            >
-              <option value="All">Any budget</option>
-              <option value="1500">AED 1,500</option>
-              <option value="2500">AED 2,500</option>
-              <option value="3800">AED 3,800</option>
-              <option value="5000">AED 5,000</option>
-              <option value="7500">AED 7,500</option>
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-sort" className="block text-xs font-semibold text-[#4B5563]">
-              Sort by
-            </label>
-            <select
-              id="filter-sort"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as NonNullable<ListingFilters["sortBy"]>)}
-              className="mt-1 h-10 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            >
-              <option value="recommended">Recommended</option>
-              <option value="price-asc">Lowest true cost</option>
-              <option value="price-desc">Highest cost</option>
-              <option value="walk-asc">Closest to Metro/Tram</option>
-            </select>
-          </div>
+          <button
+            type="button"
+            aria-expanded={showMoreFilters}
+            onClick={() => setShowMoreFilters((prev) => !prev)}
+            className={`btn-tactile inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors ${
+              showMoreFilters || secondaryCount > 0
+                ? "border-[#0B5D5D] bg-white text-[#0B5D5D]"
+                : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#111827]"
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span>More{secondaryCount > 0 ? ` (${secondaryCount})` : ""}</span>
+          </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E6E4DF] pt-3">
-          <button
-            type="button"
-            aria-pressed={billsIncludedOnly}
-            onClick={() => setBillsIncludedOnly((v) => !v)}
-            className={`btn-tactile rounded-full border px-3 py-2 text-xs font-medium ${
-              billsIncludedOnly
-                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827]"
-            }`}
-          >
-            Bills included
-          </button>
-          <button
-            type="button"
-            aria-pressed={nearMetroOnly}
-            onClick={() => setNearMetroOnly((v) => !v)}
-            className={`btn-tactile rounded-full border px-3 py-2 text-xs font-medium ${
-              nearMetroOnly
-                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827]"
-            }`}
-          >
-            ≤10 min to transit
-          </button>
-          <button
-            type="button"
-            aria-pressed={videoTourOnly}
-            onClick={() => setVideoTourOnly((v) => !v)}
-            className={`btn-tactile rounded-full border px-3 py-2 text-xs font-medium ${
-              videoTourOnly
-                ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827]"
-            }`}
-          >
-            Verified video tour
-          </button>
+        {showMoreFilters && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E6E4DF] pt-3">
+            <button
+              type="button"
+              aria-pressed={billsIncludedOnly}
+              onClick={() => setBillsIncludedOnly((v) => !v)}
+              className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
+                billsIncludedOnly
+                  ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                  : "border-[#E6E4DF] bg-white text-[#111827]"
+              }`}
+            >
+              Bills included
+            </button>
+            <button
+              type="button"
+              aria-pressed={nearMetroOnly}
+              onClick={() => setNearMetroOnly((v) => !v)}
+              className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
+                nearMetroOnly
+                  ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                  : "border-[#E6E4DF] bg-white text-[#111827]"
+              }`}
+            >
+              ≤10 min to transit
+            </button>
+            <button
+              type="button"
+              aria-pressed={videoTourOnly}
+              onClick={() => setVideoTourOnly((v) => !v)}
+              className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
+                videoTourOnly
+                  ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                  : "border-[#E6E4DF] bg-white text-[#111827]"
+              }`}
+            >
+              Verified video tour
+            </button>
 
-          <select
-            aria-label="Gender policy"
-            value={genderPolicy}
-            onChange={(e) =>
-              setGenderPolicy(e.target.value as "All" | "Any" | "Female Only" | "Male Only")
-            }
-            className="rounded-full border border-[#D1CEC7] bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#111827]"
-          >
-            <option value="All">Gender: Any policy</option>
-            <option value="Any">Mixed / Any</option>
-            <option value="Female Only">Female Only</option>
-            <option value="Male Only">Male Only</option>
-          </select>
-        </div>
+            <select
+              aria-label="Gender policy"
+              value={genderPolicy}
+              onChange={(e) =>
+                setGenderPolicy(e.target.value as "All" | "Any" | "Female Only" | "Male Only")
+              }
+              className="rounded-full border border-[#E6E4DF] bg-white px-3 py-1 text-xs font-medium text-[#111827]"
+            >
+              <option value="All">Gender: Any policy</option>
+              <option value="Any">Mixed / Any</option>
+              <option value="Female Only">Female Only</option>
+              <option value="Male Only">Male Only</option>
+            </select>
+          </div>
+        )}
       </div>
 
       {/* Active filter pills */}

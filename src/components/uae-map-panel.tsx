@@ -142,62 +142,28 @@ export function UaeMapPanel({
       </div>
 
       {!singleListingMode && listings.length > 0 && (
-        <div className="border-b border-[#E6E4DF] bg-[#F7F7F5] px-4 py-2 space-y-2">
-          <div className="flex items-center gap-2">
-            <select
-              aria-label="Select listing on map"
-              value={active?.id ?? ""}
-              onChange={(e) => {
-                onSelectListing?.(e.target.value);
-                setRouteState(null);
-              }}
-              className="h-9 w-full rounded-lg border border-[#D1CEC7] bg-white px-3 text-xs font-semibold text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
-            >
-              {listings.map((item) => {
-                const plan = item.conditions.acceptedCheques.includes(4)
-                  ? 4
-                  : item.conditions.acceptedCheques[0];
-                const monthly = calculateTrueCost(item, plan).trueMonthlyAed;
-                return (
-                  <option key={item.id} value={item.id}>
-                    {item.area} — {item.title} ({formatAed(monthly)}/mo)
-                  </option>
-                );
-              })}
-            </select>
-          </div>
-
-          <div
-            aria-label="Dubai listing locations"
-            className="flex gap-2 overflow-x-auto pb-1"
+        <div className="border-b border-[#E6E4DF] bg-[#F7F7F5] px-4 py-2">
+          <select
+            aria-label="Select listing on map"
+            value={active?.id ?? ""}
+            onChange={(e) => {
+              onSelectListing?.(e.target.value);
+              setRouteState(null);
+            }}
+            className="h-9 w-full rounded-lg border border-[#D1CEC7] bg-white px-3 text-xs font-semibold text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
           >
             {listings.map((item) => {
               const plan = item.conditions.acceptedCheques.includes(4)
                 ? 4
                 : item.conditions.acceptedCheques[0];
               const monthly = calculateTrueCost(item, plan).trueMonthlyAed;
-              const isActive = active?.id === item.id;
-
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    onSelectListing?.(item.id);
-                    setRouteState(null);
-                  }}
-                  className={`btn-tactile shrink-0 rounded-full border px-3 py-1 font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
-                    isActive
-                      ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                      : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#0B5D5D]"
-                  }`}
-                >
-                  {formatAed(monthly)} · {item.area}
-                </button>
+                <option key={item.id} value={item.id}>
+                  {item.area} — {item.title} ({formatAed(monthly)}/mo)
+                </option>
               );
             })}
-          </div>
+          </select>
         </div>
       )}
 

@@ -36,7 +36,7 @@ describe("Everyday Dubai Living hub", () => {
     expect(screen.getByText("Al Ustad Special Kabab")).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText(/max meal price/i), "25");
     expect(screen.queryByText("Al Ustad Special Kabab")).not.toBeInTheDocument();
-    expect(screen.getByText("Ravi Restaurant")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Ravi Restaurant" })).toBeInTheDocument();
 
     // Switch to Student Discounts tab
     await user.click(screen.getByRole("tab", { name: /student discounts/i }));
@@ -67,5 +67,26 @@ describe("Everyday Dubai Living hub", () => {
     expect(screen.getByText(/no food spots match/i)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /reset food filters/i }));
     expect(screen.getByText("Al Ustad Special Kabab")).toBeInTheDocument();
+  });
+
+  it("renders interactive Dubai Lifestyle Google Map and updates pin/route when clicking Show on map", async () => {
+    const user = userEvent.setup();
+    render(
+      <AppStateProvider>
+        <LifestylePage />
+      </AppStateProvider>
+    );
+
+    const mapFrame = screen.getByTitle("Dubai Lifestyle Google Map");
+    expect(mapFrame).toHaveAttribute("src", expect.stringContaining("dirflg=r"));
+    expect(screen.getByRole("link", { name: /open in google maps/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /affordable eats/i }));
+    await user.click(screen.getByRole("button", { name: /show ravi restaurant on map/i }));
+
+    expect(screen.getByTitle("Dubai Lifestyle Google Map")).toHaveAttribute(
+      "src",
+      expect.stringContaining("25.2248,55.2742")
+    );
   });
 });

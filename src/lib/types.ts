@@ -193,6 +193,10 @@ export interface TransitRoute {
   nolFareAed: number;
   studentFareAed: number;
   frequencyMinutes: number;
+  fromLat?: number;
+  fromLng?: number;
+  toLat?: number;
+  toLng?: number;
   steps: {
     mode: "Walk" | "Metro Red" | "Metro Green" | "Dubai Tram" | "Bus";
     label: string;
@@ -209,6 +213,8 @@ export interface FoodSpot {
   studentCombo: string;
   tags: string[];
   hours: string;
+  lat?: number;
+  lng?: number;
 }
 
 export interface DiscountStore {
@@ -219,6 +225,9 @@ export interface DiscountStore {
   discountLabel: string;
   promoCode: string;
   eligibility: string;
+  lat?: number;
+  lng?: number;
+  branchLabel?: string;
 }
 
 export interface DubaiTransitStation {
