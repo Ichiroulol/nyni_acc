@@ -77,6 +77,26 @@ describe("Auth & Account API routes", () => {
     expect(res.status).toBe(409);
   });
 
+  it("allows unified registration without specifying a role and defaults to student", async () => {
+    const unifiedEmail = `unified.${Date.now()}@gmail.com`;
+    const req = new Request("http://localhost/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Samya Unified",
+        email: unifiedEmail,
+        password,
+      }),
+    });
+
+    const res = await registerPOST(req);
+    expect(res.status).toBe(201);
+    const data = await res.json();
+    expect(data.user.email).toBe(unifiedEmail);
+    expect(data.user.role).toBe("student");
+    expect(data.user.isVerifiedStudent).toBe(false);
+  });
+
   it("rejects wrong password login with 401", async () => {
     const req = new Request("http://localhost/api/auth/login", {
       method: "POST",

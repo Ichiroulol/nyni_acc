@@ -32,7 +32,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Validates registration input: valid email, password >= 8 chars, non-empty name, and role "student" | "host".
+ * Validates registration input: valid email, password >= 8 chars, non-empty name, and optional role ("student" | "host", defaults to "student").
  */
 export function validateRegisterInput(
   payload: unknown
@@ -56,7 +56,7 @@ export function validateRegisterInput(
     return { ok: false, error: "Full name is required." };
   }
 
-  const role = payload.role;
+  const role = payload.role === undefined ? "student" : payload.role;
   if (role !== "student" && role !== "host") {
     return { ok: false, error: "Role must be either student or host." };
   }

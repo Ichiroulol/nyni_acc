@@ -5,12 +5,10 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  Building2,
   Calendar,
   CheckCircle2,
   LogOut,
   ShieldCheck,
-  UserCheck,
 } from "lucide-react";
 import { LISTINGS } from "@/data/listings";
 import { useAppState } from "@/context/app-state";
@@ -18,7 +16,6 @@ import { formatAed } from "@/lib/domain";
 import type { AuthUser, BookingRecord } from "@/lib/types";
 
 type AuthMode = "login" | "register";
-type AccountRole = "student" | "host";
 
 const LISTING_TITLE_MAP: Record<string, string> = Object.fromEntries(
   LISTINGS.map((item) => [item.id, `${item.title} (${item.area})`])
@@ -51,7 +48,6 @@ export default function AccountPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<AccountRole>("student");
   const [submitting, setSubmitting] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -123,7 +119,7 @@ export default function AccountPage() {
         mode === "register" ? "/api/auth/register" : "/api/auth/login";
       const payload =
         mode === "register"
-          ? { name: name.trim(), email: email.trim(), password, role }
+          ? { name: name.trim(), email: email.trim(), password }
           : { email: email.trim(), password };
 
       const res = await fetch(endpoint, {
@@ -288,37 +284,6 @@ export default function AccountPage() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-2">
-                    <span className="text-sm font-medium text-[#111827]">
-                      Account Role
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setRole("student")}
-                        className={`flex h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${
-                          role === "student"
-                            ? "border-[#0B5D5D] bg-[#0B5D5D]/10 text-[#0B5D5D]"
-                            : "border-[#D1CEC7] bg-[#FFFFFF] text-[#4B5563] hover:bg-[#F7F7F5]"
-                        }`}
-                      >
-                        <UserCheck className="h-4 w-4" />
-                        Student
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setRole("host")}
-                        className={`flex h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${
-                          role === "host"
-                            ? "border-[#0B5D5D] bg-[#0B5D5D]/10 text-[#0B5D5D]"
-                            : "border-[#D1CEC7] bg-[#FFFFFF] text-[#4B5563] hover:bg-[#F7F7F5]"
-                        }`}
-                      >
-                        <Building2 className="h-4 w-4" />
-                        Host
-                      </button>
-                    </div>
-                  </div>
                 </>
               ) : null}
 
@@ -381,16 +346,11 @@ export default function AccountPage() {
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="flex flex-col gap-4 rounded-xl border border-[#E6E4DF] bg-[#FFFFFF] p-6 shadow-flat-card lg:col-span-1">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-[#111827]">
-                    {user.name}
-                  </h2>
-                  <p className="text-sm text-[#6B7280]">{user.email}</p>
-                </div>
-                <span className="rounded-md border border-[#E6E4DF] bg-[#F7F7F5] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
-                  {user.role}
-                </span>
+              <div>
+                <h2 className="text-lg font-semibold text-[#111827]">
+                  {user.name}
+                </h2>
+                <p className="text-sm text-[#6B7280]">{user.email}</p>
               </div>
 
               {user.isVerifiedStudent ? (
