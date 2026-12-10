@@ -592,16 +592,16 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   if (authLoading) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F3EFE7] p-6 md:min-h-[calc(100dvh-72px)]">
+      <div className="mx-auto flex h-[calc(100dvh-144px)] md:h-[calc(100dvh-96px)] max-w-[1440px] items-center justify-center bg-[#FDF6EE] p-6">
         <div
           role="status"
           aria-label="Loading messages"
-          className="w-full max-w-md rounded-2xl border border-[#DDD6C9] bg-white p-8 shadow-flat-card"
+          className="clay-card w-full max-w-md rounded-3xl bg-white p-8"
         >
-          <div className="h-6 w-40 animate-pulse rounded bg-[#EFECE4]" />
-          <div className="mt-4 h-4 w-full animate-pulse rounded bg-[#EFECE4]" />
-          <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-[#EFECE4]" />
-          <div className="mt-6 h-11 w-48 animate-pulse rounded-full bg-[#E2F1F0]" />
+          <div className="h-6 w-40 rounded-full bg-[#F7EFE6]" />
+          <div className="mt-4 h-4 w-full rounded-full bg-[#F7EFE6]" />
+          <div className="mt-2 h-4 w-3/4 rounded-full bg-[#F7EFE6]" />
+          <div className="mt-6 h-11 w-48 rounded-full bg-[#DFF4EC]" />
         </div>
       </div>
     );
@@ -609,32 +609,32 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   if (!authUser) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F3EFE7] p-6 md:min-h-[calc(100dvh-72px)]">
-        <div className="w-full max-w-md rounded-2xl border border-[#DDD6C9] bg-white p-8 shadow-corporate-card">
+      <div className="mx-auto flex h-[calc(100dvh-144px)] md:h-[calc(100dvh-96px)] max-w-[1440px] items-center justify-center bg-[#FDF6EE] p-6">
+        <div className="clay-card w-full max-w-md rounded-3xl bg-white p-8">
           <img
             src="/brand/propsearch-logo.png"
             alt=""
             width={44}
             height={44}
-            className="h-11 w-11 rounded-xl border border-[#DDD6C9] bg-white object-cover"
+            className="h-11 w-11 rounded-2xl bg-white object-cover shadow-flat-card"
           />
-          <h1 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
+          <h1 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#2B2732]">
             Sign in to access PropSearch Messages
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#3F3F46]">
+          <p className="mt-2 text-sm leading-6 text-[#4B4554]">
             Dubai Community Chat, roommate threads, and landlord inquiries require
             a free PropSearch account so every message is tied to a real member.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/account?next=/messages"
-              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full bg-[#0B5D5D] px-6 text-sm font-semibold text-white hover:bg-[#084747]"
+              className="btn-tactile clay-teal inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-white"
             >
               Sign in or create account
             </Link>
             <Link
               href="/explore"
-              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#F3EFE7] px-5 text-sm font-semibold text-[#18181B] hover:border-[#0B5D5D]"
+              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full bg-[#F7EFE6] px-5 text-sm font-semibold text-[#2B2732] shadow-flat-card hover:bg-[#DFF4EC]"
             >
               Browse listings
             </Link>
@@ -647,8 +647,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
   return (
     <div
       className={`${
-        mobileShowThread ? "h-dvh" : "h-[calc(100dvh-120px)]"
-      } md:h-[calc(100dvh-72px)] mx-auto flex max-w-[1440px] bg-white md:border-x md:border-[#DDD6C9]`}
+        mobileShowThread ? "h-dvh" : "h-[calc(100dvh-144px)]"
+      } md:h-[calc(100dvh-96px)] md:my-1 mx-auto flex max-w-[1440px] overflow-hidden bg-white md:rounded-3xl md:clay-card`}
     >
       {/* Left Inbox Pane: Full screen on Phone until thread chosen, 340px fixed rail on PC */}
       <aside
@@ -664,7 +664,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 type="button"
                 onClick={openNewChatModal}
                 aria-label="New chat"
-                className="btn-tactile inline-flex h-11 items-center gap-1 rounded-full bg-[#0B5D5D] px-3 text-xs font-semibold text-white hover:bg-[#0B4747]"
+                className="btn-tactile clay-teal inline-flex h-11 items-center gap-1 rounded-full px-4 text-xs font-semibold whitespace-nowrap text-white"
               >
                 <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
                 <span>New chat</span>
@@ -768,7 +768,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       </p>
                       {(thread.isPermanent ||
                         thread.id === "group-dubai-community") && (
-                        <span className="shrink-0 rounded-full bg-[#E2F1F0] px-2 py-1 text-[10px] font-semibold leading-none text-[#0B5D5D]">
+                        <span className="clay-mint shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold leading-none text-[#0B5D5D]">
                           Public
                         </span>
                       )}

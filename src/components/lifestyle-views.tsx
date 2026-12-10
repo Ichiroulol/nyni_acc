@@ -88,9 +88,9 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
     : `https://maps.google.com/maps?q=${lat},${lng}&hl=en&z=15&output=embed`;
 
   return (
-    <div className="clay-card flex flex-col overflow-hidden rounded-3xl border border-[#DDD6C9] bg-white">
-      <div className="flex items-center justify-between gap-2 border-b border-[#DDD6C9] px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#18181B]">
+    <div className="clay-card flex flex-col overflow-hidden rounded-3xl border border-[#EAE0D5] bg-white">
+      <div className="flex items-center justify-between gap-2 border-b border-[#EAE0D5] px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#2B2732]">
           <MapPin className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
           <span className="truncate">{target?.title ?? "Dubai Lifestyle Map"}</span>
         </div>
@@ -107,7 +107,7 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
         )}
       </div>
 
-      <div className="h-[260px] bg-[#EFECE4] lg:h-[380px]">
+      <div className="h-[260px] bg-[#F7EFE6] lg:h-[380px]">
         <iframe
           title="Dubai Lifestyle Google Map"
           src={src}
@@ -119,7 +119,7 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
 
       {target && (
         <div className="border-t border-[#EBEBEB] bg-white px-4 py-3">
-          <p className="text-xs font-medium text-[#3F3F46]">{target.subtitle}</p>
+          <p className="text-xs font-medium text-[#4B4554]">{target.subtitle}</p>
         </div>
       )}
     </div>
@@ -127,7 +127,7 @@ export function LifestyleMapPanel({ target }: { target: LifestyleMapTarget | nul
 }
 
 const MODE_COLORS: Record<TransitRoute["steps"][number]["mode"], string> = {
-  Walk: "bg-[#57534E] text-white",
+  Walk: "bg-[#645E6E] text-white",
   "Metro Red": "bg-[#E21B22] text-white",
   "Metro Green": "bg-[#009A44] text-white",
   "Dubai Tram": "bg-[#F58220] text-white",
@@ -162,17 +162,17 @@ export function TransitExplorer({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#DDD6C9] bg-white p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#EAE0D5] bg-white p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="tr-from" className="block whitespace-nowrap text-xs font-semibold text-[#3F3F46]">
+            <label htmlFor="tr-from" className="block whitespace-nowrap text-xs font-semibold text-[#4B4554]">
               From area
             </label>
             <select
               id="tr-from"
               value={fromArea}
               onChange={(e) => setFromArea(e.target.value)}
-              className="mt-1 h-11 w-full rounded-lg border border-[#DDD6C9] bg-[#F3EFE7] px-3 text-base md:text-sm"
+              className="mt-1 h-11 w-full rounded-lg border border-[#EAE0D5] bg-[#FDF6EE] px-3 text-base md:text-sm"
             >
               <option value="All">All residential areas</option>
               {areas.map((area) => (
@@ -183,14 +183,14 @@ export function TransitExplorer({
             </select>
           </div>
           <div>
-            <label htmlFor="tr-to" className="block whitespace-nowrap text-xs font-semibold text-[#3F3F46]">
+            <label htmlFor="tr-to" className="block whitespace-nowrap text-xs font-semibold text-[#4B4554]">
               To campus or work hub
             </label>
             <select
               id="tr-to"
               value={toHub}
               onChange={(e) => setToHub(e.target.value)}
-              className="mt-1 h-11 w-full rounded-lg border border-[#DDD6C9] bg-[#F3EFE7] px-3 text-base md:text-sm"
+              className="mt-1 h-11 w-full rounded-lg border border-[#EAE0D5] bg-[#FDF6EE] px-3 text-base md:text-sm"
             >
               <option value="All">All campuses &amp; hubs</option>
               {hubs.map((hub) => (
@@ -202,14 +202,14 @@ export function TransitExplorer({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] px-4 py-3 text-xs text-[#18181B]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#EAE0D5] bg-[#FDF6EE] px-4 py-3 text-xs text-[#2B2732]">
           <CreditCard className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
           <span>Nol Blue Student Card gives 50% off Dubai Metro, Tram &amp; Bus fares</span>
         </div>
       </div>
 
       {visibleRoutes.length === 0 ? (
-        <div className="rounded-2xl border border-[#DDD6C9] bg-white p-6 text-sm text-[#3F3F46]">
+        <div className="rounded-2xl border border-[#EAE0D5] bg-white p-6 text-sm text-[#4B4554]">
           No direct routes match that combination. Reset one of the selectors above.
         </div>
       ) : (
@@ -217,18 +217,18 @@ export function TransitExplorer({
           {visibleRoutes.map((route) => (
             <article
               key={route.id}
-              className="card-hover-lift clay-card rounded-3xl border border-[#DDD6C9] bg-white p-5"
+              className="card-hover-lift clay-card rounded-3xl border border-[#EAE0D5] bg-white p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#57534E]">
+                  <p className="text-xs font-semibold text-[#645E6E]">
                     {route.area}
                   </p>
-                  <h2 className="mt-1 text-base font-bold text-[#18181B]">
+                  <h2 className="mt-1 text-base font-bold text-[#2B2732]">
                     {route.fromArea} → {route.toHub}
                   </h2>
                 </div>
-                <span className="tabular-nums shrink-0 rounded-full bg-[#F3EFE7] border border-[#DDD6C9] px-3 py-1 font-mono text-xs font-semibold text-[#18181B]">
+                <span className="tabular-nums shrink-0 rounded-full bg-[#FDF6EE] border border-[#EAE0D5] px-3 py-1 font-mono text-xs font-semibold text-[#2B2732]">
                   {route.durationMinutes} min
                 </span>
               </div>
@@ -244,18 +244,18 @@ export function TransitExplorer({
                       >
                         {step.mode}
                       </span>
-                      <span className="truncate text-[#3F3F46]">{step.label}</span>
+                      <span className="truncate text-[#4B4554]">{step.label}</span>
                     </div>
-                    <span className="tabular-nums shrink-0 font-mono text-[#57534E]">
+                    <span className="tabular-nums shrink-0 font-mono text-[#645E6E]">
                       {step.minutes}m
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD6C9] pt-3 text-xs text-[#3F3F46]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE0D5] pt-3 text-xs text-[#4B4554]">
                 <span className="flex items-center gap-1 whitespace-nowrap">
-                  <Clock className="h-4 w-4 text-[#57534E]" aria-hidden="true" />
+                  <Clock className="h-4 w-4 text-[#645E6E]" aria-hidden="true" />
                   Every {route.frequencyMinutes} min
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -272,7 +272,7 @@ export function TransitExplorer({
                       className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
                         selectedMapId === route.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                          : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732] hover:border-[#0B5D5D]"
                       }`}
                     >
                       <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -311,16 +311,16 @@ export function FoodSpotsGrid({
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#DDD6C9] bg-white p-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE0D5] bg-white p-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="food-area" className="block text-xs font-semibold text-[#3F3F46]">
+          <label htmlFor="food-area" className="block text-xs font-semibold text-[#4B4554]">
             Dubai Area
           </label>
           <select
             id="food-area"
             value={area}
             onChange={(e) => setArea(e.target.value)}
-            className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base md:text-sm"
+            className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base md:text-sm"
           >
             <option value="All">All Dubai Areas</option>
             {DUBAI_AREAS.map((item) => (
@@ -332,14 +332,14 @@ export function FoodSpotsGrid({
         </div>
 
         <div>
-          <label htmlFor="food-price" className="block text-xs font-semibold text-[#3F3F46]">
+          <label htmlFor="food-price" className="block text-xs font-semibold text-[#4B4554]">
             Max meal price
           </label>
           <select
             id="food-price"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base md:text-sm"
+            className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base md:text-sm"
           >
             <option value="All">Any price</option>
             <option value="20">Under AED 20</option>
@@ -350,7 +350,7 @@ export function FoodSpotsGrid({
       </div>
 
       {visibleSpots.length === 0 ? (
-        <div className="rounded-2xl border border-[#DDD6C9] bg-white p-6 text-sm text-[#3F3F46]">
+        <div className="rounded-2xl border border-[#EAE0D5] bg-white p-6 text-sm text-[#4B4554]">
           <p>No food spots match this area and budget combination.</p>
           <button
             type="button"
@@ -368,41 +368,41 @@ export function FoodSpotsGrid({
           {visibleSpots.map((spot) => (
             <article
               key={spot.id}
-              className="card-hover-lift clay-card flex flex-col justify-between rounded-3xl border border-[#DDD6C9] bg-white p-5"
+              className="card-hover-lift clay-card flex flex-col justify-between rounded-3xl border border-[#EAE0D5] bg-white p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-bold text-[#18181B]">{spot.name}</h2>
-                    <p className="mt-1 text-xs text-[#3F3F46]">{spot.area}, Dubai · {spot.cuisine}</p>
+                    <h2 className="text-base font-bold text-[#2B2732]">{spot.name}</h2>
+                    <p className="mt-1 text-xs text-[#4B4554]">{spot.area}, Dubai · {spot.cuisine}</p>
                   </div>
-                  <span className="tabular-nums shrink-0 rounded-full bg-[#F3EFE7] border border-[#DDD6C9] px-3 py-1 font-mono text-xs font-semibold text-[#0B5D5D]">
+                  <span className="tabular-nums shrink-0 rounded-full bg-[#FDF6EE] border border-[#EAE0D5] px-3 py-1 font-mono text-xs font-semibold text-[#0B5D5D]">
                     {formatAed(spot.avgMealAed)}
                   </span>
                 </div>
 
-                <div className="mt-3 rounded-lg bg-[#F3EFE7] p-3 text-xs text-[#18181B]">
+                <div className="clay-peach mt-3 rounded-2xl p-3 text-xs text-[#2B2732]">
                   <span className="flex items-center gap-2 font-semibold text-[#C24D32]">
                     <Utensils className="h-4 w-4" aria-hidden="true" />
                     Student pick
                   </span>
-                  <p className="mt-1 text-[#3F3F46]">{spot.studentCombo}</p>
+                  <p className="mt-1 text-[#4B4554]">{spot.studentCombo}</p>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD6C9] pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE0D5] pt-3">
                 <div className="flex flex-wrap gap-1">
                   {spot.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-[#EFECE4] px-2 py-1 text-[11px] font-medium text-[#18181B]"
+                      className="rounded-md bg-[#F7EFE6] px-2 py-1 text-[11px] font-medium text-[#2B2732]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-[#57534E]">{spot.hours}</span>
+                  <span className="text-[11px] text-[#645E6E]">{spot.hours}</span>
                   {onSelectOnMap && (
                     <button
                       type="button"
@@ -412,7 +412,7 @@ export function FoodSpotsGrid({
                       className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
                         selectedMapId === spot.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                          : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732] hover:border-[#0B5D5D]"
                       }`}
                     >
                       <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -475,7 +475,7 @@ export function DiscountDealsGrid({
             className={`btn-tactile min-h-[40px] rounded-full border px-4 text-xs font-semibold ${
               category === cat
                 ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                : "border-[#DDD6C9] bg-white text-[#18181B]"
+                : "border-[#EAE0D5] bg-white text-[#2B2732]"
             }`}
           >
             {cat}
@@ -491,7 +491,7 @@ export function DiscountDealsGrid({
           return (
             <article
               key={deal.id}
-              className="card-hover-lift clay-card flex flex-col justify-between rounded-3xl border border-[#DDD6C9] bg-white p-5"
+              className="card-hover-lift clay-card flex flex-col justify-between rounded-3xl border border-[#EAE0D5] bg-white p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -500,8 +500,8 @@ export function DiscountDealsGrid({
                       <Tag className="h-4 w-4" aria-hidden="true" />
                       {deal.category}
                     </span>
-                    <h2 className="mt-1 text-base font-bold text-[#18181B]">{deal.brand}</h2>
-                    <p className="text-xs text-[#57534E]">{deal.area}</p>
+                    <h2 className="mt-1 text-base font-bold text-[#2B2732]">{deal.brand}</h2>
+                    <p className="text-xs text-[#645E6E]">{deal.area}</p>
                   </div>
 
                   <button
@@ -512,7 +512,7 @@ export function DiscountDealsGrid({
                     className={`btn-tactile flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${
                       isSaved
                         ? "border-[#0B5D5D] bg-[#E8F1F1] text-[#0B5D5D]"
-                        : "border-[#DDD6C9] bg-[#F3EFE7] text-[#3F3F46]"
+                        : "border-[#EAE0D5] bg-[#FDF6EE] text-[#4B4554]"
                     }`}
                   >
                     <Bookmark
@@ -522,12 +522,12 @@ export function DiscountDealsGrid({
                   </button>
                 </div>
 
-                <p className="mt-3 text-sm font-medium text-[#18181B]">{deal.discountLabel}</p>
-                <p className="mt-1 text-xs text-[#3F3F46]">{deal.eligibility}</p>
+                <p className="mt-3 text-sm font-medium text-[#2B2732]">{deal.discountLabel}</p>
+                <p className="mt-1 text-xs text-[#4B4554]">{deal.eligibility}</p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD6C9] pt-3">
-                <code className="rounded-md border border-[#DDD6C9] bg-[#F3EFE7] px-3 py-2 font-mono text-xs font-semibold text-[#18181B]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE0D5] pt-3">
+                <code className="clay-mint rounded-full px-3 py-2 font-mono text-xs font-semibold text-[#0B5D5D]">
                   {deal.promoCode}
                 </code>
 
@@ -541,7 +541,7 @@ export function DiscountDealsGrid({
                       className={`btn-tactile inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
                         selectedMapId === deal.id
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                          : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732] hover:border-[#0B5D5D]"
                       }`}
                     >
                       <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -553,7 +553,7 @@ export function DiscountDealsGrid({
                     type="button"
                     aria-label={`Copy code ${deal.promoCode}`}
                     onClick={() => void handleCopy(deal)}
-                    className="btn-tactile inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-[#18181B] bg-white px-4 text-xs font-semibold text-[#18181B] hover:bg-[#F3EFE7]"
+                    className="btn-tactile inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-[#2B2732] bg-white px-4 text-xs font-semibold text-[#2B2732] hover:bg-[#FDF6EE]"
                   >
                     {isCopied ? (
                       <>

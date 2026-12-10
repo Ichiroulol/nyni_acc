@@ -69,35 +69,35 @@ export function Shell({
   }, [isShortlistOpen, setShortlistOpen]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F3EFE7] text-[#18181B]">
+    <div className="min-h-dvh flex flex-col bg-[#FDF6EE] text-[#2B2732]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0B5D5D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0B5D5D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
       >
         Skip to main content
       </a>
 
-      {/* Top Nav: standard bar on mobile, high-contrast floating glassmorphism capsule on PC */}
+      {/* Top Nav: standard bar on mobile, sculpted puffy clay capsule on PC anchored cleanly at sticky top-0 */}
       <header
         className={`${
           hideMobileChrome ? "hidden md:block" : "block"
-        } sticky top-0 z-40 border-b border-[#DDD6C9] bg-white/95 backdrop-blur-md md:top-4 md:border-b-0 md:bg-transparent md:px-6 md:backdrop-blur-none md:pointer-events-none`}
+        } sticky top-0 z-40 border-b border-[#EAE0D5] bg-white/95 backdrop-blur-md md:border-b-0 md:bg-transparent md:px-6 md:pt-3 md:pb-2 md:backdrop-blur-none md:pointer-events-none`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:pointer-events-auto md:h-16 md:max-w-6xl md:rounded-full md:border md:border-[#C9C0B0] md:bg-white/85 md:px-5 md:backdrop-blur-xl md:clay-pill">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:pointer-events-auto md:h-16 md:max-w-6xl md:rounded-[28px] md:bg-white/95 md:px-5 md:clay-pill">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 rounded-full pl-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D]"
+            className="flex shrink-0 items-center gap-3 rounded-full pl-1 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
           >
             <img
               src="/brand/propsearch-logo.png"
               alt=""
-              width={34}
-              height={34}
-              className="h-8 w-8 rounded-full border border-[#DDD6C9] bg-white object-cover"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full bg-white object-cover shadow-flat-card"
             />
             <span
               translate="no"
-              className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#18181B]"
+              className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#2B2732]"
             >
               PropSearch
             </span>
@@ -105,7 +105,7 @@ export function Shell({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#DDD6C9] bg-[#EFECE4] p-1"
+            className="hidden md:inline-flex items-center gap-1 rounded-full bg-[#F7EFE6] p-1 shadow-[inset_2px_2px_5px_rgba(176,146,118,0.16),inset_-2px_-2px_5px_rgba(255,255,255,0.8)]"
           >
             {NAV_ITEMS.map((item) => {
               const active = pathname.startsWith(item.href);
@@ -114,10 +114,10 @@ export function Shell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
+                  className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
                     active
-                      ? "clay-teal bg-[#0B5D5D] font-semibold text-white"
-                      : "font-medium text-[#27272A] hover:bg-white hover:text-[#18181B]"
+                      ? "clay-teal font-semibold text-white"
+                      : "font-medium text-[#4B4554] hover:bg-white hover:text-[#2B2732]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -138,7 +138,7 @@ export function Shell({
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/host"
-              className="btn-tactile hidden lg:inline-flex h-9 items-center gap-2 rounded-full border border-[#DDD6C9] bg-[#F3EFE7] px-3 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile hidden lg:inline-flex h-9 items-center gap-2 rounded-full bg-[#F7EFE6] px-3 text-sm font-semibold whitespace-nowrap text-[#2B2732] shadow-flat-card hover:bg-[#DFF4EC] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <PlusSquare className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>List home</span>
@@ -147,10 +147,10 @@ export function Shell({
             <Link
               href="/account"
               aria-label="Account"
-              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#C9C0B0] bg-white px-3 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold whitespace-nowrap text-[#2B2732] shadow-flat-card hover:bg-[#E2F1FA] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               {authUser ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5D5D] text-xs font-semibold text-white">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full clay-teal text-xs font-semibold text-white">
                   {authUser.name[0]?.toUpperCase() ?? "U"}
                 </span>
               ) : (
@@ -165,11 +165,11 @@ export function Shell({
               type="button"
               aria-label="Saved shortlist"
               onClick={() => setShortlistOpen(true)}
-              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#C9C0B0] bg-white px-3 sm:px-4 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full bg-white px-3 sm:px-4 text-sm font-semibold whitespace-nowrap text-[#2B2732] shadow-flat-card hover:bg-[#FFE8D9] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <Bookmark className="h-4 w-4 text-[#C24D32]" aria-hidden="true" />
               <span className="hidden sm:inline">Saved</span>
-              <span className="tabular-nums rounded-full bg-[#EFECE4] px-2 py-0 font-mono text-xs font-semibold leading-5 text-[#18181B]">
+              <span className="tabular-nums rounded-full bg-[#FFE8D9] px-2 py-0 font-mono text-xs font-semibold leading-5 text-[#2B2732]">
                 {savedTotal}
               </span>
             </button>

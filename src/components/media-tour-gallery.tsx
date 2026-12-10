@@ -103,14 +103,14 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                 </button>
               </>
             )}
-            <span className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#18181B]/85 px-3 py-1 font-mono text-xs text-white">
+            <span className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#2B2732]/85 px-3 py-1 font-mono text-xs text-white">
               {activePhotoIndex + 1} / {photos.length}
             </span>
           </div>
 
           {/* Desktop Mosaic */}
           <div className="hidden md:grid grid-cols-12 gap-3 md:h-[400px] lg:h-[440px]">
-            <div className="col-span-8 h-full min-h-0 overflow-hidden rounded-2xl border border-[#DDD6C9] bg-[#EFECE4]">
+            <div className="col-span-8 h-full min-h-0 overflow-hidden rounded-2xl border border-[#EAE0D5] bg-[#F7EFE6]">
               {!failedImages[0] ? (
                 <img
                   src={photos[0]}
@@ -121,7 +121,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                   onError={() => setFailedImages((prev) => ({ ...prev, 0: true }))}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-sm text-[#3F3F46]">
+                <div className="flex h-full w-full items-center justify-center text-sm text-[#4B4554]">
                   {listing.neighborhood}
                 </div>
               )}
@@ -132,7 +132,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                 return (
                   <div
                     key={idx}
-                    className="h-full min-h-0 overflow-hidden rounded-2xl border border-[#DDD6C9] bg-[#EFECE4]"
+                    className="h-full min-h-0 overflow-hidden rounded-2xl border border-[#EAE0D5] bg-[#F7EFE6]"
                   >
                     {!failedImages[idx] ? (
                       <img
@@ -144,7 +144,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                         onError={() => setFailedImages((prev) => ({ ...prev, [idx]: true }))}
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs text-[#3F3F46]">
+                      <div className="flex h-full w-full items-center justify-center text-xs text-[#4B4554]">
                         {listing.housingType}
                       </div>
                     )}
@@ -200,11 +200,11 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                           : "border-[#E5E0D8] bg-white hover:bg-[#FAF8F5]"
                       }`}
                     >
-                      <span className="tabular-nums shrink-0 rounded bg-[#EFECE6] px-2 py-1 font-mono text-[11px] font-semibold text-[#18181B]">
+                      <span className="tabular-nums shrink-0 rounded bg-[#EFECE6] px-2 py-1 font-mono text-[11px] font-semibold text-[#2B2732]">
                         {chapter.timestamp}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#18181B]">{chapter.title}</p>
+                        <p className="text-sm font-semibold text-[#2B2732]">{chapter.title}</p>
                         <p className="mt-1 text-xs text-[#374151]">{chapter.summary}</p>
                       </div>
                     </button>

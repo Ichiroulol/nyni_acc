@@ -66,10 +66,10 @@ function LifestyleContent() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-10">
       <div>
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#18181B] md:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#2B2732] md:text-3xl">
           Everyday Dubai Living
         </h1>
-        <p className="mt-1 text-sm text-[#3F3F46]">
+        <p className="mt-1 text-sm text-[#4B4554]">
           Public transport routes with Nol student fares, affordable eats, and nearby student
           discounts with interactive Google Maps.
         </p>
@@ -78,7 +78,7 @@ function LifestyleContent() {
       <div
         role="tablist"
         aria-label="Dubai everyday living categories"
-        className="mt-6 flex flex-wrap gap-2 border-b border-[#DDD6C9] pb-3"
+        className="mt-6 flex flex-wrap gap-2 border-b border-[#EAE0D5] pb-3"
       >
         <button
           type="button"
@@ -88,7 +88,7 @@ function LifestyleContent() {
           className={`btn-tactile inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold ${
             activeTab === "transit"
               ? "bg-[#0B5D5D] text-white"
-              : "border border-[#DDD6C9] bg-white text-[#18181B] hover:border-[#18181B]"
+              : "border border-[#EAE0D5] bg-white text-[#2B2732] hover:border-[#2B2732]"
           }`}
         >
           <Train className="h-4 w-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ function LifestyleContent() {
           className={`btn-tactile inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold ${
             activeTab === "food"
               ? "bg-[#0B5D5D] text-white"
-              : "border border-[#DDD6C9] bg-white text-[#18181B] hover:border-[#18181B]"
+              : "border border-[#EAE0D5] bg-white text-[#2B2732] hover:border-[#2B2732]"
           }`}
         >
           <Utensils className="h-4 w-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ function LifestyleContent() {
           className={`btn-tactile inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold ${
             activeTab === "deals"
               ? "bg-[#0B5D5D] text-white"
-              : "border border-[#DDD6C9] bg-white text-[#18181B] hover:border-[#18181B]"
+              : "border border-[#EAE0D5] bg-white text-[#2B2732] hover:border-[#2B2732]"
           }`}
         >
           <Tag className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function LifestylePage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#3F3F46]">
+        <div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#4B4554]">
           Loading Dubai guides…
         </div>
       }

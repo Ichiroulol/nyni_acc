@@ -30,28 +30,28 @@ export default function HomePage() {
   };
 
   return (
-    <div className="bg-[#F3EFE7]">
-      {/* Hero Section: Warm limestone canvas framing crisp white search & 3D Burj Khalifa prop */}
+    <div className="bg-[#FDF6EE]">
+      {/* Hero Section: Warm pastel peach-cream clay canvas + white puffy search pill */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-12">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#111827] sm:text-5xl lg:text-[52px] text-balance leading-[1.08]">
+            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#2B2732] sm:text-5xl lg:text-[52px] text-balance leading-[1.08]">
               Verified Dubai housing with real monthly costs
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-[#4B5563] md:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-7 text-[#4B4554] md:text-lg">
               Find inspected studios and shared rooms across Dubai with DEWA, chiller, Ejari, and
               commute times shown before you book a viewing.
             </p>
 
-            {/* Airbnb/Stripe-inspired Pill-Segmented Search Bar + 1 primary CTA */}
+            {/* Ochrelle Claymorphism Pill Search Bar + 1 primary CTA */}
             <form
               onSubmit={handleSearch}
-              className="mt-8 grid grid-cols-1 gap-2 rounded-2xl border border-[#C9C0B0] bg-white p-2 shadow-search-pill sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:divide-x sm:divide-[#DDD6C9]"
+              className="clay-pill mt-8 grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:divide-x sm:divide-[#EAE0D5]"
             >
               <div className="px-3 py-1">
                 <label
                   htmlFor="home-area"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Dubai area
                 </label>
@@ -59,7 +59,7 @@ export default function HomePage() {
                   id="home-area"
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#3F3F46] focus-visible:outline-none"
+                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#4B4554] focus-visible:outline-[3px] focus-visible:outline-[#0B5D5D] rounded-lg"
                 >
                   <option value="All">All Dubai Areas</option>
                   {DUBAI_AREAS.map((item) => (
@@ -73,7 +73,7 @@ export default function HomePage() {
               <div className="px-3 py-1">
                 <label
                   htmlFor="home-type"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Room type
                 </label>
@@ -81,7 +81,7 @@ export default function HomePage() {
                   id="home-type"
                   value={housingType}
                   onChange={(e) => setHousingType(e.target.value)}
-                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#3F3F46] focus-visible:outline-none"
+                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#4B4554] focus-visible:outline-[3px] focus-visible:outline-[#0B5D5D] rounded-lg"
                 >
                   <option value="All">Any room</option>
                   <option value="Studio">Studio</option>
@@ -94,7 +94,7 @@ export default function HomePage() {
               <div className="px-3 py-1">
                 <label
                   htmlFor="home-budget"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Max budget
                 </label>
@@ -102,7 +102,7 @@ export default function HomePage() {
                   id="home-budget"
                   value={maxBudget}
                   onChange={(e) => setMaxBudget(e.target.value)}
-                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#3F3F46] focus-visible:outline-none"
+                  className="mt-1 h-8 w-full bg-transparent text-base sm:text-sm font-medium text-[#4B4554] focus-visible:outline-[3px] focus-visible:outline-[#0B5D5D] rounded-lg"
                 >
                   <option value="2500">Up to AED 2,500</option>
                   <option value="3800">Up to AED 3,800</option>
@@ -114,7 +114,7 @@ export default function HomePage() {
               <div className="sm:pl-2">
                 <button
                   type="submit"
-                  className="btn-tactile clay-teal inline-flex h-12 w-full sm:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl sm:rounded-full bg-[#0B5D5D] px-5 text-sm font-semibold text-white hover:bg-[#084949] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+                  className="btn-tactile clay-teal inline-flex h-12 w-full sm:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#2B2732]"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   <span>Search homes</span>
@@ -122,7 +122,7 @@ export default function HomePage() {
               </div>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#4B5563]">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#4B4554]">
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
                 <span>10 inspected Dubai homes</span>
@@ -147,20 +147,20 @@ export default function HomePage() {
       </section>
 
       {/* Featured Verified Listings */}
-      <section className="border-t border-[#DDD6C9] bg-white py-16">
+      <section className="bg-[#F7EFE6] py-16">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#18181B]">
+              <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#2B2732]">
                 Verified Dubai homes
               </h2>
-              <p className="mt-1 text-sm text-[#3F3F46]">
+              <p className="mt-1 text-sm text-[#4B4554]">
                 Every price reflects real monthly bills, chiller status, and walk time to transit.
               </p>
             </div>
             <Link
               href="/explore"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B5D5D] hover:underline"
+              className="btn-tactile clay-sky inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#2B2732]"
             >
               <span>Browse all 10 homes</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -181,18 +181,18 @@ export default function HomePage() {
       </section>
 
       {/* Social Roommates + Real-Time DM + Everyday Living */}
-      <section className="border-t border-[#DDD6C9] bg-[#F3EFE7] py-16">
+      <section className="bg-[#FDF6EE] py-16">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="clay-card flex flex-col justify-between rounded-3xl border border-[#DDD6C9] bg-white p-8">
+            <div className="clay-mint flex flex-col justify-between rounded-[28px] p-8">
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6C9] bg-[#E2F1F0] text-[#0B5D5D]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#0B5D5D] shadow-flat-card">
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
+                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#2B2732]">
                   Match with compatible roommates
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#3F3F46]">
+                <p className="mt-2 text-sm leading-6 text-[#4B4554]">
                   Compare sleep schedules, cleanliness habits, budget ranges, and shared interests
                   across {ROOMMATES.length} verified students and young professionals in Dubai.
                 </p>
@@ -200,13 +200,13 @@ export default function HomePage() {
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/roommates"
-                  className="btn-tactile inline-flex h-11 items-center gap-2 rounded-full border border-[#18181B] bg-white px-5 text-sm font-semibold text-[#18181B] hover:bg-[#EFECE4]"
+                  className="btn-tactile clay-teal inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
                 >
                   <span>Find roommates</span>
                 </Link>
                 <Link
                   href="/messages"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B5D5D] hover:underline"
+                  className="btn-tactile inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-[#0B5D5D] shadow-flat-card"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Open real-time chat</span>
@@ -214,15 +214,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="clay-card flex flex-col justify-between rounded-3xl border border-[#DDD6C9] bg-white p-8">
+            <div className="clay-peach flex flex-col justify-between rounded-[28px] p-8">
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6C9] bg-[#FBF0ED] text-[#C24D32]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#C24D32] shadow-flat-card">
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
+                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#2B2732]">
                   Everyday Dubai living in one place
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#3F3F46]">
+                <p className="mt-2 text-sm leading-6 text-[#4B4554]">
                   Check Dubai Metro, Tram, and RTA bus commutes with Nol student fares, under AED 30
                   meals near campus, and verified student store discounts.
                 </p>
@@ -230,7 +230,7 @@ export default function HomePage() {
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/lifestyle?tab=transit"
-                  className="btn-tactile inline-flex h-11 items-center gap-2 rounded-full border border-[#18181B] bg-white px-5 text-sm font-semibold text-[#18181B] hover:bg-[#EFECE4]"
+                  className="btn-tactile clay-coral inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
                 >
                   <span>Explore transit &amp; deals</span>
                 </Link>

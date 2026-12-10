@@ -29,18 +29,18 @@ export default function RoommatesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-[#DDD6C9] bg-[#F3EFE7] p-6 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#EAE0D5] bg-[#FDF6EE] p-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#18181B] md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#2B2732] md:text-3xl">
             Compatible Roommates
           </h1>
-          <p className="mt-1 text-sm text-[#3F3F46]">
+          <p className="mt-1 text-sm text-[#4B4554]">
             Matching for{" "}
-            <strong className="font-semibold text-[#18181B]">
+            <strong className="font-semibold text-[#2B2732]">
               {userProfile.preferredArea}
             </strong>{" "}
             · {userProfile.sleepSchedule} · {userProfile.noiseLevel} · Up to{" "}
-            <span className="tabular-nums whitespace-nowrap font-mono font-semibold text-[#18181B]">
+            <span className="tabular-nums whitespace-nowrap font-mono font-semibold text-[#2B2732]">
               {formatAed(userProfile.budgetMaxAed)}
             </span>
           </p>
@@ -61,7 +61,7 @@ export default function RoommatesPage() {
           aria-label="Filter roommates by Dubai area"
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm font-medium text-[#18181B]"
+          className="h-10 rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm font-medium text-[#2B2732]"
         >
           <option value="All">All Dubai Areas</option>
           {DUBAI_AREAS.map((area) => (
@@ -75,7 +75,7 @@ export default function RoommatesPage() {
           aria-label="Filter roommates by sleep schedule"
           value={sleepFilter}
           onChange={(e) => setSleepFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm font-medium text-[#18181B]"
+          className="h-10 rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm font-medium text-[#2B2732]"
         >
           <option value="All">Any sleep schedule</option>
           <option value="Early Bird">Early Bird</option>

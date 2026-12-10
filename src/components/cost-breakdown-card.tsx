@@ -188,13 +188,13 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
       <div
         aria-hidden="true"
         onClick={() => setCheckoutOpen(false)}
-        className="motion-scrim fixed inset-0 bg-[#18181B]/45"
+        className="motion-scrim fixed inset-0 bg-[#2B2732]/45"
       />
       <div className="motion-sheet-up relative z-10 flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-white shadow-corporate-hover md:max-w-lg md:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#DDD6C9] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#EAE0D5] px-5 py-4">
           <div>
-            <h2 className="text-base font-semibold text-[#18181B]">Complete booking</h2>
-            <p className="text-xs text-[#3F3F46]">
+            <h2 className="text-base font-semibold text-[#2B2732]">Complete booking</h2>
+            <p className="text-xs text-[#4B4554]">
               {checkIn} to {checkOut} · {stayQuote.nights} nights · {guests}{" "}
               {guests === 1 ? "occupant" : "occupants"}
             </p>
@@ -203,7 +203,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
             type="button"
             aria-label="Close booking dialog"
             onClick={() => setCheckoutOpen(false)}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#3F3F46] hover:bg-[#EFECE4]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4B4554] hover:bg-[#F7EFE6]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -214,18 +214,18 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
           noValidate
           className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5 pb-[max(20px,env(safe-area-inset-bottom))]"
         >
-          <div className="rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-4 text-sm">
-            <p className="font-semibold text-[#18181B]">{listing.title}</p>
-            <p className="mt-1 flex justify-between text-xs text-[#3F3F46]">
+          <div className="rounded-xl border border-[#EAE0D5] bg-[#FDF6EE] p-4 text-sm">
+            <p className="font-semibold text-[#2B2732]">{listing.title}</p>
+            <p className="mt-1 flex justify-between text-xs text-[#4B4554]">
               <span>Total due at payment ({cheques} cheque plan)</span>
-              <span className="tabular-nums font-mono font-semibold text-[#18181B]">
+              <span className="tabular-nums font-mono font-semibold text-[#2B2732]">
                 {formatAed(stayQuote.totalDueNowAed)}
               </span>
             </p>
           </div>
 
           <div>
-            <label htmlFor="bk-name" className="block text-xs font-semibold text-[#18181B]">
+            <label htmlFor="bk-name" className="block text-xs font-semibold text-[#2B2732]">
               Full Name
             </label>
             <input
@@ -235,7 +235,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="Amina Tariq…"
-              className="mt-1 h-11 w-full rounded-lg border border-[#DDD6C9] bg-white px-3 text-base sm:text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              className="mt-1 h-11 w-full rounded-lg border border-[#EAE0D5] bg-white px-3 text-base sm:text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
             />
             {formErrors.name && (
               <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
@@ -245,7 +245,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
           </div>
 
           <div>
-            <label htmlFor="bk-email" className="block text-xs font-semibold text-[#18181B]">
+            <label htmlFor="bk-email" className="block text-xs font-semibold text-[#2B2732]">
               Email Address
             </label>
             <input
@@ -257,7 +257,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               value={guestEmail}
               onChange={(e) => setGuestEmail(e.target.value)}
               placeholder="name@university.ac.ae…"
-              className="mt-1 h-11 w-full rounded-lg border border-[#DDD6C9] bg-white px-3 text-base sm:text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              className="mt-1 h-11 w-full rounded-lg border border-[#EAE0D5] bg-white px-3 text-base sm:text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
             />
             {formErrors.email && (
               <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
@@ -267,7 +267,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
           </div>
 
           <div>
-            <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#18181B]">
+            <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#2B2732]">
               Dubai Phone
             </label>
             <input
@@ -278,7 +278,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               value={guestPhone}
               onChange={(e) => setGuestPhone(e.target.value)}
               placeholder="+971 50 123 4567…"
-              className="mt-1 h-11 w-full rounded-lg border border-[#DDD6C9] bg-white px-3 text-base sm:text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              className="mt-1 h-11 w-full rounded-lg border border-[#EAE0D5] bg-white px-3 text-base sm:text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
             />
             {formErrors.phone && (
               <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
@@ -290,10 +290,10 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
           {paymentStatus === "failed" && (
             <div
               role="alert"
-              className="rounded-xl border border-[#E5B8AF] bg-[#FDF4F2] p-4 text-sm text-[#7A2011]"
+              className="rounded-2xl border-2 border-[#B9385E] bg-[#FDF1F4] p-4 text-sm text-[#7D1E3B]"
             >
               <div className="flex items-start gap-3">
-                <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#C13515]" aria-hidden="true" />
+                <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#B9385E]" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">
                     Booking failed: Payment gateway unavailable (503)
@@ -305,14 +305,14 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       href={`/messages?thread=${listing.landlord.threadId}`}
-                      className="btn-tactile inline-flex h-9 items-center rounded-lg bg-[#18181B] px-3 text-xs font-semibold text-white"
+                      className="btn-tactile inline-flex h-9 items-center rounded-lg bg-[#2B2732] px-3 text-xs font-semibold text-white"
                     >
                       Message {listing.landlord.name}
                     </Link>
                     <button
                       type="button"
                       onClick={() => toggleSavedListing(listing.id)}
-                      className="btn-tactile inline-flex h-9 items-center rounded-lg border border-[#C9C0B0] bg-white px-3 text-xs font-semibold text-[#18181B]"
+                      className="btn-tactile inline-flex h-9 items-center rounded-lg border border-[#D5C8BA] bg-white px-3 text-xs font-semibold text-[#2B2732]"
                     >
                       {isSaved ? "Saved in shortlist" : "Save to shortlist"}
                     </button>
@@ -338,7 +338,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
 
   return (
     <>
-      <aside className="clay-card rounded-3xl border border-[#DDD6C9] bg-white p-5">
+      <aside className="clay-card rounded-3xl border border-[#EAE0D5] bg-white p-5">
         <div className="flex items-start justify-between gap-3 border-b border-[#E5E0D8] pb-4">
           <div>
             <p className="tabular-nums font-mono text-2xl font-bold text-[#14191F]">
@@ -389,7 +389,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
         {/* Hotel/Airbnb-Style Interactive Availability Calendar */}
         <div className="mt-5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-xs font-semibold text-[#18181B]">
+            <span className="flex items-center gap-2 text-xs font-semibold text-[#2B2732]">
               <Calendar className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>{currentMonth.label}</span>
             </span>

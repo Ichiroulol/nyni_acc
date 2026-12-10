@@ -377,7 +377,7 @@ export function HeroPropScatter() {
   }, []);
 
   return (
-    <div className="clay-card relative h-full w-full select-none overflow-hidden rounded-3xl border border-[#DDD6C9] bg-[#FBF9F4]">
+    <div className="clay-card relative h-full w-full select-none overflow-hidden rounded-[32px] bg-[#FFFDF9]">
       <canvas
         ref={canvasRef}
         role="img"

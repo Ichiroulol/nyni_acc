@@ -95,10 +95,10 @@ export function UaeMapPanel({
   };
 
   return (
-    <div className="clay-card flex h-full flex-col overflow-hidden rounded-3xl border border-[#DDD6C9] bg-white">
+    <div className="clay-card flex h-full flex-col overflow-hidden rounded-3xl border border-[#EAE0D5] bg-white">
       {/* Pinned compact header */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C9] bg-white px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#18181B]">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE0D5] bg-white px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#2B2732]">
           <MapPin className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
           <span className="truncate">
             {activeRoute
@@ -113,7 +113,7 @@ export function UaeMapPanel({
               <button
                 type="button"
                 onClick={() => setRouteState(null)}
-                className="whitespace-nowrap rounded-full border border-[#C9C0B0] bg-[#EFECE4] px-3 py-1 text-xs font-semibold text-[#18181B] hover:border-[#18181B]"
+                className="whitespace-nowrap rounded-full border border-[#D5C8BA] bg-[#F7EFE6] px-3 py-1 text-xs font-semibold text-[#2B2732] hover:border-[#2B2732]"
               >
                 Pin view
               </button>
@@ -132,7 +132,7 @@ export function UaeMapPanel({
             active && (
               <Link
                 href={`/listings/${active.id}`}
-                className="whitespace-nowrap rounded-full border border-[#C9C0B0] bg-[#F3EFE7] px-3 py-1 text-xs font-semibold text-[#0B5D5D] hover:border-[#0B5D5D]"
+                className="whitespace-nowrap rounded-full border border-[#D5C8BA] bg-[#FDF6EE] px-3 py-1 text-xs font-semibold text-[#0B5D5D] hover:border-[#0B5D5D]"
               >
                 View home
               </Link>
@@ -143,7 +143,7 @@ export function UaeMapPanel({
 
       {/* Pinned listing selector */}
       {!singleListingMode && listings.length > 0 && (
-        <div className="shrink-0 border-b border-[#DDD6C9] bg-[#F3EFE7] px-4 py-2">
+        <div className="shrink-0 border-b border-[#EAE0D5] bg-[#FDF6EE] px-4 py-2">
           <select
             aria-label="Select listing on map"
             value={active?.id ?? ""}
@@ -151,7 +151,7 @@ export function UaeMapPanel({
               onSelectListing?.(e.target.value);
               setRouteState(null);
             }}
-            className="h-9 w-full rounded-xl border border-[#C9C0B0] bg-white px-3 text-xs font-semibold text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+            className="h-9 w-full rounded-xl border border-[#D5C8BA] bg-white px-3 text-xs font-semibold text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
           >
             {listings.map((item) => {
               const plan = item.conditions.acceptedCheques.includes(4)
@@ -170,7 +170,7 @@ export function UaeMapPanel({
 
       {/* Scrollable body: spacious Google Map + calm hairline transit/places section */}
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-        <div className="h-[280px] sm:h-[320px] w-full bg-[#EFECE4]">
+        <div className="h-[280px] sm:h-[320px] w-full bg-[#F7EFE6]">
           <iframe
             title="Dubai Google Map"
             src={mapSrc}
@@ -180,11 +180,11 @@ export function UaeMapPanel({
           />
         </div>
 
-        <div className="border-t border-[#DDD6C9] bg-white p-4">
+        <div className="border-t border-[#EAE0D5] bg-white p-4">
           <div
             role="tablist"
             aria-label="Nearby map details"
-            className="mb-3 flex items-center gap-1 rounded-full border border-[#DDD6C9] bg-[#EFECE4] p-1"
+            className="mb-3 flex items-center gap-1 rounded-full border border-[#EAE0D5] bg-[#F7EFE6] p-1"
           >
             <button
               type="button"
@@ -193,8 +193,8 @@ export function UaeMapPanel({
               onClick={() => setDetailsTab("transit")}
               className={`inline-flex flex-1 h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
                 detailsTab === "transit"
-                  ? "bg-white text-[#18181B] shadow-corporate-card"
-                  : "text-[#3F3F46] hover:text-[#18181B]"
+                  ? "bg-white text-[#2B2732] shadow-corporate-card"
+                  : "text-[#4B4554] hover:text-[#2B2732]"
               }`}
             >
               <Train className="h-3 w-3 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
@@ -207,8 +207,8 @@ export function UaeMapPanel({
               onClick={() => setDetailsTab("places")}
               className={`inline-flex flex-[1.35] h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
                 detailsTab === "places"
-                  ? "bg-white text-[#18181B] shadow-corporate-card"
-                  : "text-[#3F3F46] hover:text-[#18181B]"
+                  ? "bg-white text-[#2B2732] shadow-corporate-card"
+                  : "text-[#4B4554] hover:text-[#2B2732]"
               }`}
             >
               <Store className="h-3 w-3 shrink-0 text-[#C24D32]" aria-hidden="true" />
@@ -218,12 +218,12 @@ export function UaeMapPanel({
 
           {detailsTab === "transit" ? (
             <div>
-              <div className="flex items-center justify-between text-xs text-[#57534E]">
-                <h3 className="font-semibold text-[#3F3F46]">Nearest Dubai Public Transport</h3>
+              <div className="flex items-center justify-between text-xs text-[#645E6E]">
+                <h3 className="font-semibold text-[#4B4554]">Nearest Dubai Public Transport</h3>
                 {active && <span className="truncate">{active.area}</span>}
               </div>
 
-              <ul className="mt-2 divide-y divide-[#DDD6C9]">
+              <ul className="mt-2 divide-y divide-[#EAE0D5]">
                 {nearbyTransit.map(({ station, distanceLabel, walkMinutes }) => {
                   const isSelected =
                     activeRoute?.kind === "transit" && activeRoute.targetId === station.id;
@@ -238,11 +238,11 @@ export function UaeMapPanel({
                             className={`h-2 w-2 shrink-0 rounded-full ${LINE_DOT_CLASSES[station.line]}`}
                             aria-hidden="true"
                           />
-                          <p className="truncate text-xs font-semibold text-[#18181B]">
+                          <p className="truncate text-xs font-semibold text-[#2B2732]">
                             {station.name}
                           </p>
                         </div>
-                        <p className="mt-1 tabular-nums text-[11px] text-[#57534E]">
+                        <p className="mt-1 tabular-nums text-[11px] text-[#645E6E]">
                           {station.line} · {distanceLabel} · {walkMinutes} min walk · Every{" "}
                           {station.frequencyMinutes}m
                         </p>
@@ -257,7 +257,7 @@ export function UaeMapPanel({
                         className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
                           isSelected
                             ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                            : "border-[#C9C0B0] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                            : "border-[#D5C8BA] bg-[#FDF6EE] text-[#2B2732] hover:border-[#0B5D5D]"
                         }`}
                       >
                         <Navigation className="h-3 w-3" aria-hidden="true" />
@@ -270,8 +270,8 @@ export function UaeMapPanel({
             </div>
           ) : (
             <div>
-              <div className="flex items-center justify-between gap-2 text-xs text-[#57534E]">
-                <h3 className="font-semibold text-[#3F3F46]">Nearby Stores, Cafes &amp; Services</h3>
+              <div className="flex items-center justify-between gap-2 text-xs text-[#645E6E]">
+                <h3 className="font-semibold text-[#4B4554]">Nearby Stores, Cafes &amp; Services</h3>
                 {active && <span className="truncate">{active.area}</span>}
               </div>
 
@@ -284,8 +284,8 @@ export function UaeMapPanel({
                     onClick={() => setPlaceCategory(category)}
                     className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
                       placeCategory === category
-                        ? "border-[#18181B] bg-[#18181B] text-white"
-                        : "border-[#DDD6C9] bg-[#F3EFE7] text-[#3F3F46] hover:text-[#18181B]"
+                        ? "border-[#2B2732] bg-[#2B2732] text-white"
+                        : "border-[#EAE0D5] bg-[#FDF6EE] text-[#4B4554] hover:text-[#2B2732]"
                     }`}
                   >
                     {category}
@@ -293,7 +293,7 @@ export function UaeMapPanel({
                 ))}
               </div>
 
-              <ul className="mt-2 divide-y divide-[#DDD6C9]">
+              <ul className="mt-2 divide-y divide-[#EAE0D5]">
                 {nearbyPlaces.map(({ place, distanceLabel, walkMinutes }) => {
                   const isSelected =
                     activeRoute?.kind === "place" && activeRoute.targetId === place.id;
@@ -303,10 +303,10 @@ export function UaeMapPanel({
                       className="flex items-center justify-between gap-3 py-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-[#18181B]">
+                        <p className="truncate text-xs font-semibold text-[#2B2732]">
                           {place.name}
                         </p>
-                        <p className="mt-1 tabular-nums text-[11px] text-[#57534E]">
+                        <p className="mt-1 tabular-nums text-[11px] text-[#645E6E]">
                           {place.category} · {distanceLabel} · {walkMinutes} min walk
                         </p>
                       </div>
@@ -320,7 +320,7 @@ export function UaeMapPanel({
                         className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
                           isSelected
                             ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                            : "border-[#C9C0B0] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                            : "border-[#D5C8BA] bg-[#FDF6EE] text-[#2B2732] hover:border-[#0B5D5D]"
                         }`}
                       >
                         <Navigation className="h-3 w-3" aria-hidden="true" />

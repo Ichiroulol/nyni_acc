@@ -219,17 +219,17 @@ export default function HostPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3EFE7] text-[#18181B]">
+    <div className="min-h-screen bg-[#FDF6EE] text-[#2B2732]">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="mb-8 border-b border-[#DDD6C9] pb-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD6C9] bg-white px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
+        <header className="mb-8 border-b border-[#EAE0D5] pb-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#EAE0D5] bg-white px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
             <Building2 className="h-4 w-4" aria-hidden="true" />
             <span>Dubai Host Portal · Verified AED Breakdown</span>
           </div>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#18181B] sm:text-3xl">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#2B2732] sm:text-3xl">
             Publish a Dubai home with zero hidden fees
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#3F3F46]">
+          <p className="mt-2 max-w-2xl text-sm text-[#4B4554]">
             List student-friendly studios, rooms, or 1BR apartments across Dubai.
             PropSearch automatically computes True Monthly AED including DEWA,
             chiller, Wi-Fi, Ejari, and cheque plan adjustments.
@@ -240,7 +240,7 @@ export default function HostPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-6 rounded-2xl border border-[#DDD6C9] bg-white p-6 lg:col-span-7"
+            className="space-y-6 rounded-2xl border border-[#EAE0D5] bg-white p-6 lg:col-span-7"
           >
             {errorMessage && (
               <div
@@ -252,14 +252,14 @@ export default function HostPage() {
             )}
 
             <section className="space-y-4">
-              <h2 className="text-base font-bold text-[#18181B]">
+              <h2 className="text-base font-bold text-[#2B2732]">
                 1. Property details
               </h2>
 
               <div>
                 <label
                   htmlFor="host-title"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Listing Title
                 </label>
@@ -268,7 +268,7 @@ export default function HostPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Sunlit Studio in JLT Cluster O"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-area"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Dubai Area
                   </label>
@@ -284,7 +284,7 @@ export default function HostPage() {
                     id="host-area"
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                   >
                     {DUBAI_AREAS.map((a) => (
                       <option key={a} value={a}>
@@ -297,7 +297,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-neighborhood"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Neighborhood / Tower / Cluster
                   </label>
@@ -306,7 +306,7 @@ export default function HostPage() {
                     value={neighborhood}
                     onChange={(e) => setNeighborhood(e.target.value)}
                     placeholder="e.g. Cluster O, Jumeirah Lake Towers"
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                   />
                 </div>
               </div>
@@ -315,7 +315,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-type"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Housing Type
                   </label>
@@ -325,7 +325,7 @@ export default function HostPage() {
                     onChange={(e) =>
                       setHousingType(e.target.value as HousingType)
                     }
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                   >
                     {HOUSING_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -338,7 +338,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-gender"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Gender Policy
                   </label>
@@ -350,7 +350,7 @@ export default function HostPage() {
                         e.target.value as (typeof GENDER_POLICIES)[number]
                       )
                     }
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                   >
                     {GENDER_POLICIES.map((g) => (
                       <option key={g} value={g}>
@@ -362,15 +362,15 @@ export default function HostPage() {
               </div>
             </section>
 
-            <section className="space-y-4 border-t border-[#DDD6C9] pt-6">
-              <h2 className="text-base font-bold text-[#18181B]">
+            <section className="space-y-4 border-t border-[#EAE0D5] pt-6">
+              <h2 className="text-base font-bold text-[#2B2732]">
                 2. Rent, utilities &amp; Dubai move-in fees
               </h2>
 
               <div>
                 <label
                   htmlFor="host-rent"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Base Monthly Rent (AED)
                 </label>
@@ -380,12 +380,12 @@ export default function HostPage() {
                   min={1}
                   value={monthlyRentAed}
                   onChange={(e) => setMonthlyRentAed(e.target.value)}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                 />
               </div>
 
-              <div className="flex flex-wrap gap-4 rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-4">
-                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#18181B] whitespace-nowrap">
+              <div className="flex flex-wrap gap-4 rounded-xl border border-[#EAE0D5] bg-[#FDF6EE] p-4">
+                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#2B2732] whitespace-nowrap">
                   <input
                     type="checkbox"
                     checked={billsIncluded}
@@ -395,7 +395,7 @@ export default function HostPage() {
                   <span>All bills included (DEWA, chiller &amp; Wi-Fi)</span>
                 </label>
 
-                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#18181B] whitespace-nowrap">
+                <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-[#2B2732] whitespace-nowrap">
                   <input
                     type="checkbox"
                     checked={chillerFree}
@@ -410,7 +410,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-dewa"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     DEWA (AED/mo)
                   </label>
@@ -421,14 +421,14 @@ export default function HostPage() {
                     disabled={billsIncluded}
                     value={billsIncluded ? "0" : dewaAed}
                     onChange={(e) => setDewaAed(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B] disabled:bg-[#F3EFE7] disabled:text-[#57534E]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732] disabled:bg-[#FDF6EE] disabled:text-[#645E6E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="host-chiller"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Chiller (AED/mo)
                   </label>
@@ -439,14 +439,14 @@ export default function HostPage() {
                     disabled={billsIncluded || chillerFree}
                     value={billsIncluded || chillerFree ? "0" : chillerAed}
                     onChange={(e) => setChillerAed(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B] disabled:bg-[#F3EFE7] disabled:text-[#57534E]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732] disabled:bg-[#FDF6EE] disabled:text-[#645E6E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="host-wifi"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Wi-Fi (AED/mo)
                   </label>
@@ -457,7 +457,7 @@ export default function HostPage() {
                     disabled={billsIncluded}
                     value={billsIncluded ? "0" : wifiAed}
                     onChange={(e) => setWifiAed(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B] disabled:bg-[#F3EFE7] disabled:text-[#57534E]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732] disabled:bg-[#FDF6EE] disabled:text-[#645E6E]"
                   />
                 </div>
               </div>
@@ -466,7 +466,7 @@ export default function HostPage() {
                 <div>
                   <label
                     htmlFor="host-deposit"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Deposit (AED)
                   </label>
@@ -476,14 +476,14 @@ export default function HostPage() {
                     min={0}
                     value={depositAed}
                     onChange={(e) => setDepositAed(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="host-agency"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Agency Fee (%)
                   </label>
@@ -494,14 +494,14 @@ export default function HostPage() {
                     step="0.5"
                     value={agencyFeePercent}
                     onChange={(e) => setAgencyFeePercent(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="host-ejari"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Ejari Fee (AED)
                   </label>
@@ -511,14 +511,14 @@ export default function HostPage() {
                     min={0}
                     value={ejariFeeAed}
                     onChange={(e) => setEjariFeeAed(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732]"
                   />
                 </div>
               </div>
             </section>
 
-            <section className="space-y-4 border-t border-[#DDD6C9] pt-6">
-              <h2 className="text-base font-bold text-[#18181B]">
+            <section className="space-y-4 border-t border-[#EAE0D5] pt-6">
+              <h2 className="text-base font-bold text-[#2B2732]">
                 3. Dubai transit access
               </h2>
 
@@ -526,7 +526,7 @@ export default function HostPage() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="host-station"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Nearest Metro / Tram / Bus Station
                   </label>
@@ -535,14 +535,14 @@ export default function HostPage() {
                     value={nearestStation}
                     onChange={(e) => setNearestStation(e.target.value)}
                     placeholder="e.g. DMCC Metro Station"
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="host-walk"
-                    className="block text-xs font-semibold text-[#18181B]"
+                    className="block text-xs font-semibold text-[#2B2732]"
                   >
                     Walk Minutes
                   </label>
@@ -552,7 +552,7 @@ export default function HostPage() {
                     min={0}
                     value={walkMinutes}
                     onChange={(e) => setWalkMinutes(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 font-mono text-sm text-[#18181B]"
+                    className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 font-mono text-sm text-[#2B2732]"
                   />
                 </div>
               </div>
@@ -560,7 +560,7 @@ export default function HostPage() {
               <div>
                 <label
                   htmlFor="host-line"
-                  className="block text-xs font-semibold text-[#18181B]"
+                  className="block text-xs font-semibold text-[#2B2732]"
                 >
                   Transit Line
                 </label>
@@ -570,7 +570,7 @@ export default function HostPage() {
                   onChange={(e) =>
                     setTransitLine(e.target.value as TransitLine)
                   }
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm text-[#18181B]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm text-[#2B2732]"
                 >
                   {TRANSIT_LINES.map((line) => (
                     <option key={line} value={line}>
@@ -581,7 +581,7 @@ export default function HostPage() {
               </div>
             </section>
 
-            <div className="border-t border-[#DDD6C9] pt-6">
+            <div className="border-t border-[#EAE0D5] pt-6">
               <button
                 type="submit"
                 disabled={submitting}
@@ -596,28 +596,28 @@ export default function HostPage() {
 
           {/* Live True Monthly AED Preview */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-6 space-y-4 rounded-2xl border border-[#DDD6C9] bg-white p-6">
-              <div className="flex items-start justify-between gap-4 border-b border-[#DDD6C9] pb-4">
+            <div className="sticky top-6 space-y-4 rounded-2xl border border-[#EAE0D5] bg-white p-6">
+              <div className="flex items-start justify-between gap-4 border-b border-[#EAE0D5] pb-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-[#0B5D5D]">
                     Live True Monthly Preview
                   </p>
-                  <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#18181B]">
+                  <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#2B2732]">
                     {formatAed(trueCost.trueMonthlyAed)}
-                    <span className="font-sans text-sm font-normal text-[#3F3F46]">
+                    <span className="font-sans text-sm font-normal text-[#4B4554]">
                       {" "}
                       /mo
                     </span>
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-[#E2F1F0] px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
+                <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-[#DFF4EC] px-3 py-1 text-xs font-semibold text-[#0B5D5D]">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Dubai AED</span>
                 </span>
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-[#3F3F46]">
+                <p className="text-xs font-semibold text-[#4B4554]">
                   Preview cheque plan
                 </p>
                 <div className="mt-2 grid grid-cols-3 gap-2">
@@ -629,7 +629,7 @@ export default function HostPage() {
                       className={`h-10 rounded-lg border text-xs font-semibold ${
                         previewCheque === plan
                           ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#C9C0B0] bg-[#F3EFE7] text-[#18181B]"
+                          : "border-[#D5C8BA] bg-[#FDF6EE] text-[#2B2732]"
                       }`}
                     >
                       {plan} {plan === 1 ? "cheque" : "cheques"}
@@ -638,11 +638,11 @@ export default function HostPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-4">
-                <p className="text-sm font-bold text-[#18181B]">
+              <div className="rounded-xl border border-[#EAE0D5] bg-[#FDF6EE] p-4">
+                <p className="text-sm font-bold text-[#2B2732]">
                   {previewListing.title}
                 </p>
-                <p className="mt-1 text-xs text-[#3F3F46]">
+                <p className="mt-1 text-xs text-[#4B4554]">
                   {previewListing.housingType} · {previewListing.neighborhood},{" "}
                   {previewListing.area} · {genderPolicy}
                 </p>
@@ -655,9 +655,9 @@ export default function HostPage() {
                 </p>
               </div>
 
-              <dl className="space-y-2 border-t border-[#DDD6C9] pt-4 text-sm">
+              <dl className="space-y-2 border-t border-[#EAE0D5] pt-4 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-[#3F3F46]">Base monthly rent</dt>
+                  <dt className="text-[#4B4554]">Base monthly rent</dt>
                   <dd className="font-mono font-medium tabular-nums">
                     {formatAed(trueCost.baseMonthlyAed)}
                   </dd>
@@ -671,7 +671,7 @@ export default function HostPage() {
                   </div>
                 )}
                 {trueCost.chequePremiumAed > 0 && (
-                  <div className="flex justify-between text-[#3F3F46]">
+                  <div className="flex justify-between text-[#4B4554]">
                     <dt>12-cheque flexibility (2%)</dt>
                     <dd className="font-mono font-medium tabular-nums">
                       +{formatAed(trueCost.chequePremiumAed)}
@@ -679,26 +679,26 @@ export default function HostPage() {
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <dt className="text-[#3F3F46]">Monthly utilities</dt>
+                  <dt className="text-[#4B4554]">Monthly utilities</dt>
                   <dd className="font-mono font-medium tabular-nums">
                     {billsIncluded
                       ? "Included"
                       : formatAed(trueCost.utilitiesMonthlyAed)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-[#DDD6C9] pt-2">
-                  <dt className="text-[#3F3F46]">Refundable deposit</dt>
+                <div className="flex justify-between border-t border-[#EAE0D5] pt-2">
+                  <dt className="text-[#4B4554]">Refundable deposit</dt>
                   <dd className="font-mono tabular-nums">
                     {formatAed(trueCost.depositAed)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#3F3F46]">Agency &amp; Ejari fees</dt>
+                  <dt className="text-[#4B4554]">Agency &amp; Ejari fees</dt>
                   <dd className="font-mono tabular-nums">
                     {formatAed(trueCost.agencyFeeAed + trueCost.ejariFeeAed)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-[#DDD6C9] pt-2 font-bold text-[#18181B]">
+                <div className="flex justify-between border-t border-[#EAE0D5] pt-2 font-bold text-[#2B2732]">
                   <dt>Upfront move-in total</dt>
                   <dd className="font-mono tabular-nums">
                     {formatAed(trueCost.upfrontMoveInAed)}
@@ -706,7 +706,7 @@ export default function HostPage() {
                 </div>
               </dl>
 
-              <p className="flex items-center gap-2 text-xs text-[#3F3F46]">
+              <p className="flex items-center gap-2 text-xs text-[#4B4554]">
                 <CheckCircle2
                   className="h-4 w-4 shrink-0 text-[#0B5D5D]"
                   aria-hidden="true"

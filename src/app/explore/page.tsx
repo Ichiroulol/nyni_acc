@@ -164,11 +164,11 @@ function ExploreContent() {
     <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-10">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#18181B] md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#2B2732] md:text-3xl">
             Accommodation in Dubai
           </h1>
-          <p className="mt-1 text-sm text-[#3F3F46]">
-            <span className="tabular-nums font-semibold text-[#18181B]">
+          <p className="mt-1 text-sm text-[#4B4554]">
+            <span className="tabular-nums font-semibold text-[#2B2732]">
               {results.length} verified {results.length === 1 ? "home" : "homes"}
             </span>{" "}
             filtered by true monthly AED cost.
@@ -176,14 +176,14 @@ function ExploreContent() {
         </div>
 
         {/* Desktop view toggle: Grid default on left, Split Map secondary */}
-        <div className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#C9C0B0] bg-[#EFECE4] p-1">
+        <div className="hidden md:inline-flex items-center gap-1 rounded-full bg-[#F7EFE6] p-1 shadow-[inset_2px_2px_5px_rgba(176,146,118,0.16),inset_-2px_-2px_5px_rgba(255,255,255,0.8)]">
           <button
             type="button"
             onClick={() => setViewMode("grid")}
             className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold whitespace-nowrap ${
               viewMode === "grid"
-                ? "bg-[#0B5D5D] text-white shadow-corporate-card"
-                : "text-[#27272A] hover:bg-white"
+                ? "clay-teal text-white"
+                : "text-[#4B4554] hover:bg-white hover:text-[#2B2732]"
             }`}
           >
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -194,8 +194,8 @@ function ExploreContent() {
             onClick={() => setViewMode("split")}
             className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold whitespace-nowrap ${
               viewMode === "split"
-                ? "bg-[#0B5D5D] text-white shadow-corporate-card"
-                : "text-[#27272A] hover:bg-white"
+                ? "clay-teal text-white"
+                : "text-[#4B4554] hover:bg-white hover:text-[#2B2732]"
             }`}
           >
             <MapIcon className="h-4 w-4" aria-hidden="true" />
@@ -209,7 +209,7 @@ function ExploreContent() {
         <button
           type="button"
           onClick={() => setMobileSheetOpen(true)}
-          className="btn-tactile inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#DDD6C9] bg-white px-3 text-sm font-semibold text-[#18181B] transition-colors hover:border-[#0B5D5D]"
+          className="btn-tactile inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#EAE0D5] bg-white px-3 text-sm font-semibold text-[#2B2732] transition-colors hover:border-[#0B5D5D]"
         >
           <SlidersHorizontal className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
           <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
@@ -222,7 +222,7 @@ function ExploreContent() {
           id="mobile-sort"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as NonNullable<ListingFilters["sortBy"]>)}
-          className="h-11 min-w-0 flex-1 rounded-lg border border-[#C9C0B0] bg-white px-3 text-sm font-medium text-[#18181B]"
+          className="h-11 min-w-0 flex-1 rounded-lg border border-[#D5C8BA] bg-white px-3 text-sm font-medium text-[#2B2732]"
         >
           <option value="recommended">Recommended</option>
           <option value="price-asc">Lowest true cost</option>
@@ -233,7 +233,7 @@ function ExploreContent() {
         <div
           role="group"
           aria-label="Mobile view mode"
-          className="inline-flex h-11 shrink-0 items-center rounded-full border border-[#DDD6C9] bg-[#EFECE4] p-1"
+          className="inline-flex h-11 shrink-0 items-center rounded-full border border-[#EAE0D5] bg-[#F7EFE6] p-1"
         >
           <button
             type="button"
@@ -241,8 +241,8 @@ function ExploreContent() {
             onClick={() => setMobileView("list")}
             className={`inline-flex h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors ${
               mobileView === "list"
-                ? "bg-white text-[#18181B] shadow-corporate-card"
-                : "text-[#3F3F46] hover:text-[#18181B]"
+                ? "bg-white text-[#2B2732] shadow-corporate-card"
+                : "text-[#4B4554] hover:text-[#2B2732]"
             }`}
           >
             <LayoutGrid className="h-3 w-3" aria-hidden="true" />
@@ -254,8 +254,8 @@ function ExploreContent() {
             onClick={() => setMobileView("map")}
             className={`inline-flex h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors ${
               mobileView === "map"
-                ? "bg-white text-[#18181B] shadow-corporate-card"
-                : "text-[#3F3F46] hover:text-[#18181B]"
+                ? "bg-white text-[#2B2732] shadow-corporate-card"
+                : "text-[#4B4554] hover:text-[#2B2732]"
             }`}
           >
             <MapIcon className="h-3 w-3" aria-hidden="true" />
@@ -264,12 +264,12 @@ function ExploreContent() {
         </div>
       </div>
 
-      {/* Desktop uncluttered single-row filter bar + collapsible More filters */}
-      <div className="mt-5 hidden md:block rounded-2xl border border-[#C9C0B0] bg-white p-4 shadow-corporate-card">
+      {/* Desktop uncluttered single-row clay filter bar + collapsible More filters */}
+      <div className="clay-card mt-5 hidden md:block rounded-3xl bg-white p-4">
         <div className="flex items-end gap-3">
           <div className="grid flex-1 grid-cols-5 gap-3">
             <div>
-              <label htmlFor="filter-query" className="block text-xs font-semibold text-[#3F3F46]">
+              <label htmlFor="filter-query" className="block text-xs font-semibold text-[#4B4554]">
                 Search
               </label>
               <input
@@ -278,19 +278,19 @@ function ExploreContent() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="JLT, DMCC, DIAC…"
-                className="mt-1 h-10 w-full rounded-xl border border-[#DDD6C9] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="mt-1 h-10 w-full rounded-xl border border-[#EAE0D5] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               />
             </div>
 
             <div>
-              <label htmlFor="filter-area" className="block text-xs font-semibold text-[#3F3F46]">
+              <label htmlFor="filter-area" className="block text-xs font-semibold text-[#4B4554]">
                 Dubai Area
               </label>
               <select
                 id="filter-area"
                 value={area}
                 onChange={(e) => setArea(e.target.value as DubaiArea | "All")}
-                className="mt-1 h-10 w-full rounded-xl border border-[#DDD6C9] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="mt-1 h-10 w-full rounded-xl border border-[#EAE0D5] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <option value="All">All Dubai Areas</option>
                 {DUBAI_AREAS.map((item) => (
@@ -302,14 +302,14 @@ function ExploreContent() {
             </div>
 
             <div>
-              <label htmlFor="filter-type" className="block text-xs font-semibold text-[#3F3F46]">
+              <label htmlFor="filter-type" className="block text-xs font-semibold text-[#4B4554]">
                 Housing Type
               </label>
               <select
                 id="filter-type"
                 value={housingType}
                 onChange={(e) => setHousingType(e.target.value as HousingType | "All")}
-                className="mt-1 h-10 w-full rounded-xl border border-[#DDD6C9] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="mt-1 h-10 w-full rounded-xl border border-[#EAE0D5] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <option value="All">All types</option>
                 <option value="Studio">Studio</option>
@@ -320,14 +320,14 @@ function ExploreContent() {
             </div>
 
             <div>
-              <label htmlFor="filter-budget" className="block text-xs font-semibold text-[#3F3F46]">
+              <label htmlFor="filter-budget" className="block text-xs font-semibold text-[#4B4554]">
                 Max Monthly Budget
               </label>
               <select
                 id="filter-budget"
                 value={maxBudget}
                 onChange={(e) => setMaxBudget(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-[#DDD6C9] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="mt-1 h-10 w-full rounded-xl border border-[#EAE0D5] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <option value="All">Any budget</option>
                 <option value="1500">AED 1,500</option>
@@ -339,14 +339,14 @@ function ExploreContent() {
             </div>
 
             <div>
-              <label htmlFor="filter-sort" className="block text-xs font-semibold text-[#3F3F46]">
+              <label htmlFor="filter-sort" className="block text-xs font-semibold text-[#4B4554]">
                 Sort by
               </label>
               <select
                 id="filter-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as NonNullable<ListingFilters["sortBy"]>)}
-                className="mt-1 h-10 w-full rounded-xl border border-[#DDD6C9] bg-white px-3 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="mt-1 h-10 w-full rounded-xl border border-[#EAE0D5] bg-white px-3 text-sm text-[#2B2732] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <option value="recommended">Recommended</option>
                 <option value="price-asc">Lowest true cost</option>
@@ -363,7 +363,7 @@ function ExploreContent() {
             className={`btn-tactile inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors ${
               showMoreFilters || secondaryCount > 0
                 ? "border-[#0B5D5D] bg-white text-[#0B5D5D]"
-                : "border-[#DDD6C9] bg-white text-[#18181B] hover:border-[#18181B]"
+                : "border-[#EAE0D5] bg-white text-[#2B2732] hover:border-[#2B2732]"
             }`}
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -372,7 +372,7 @@ function ExploreContent() {
         </div>
 
         {showMoreFilters && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#DDD6C9] pt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EAE0D5] pt-3">
             <button
               type="button"
               aria-pressed={billsIncludedOnly}
@@ -380,7 +380,7 @@ function ExploreContent() {
               className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
                 billsIncludedOnly
                   ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                  : "border-[#DDD6C9] bg-white text-[#18181B]"
+                  : "border-[#EAE0D5] bg-white text-[#2B2732]"
               }`}
             >
               Bills included
@@ -392,7 +392,7 @@ function ExploreContent() {
               className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
                 nearMetroOnly
                   ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                  : "border-[#DDD6C9] bg-white text-[#18181B]"
+                  : "border-[#EAE0D5] bg-white text-[#2B2732]"
               }`}
             >
               ≤10 min to transit
@@ -404,7 +404,7 @@ function ExploreContent() {
               className={`btn-tactile rounded-full border px-3 py-1 text-xs font-medium ${
                 videoTourOnly
                   ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                  : "border-[#DDD6C9] bg-white text-[#18181B]"
+                  : "border-[#EAE0D5] bg-white text-[#2B2732]"
               }`}
             >
               Verified video tour
@@ -416,7 +416,7 @@ function ExploreContent() {
               onChange={(e) =>
                 setGenderPolicy(e.target.value as "All" | "Any" | "Female Only" | "Male Only")
               }
-              className="rounded-full border border-[#DDD6C9] bg-white px-3 py-1 text-xs font-medium text-[#18181B]"
+              className="rounded-full border border-[#EAE0D5] bg-white px-3 py-1 text-xs font-medium text-[#2B2732]"
             >
               <option value="All">Gender: Any policy</option>
               <option value="Any">Mixed / Any</option>
@@ -435,10 +435,10 @@ function ExploreContent() {
               key={chip.label}
               type="button"
               onClick={chip.clear}
-              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#DDD6C9] bg-white px-3 py-1 text-xs font-medium text-[#18181B] hover:border-[#0B5D5D]"
+              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-[#EAE0D5] bg-white px-3 py-1 text-xs font-medium text-[#2B2732] hover:border-[#0B5D5D]"
             >
               <span>{chip.label}</span>
-              <X className="h-4 w-4 text-[#57534E]" aria-hidden="true" />
+              <X className="h-4 w-4 text-[#645E6E]" aria-hidden="true" />
             </button>
           ))}
           <button
@@ -453,9 +453,9 @@ function ExploreContent() {
 
       {/* Results area */}
       {results.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-[#DDD6C9] bg-white p-8 text-left">
-          <h2 className="text-lg font-bold text-[#18181B]">No homes match these filters</h2>
-          <p className="mt-1 text-sm text-[#3F3F46]">
+        <div className="mt-8 rounded-2xl border border-[#EAE0D5] bg-white p-8 text-left">
+          <h2 className="text-lg font-bold text-[#2B2732]">No homes match these filters</h2>
+          <p className="mt-1 text-sm text-[#4B4554]">
             Try increasing your monthly AED budget or clearing one of your active filters.
           </p>
           <button
@@ -528,23 +528,23 @@ function ExploreContent() {
           <div
             aria-hidden="true"
             onClick={() => setMobileSheetOpen(false)}
-            className="motion-scrim fixed inset-0 bg-[#18181B]/40"
+            className="motion-scrim fixed inset-0 bg-[#2B2732]/40"
           />
           <div className="motion-sheet-up relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white">
-            <div className="flex items-center justify-between border-b border-[#DDD6C9] px-4 py-3">
-              <h2 className="text-base font-semibold text-[#18181B]">Filter homes</h2>
+            <div className="flex items-center justify-between border-b border-[#EAE0D5] px-4 py-3">
+              <h2 className="text-base font-semibold text-[#2B2732]">Filter homes</h2>
               <button
                 type="button"
                 aria-label="Close filters"
                 onClick={() => setMobileSheetOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#3F3F46]"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4B4554]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
             <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4">
               <div>
-                <label htmlFor="m-query" className="block text-xs font-semibold text-[#3F3F46]">
+                <label htmlFor="m-query" className="block text-xs font-semibold text-[#4B4554]">
                   Search area or station
                 </label>
                 <input
@@ -553,18 +553,18 @@ function ExploreContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="JLT, DMCC, Academic City…"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base text-[#18181B]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base text-[#2B2732]"
                 />
               </div>
               <div>
-                <label htmlFor="m-area" className="block text-xs font-semibold text-[#3F3F46]">
+                <label htmlFor="m-area" className="block text-xs font-semibold text-[#4B4554]">
                   Dubai Area
                 </label>
                 <select
                   id="m-area"
                   value={area}
                   onChange={(e) => setArea(e.target.value as DubaiArea | "All")}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base text-[#18181B]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base text-[#2B2732]"
                 >
                   <option value="All">All Dubai Areas</option>
                   {DUBAI_AREAS.map((item) => (
@@ -575,14 +575,14 @@ function ExploreContent() {
                 </select>
               </div>
               <div>
-                <label htmlFor="m-type" className="block text-xs font-semibold text-[#3F3F46]">
+                <label htmlFor="m-type" className="block text-xs font-semibold text-[#4B4554]">
                   Housing Type
                 </label>
                 <select
                   id="m-type"
                   value={housingType}
                   onChange={(e) => setHousingType(e.target.value as HousingType | "All")}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base text-[#18181B]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base text-[#2B2732]"
                 >
                   <option value="All">All types</option>
                   <option value="Studio">Studio</option>
@@ -592,14 +592,14 @@ function ExploreContent() {
                 </select>
               </div>
               <div>
-                <label htmlFor="m-budget" className="block text-xs font-semibold text-[#3F3F46]">
+                <label htmlFor="m-budget" className="block text-xs font-semibold text-[#4B4554]">
                   Max Monthly Budget
                 </label>
                 <select
                   id="m-budget"
                   value={maxBudget}
                   onChange={(e) => setMaxBudget(e.target.value)}
-                  className="mt-1 h-11 w-full rounded-lg border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-base text-[#18181B]"
+                  className="mt-1 h-11 w-full rounded-lg border border-[#D5C8BA] bg-[#FDF6EE] px-3 text-base text-[#2B2732]"
                 >
                   <option value="All">Any budget</option>
                   <option value="1500">AED 1,500</option>
@@ -616,7 +616,7 @@ function ExploreContent() {
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     billsIncludedOnly
                       ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                      : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B]"
+                      : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732]"
                   }`}
                 >
                   Bills included
@@ -627,7 +627,7 @@ function ExploreContent() {
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     nearMetroOnly
                       ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                      : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B]"
+                      : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732]"
                   }`}
                 >
                   ≤10 min transit
@@ -638,18 +638,18 @@ function ExploreContent() {
                   className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                     videoTourOnly
                       ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                      : "border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B]"
+                      : "border-[#EAE0D5] bg-[#FDF6EE] text-[#2B2732]"
                   }`}
                 >
                   Video tour
                 </button>
               </div>
             </div>
-            <div className="flex items-center gap-3 border-t border-[#DDD6C9] p-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+            <div className="flex items-center gap-3 border-t border-[#EAE0D5] p-4 pb-[max(16px,env(safe-area-inset-bottom))]">
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="h-12 rounded-lg border border-[#DDD6C9] px-4 text-sm font-semibold text-[#18181B]"
+                className="h-12 rounded-lg border border-[#EAE0D5] px-4 text-sm font-semibold text-[#2B2732]"
               >
                 Reset
               </button>
@@ -670,7 +670,7 @@ function ExploreContent() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#3F3F46]">Loading homes…</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 text-sm text-[#4B4554]">Loading homes…</div>}>
       <ExploreContent />
     </Suspense>
   );
