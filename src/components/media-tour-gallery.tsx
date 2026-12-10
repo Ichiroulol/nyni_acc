@@ -109,8 +109,8 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
           </div>
 
           {/* Desktop Mosaic */}
-          <div className="hidden md:grid grid-cols-12 gap-3">
-            <div className="col-span-8 aspect-[16/10] overflow-hidden rounded-[14px] border border-[#E5E0D8] bg-[#EAE4DB]">
+          <div className="hidden md:grid grid-cols-12 gap-3 md:h-[400px] lg:h-[440px]">
+            <div className="col-span-8 h-full min-h-0 overflow-hidden rounded-2xl border border-[#E6E4DF] bg-[#F2F1EE]">
               {!failedImages[0] ? (
                 <img
                   src={photos[0]}
@@ -121,18 +121,18 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                   onError={() => setFailedImages((prev) => ({ ...prev, 0: true }))}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-sm text-[#4A525D]">
+                <div className="flex h-full w-full items-center justify-center text-sm text-[#4B5563]">
                   {listing.neighborhood}
                 </div>
               )}
             </div>
-            <div className="col-span-4 grid grid-rows-2 gap-3">
+            <div className="col-span-4 grid h-full min-h-0 grid-rows-2 gap-3">
               {[1, 2].map((idx) => {
                 const src = photos[idx] ?? photos[0];
                 return (
                   <div
                     key={idx}
-                    className="overflow-hidden rounded-[14px] border border-[#E5E0D8] bg-[#EAE4DB]"
+                    className="h-full min-h-0 overflow-hidden rounded-2xl border border-[#E6E4DF] bg-[#F2F1EE]"
                   >
                     {!failedImages[idx] ? (
                       <img
@@ -144,7 +144,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                         onError={() => setFailedImages((prev) => ({ ...prev, [idx]: true }))}
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs text-[#4A525D]">
+                      <div className="flex h-full w-full items-center justify-center text-xs text-[#4B5563]">
                         {listing.housingType}
                       </div>
                     )}

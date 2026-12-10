@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   Bookmark,
@@ -86,11 +87,16 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
 
   useEffect(() => {
     if (!checkoutOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setCheckoutOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [checkoutOpen]);
 
   const monthlyCost = calculateTrueCost(listing, cheques);
@@ -171,6 +177,164 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
   };
 
   const readyToReserve = Boolean(checkIn && checkOut);
+
+  const checkoutModal = checkoutOpen ? (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Complete booking"
+    >
+      <div
+        aria-hidden="true"
+        onClick={() => setCheckoutOpen(false)}
+        className="motion-scrim fixed inset-0 bg-[#111827]/45"
+      />
+      <div className="motion-sheet-up relative z-10 flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-white shadow-corporate-hover md:max-w-lg md:rounded-2xl">
+        <div className="flex items-center justify-between border-b border-[#E6E4DF] px-5 py-4">
+          <div>
+            <h2 className="text-base font-semibold text-[#111827]">Complete booking</h2>
+            <p className="text-xs text-[#4B5563]">
+              {checkIn} to {checkOut} · {stayQuote.nights} nights · {guests}{" "}
+              {guests === 1 ? "occupant" : "occupants"}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label="Close booking dialog"
+            onClick={() => setCheckoutOpen(false)}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4B5563] hover:bg-[#F2F1EE]"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form
+          onSubmit={handleConfirmAndPay}
+          noValidate
+          className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5 pb-[max(20px,env(safe-area-inset-bottom))]"
+        >
+          <div className="rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-4 text-sm">
+            <p className="font-semibold text-[#111827]">{listing.title}</p>
+            <p className="mt-1 flex justify-between text-xs text-[#4B5563]">
+              <span>Total due at payment ({cheques} cheque plan)</span>
+              <span className="tabular-nums font-mono font-semibold text-[#111827]">
+                {formatAed(stayQuote.totalDueNowAed)}
+              </span>
+            </p>
+          </div>
+
+          <div>
+            <label htmlFor="bk-name" className="block text-xs font-semibold text-[#111827]">
+              Full Name
+            </label>
+            <input
+              id="bk-name"
+              name="name"
+              autoComplete="name"
+              value={guestName}
+              onChange={(e) => setGuestName(e.target.value)}
+              placeholder="Amina Tariq…"
+              className="mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-white px-3 text-base sm:text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+            />
+            {formErrors.name && (
+              <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
+                {formErrors.name}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="bk-email" className="block text-xs font-semibold text-[#111827]">
+              Email Address
+            </label>
+            <input
+              id="bk-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              value={guestEmail}
+              onChange={(e) => setGuestEmail(e.target.value)}
+              placeholder="name@university.ac.ae…"
+              className="mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-white px-3 text-base sm:text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+            />
+            {formErrors.email && (
+              <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
+                {formErrors.email}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#111827]">
+              Dubai Phone
+            </label>
+            <input
+              id="bk-phone"
+              name="tel"
+              type="tel"
+              autoComplete="tel"
+              value={guestPhone}
+              onChange={(e) => setGuestPhone(e.target.value)}
+              placeholder="+971 50 123 4567…"
+              className="mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-white px-3 text-base sm:text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+            />
+            {formErrors.phone && (
+              <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
+                {formErrors.phone}
+              </p>
+            )}
+          </div>
+
+          {paymentStatus === "failed" && (
+            <div
+              role="alert"
+              className="rounded-xl border border-[#E5B8AF] bg-[#FDF4F2] p-4 text-sm text-[#7A2011]"
+            >
+              <div className="flex items-start gap-3">
+                <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#C13515]" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">
+                    Booking failed: Payment gateway unavailable (503)
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#7A2011]/90">
+                    Online card and Apple Pay processing is disabled in this prototype. No charge
+                    was made. Message the verified host directly to hold these dates.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link
+                      href={`/messages?thread=${listing.landlord.threadId}`}
+                      className="btn-tactile inline-flex h-9 items-center rounded-lg bg-[#111827] px-3 text-xs font-semibold text-white"
+                    >
+                      Message {listing.landlord.name}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => toggleSavedListing(listing.id)}
+                      className="btn-tactile inline-flex h-9 items-center rounded-lg border border-[#D1CEC7] bg-white px-3 text-xs font-semibold text-[#111827]"
+                    >
+                      {isSaved ? "Saved in shortlist" : "Save to shortlist"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={paymentStatus === "processing"}
+            className="btn-tactile h-12 w-full rounded-lg bg-[#0B5D5D] px-4 text-sm font-semibold text-white hover:bg-[#084949] disabled:opacity-60"
+          >
+            {paymentStatus === "processing"
+              ? "Connecting to Dubai payment gateway…"
+              : `Confirm & pay ${formatAed(stayQuote.totalDueNowAed)}`}
+          </button>
+        </form>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <>
@@ -451,164 +615,10 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
         </button>
       </div>
 
-      {/* Booking Checkout Modal / Mobile Sheet (fails cleanly at payment gateway) */}
-      {checkoutOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Complete booking"
-        >
-          <div
-            aria-hidden="true"
-            onClick={() => setCheckoutOpen(false)}
-            className="motion-scrim fixed inset-0 bg-[#14191F]/45"
-          />
-          <div className="motion-sheet-up relative z-10 flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-w-lg md:rounded-2xl">
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] px-5 py-4">
-              <div>
-                <h2 className="text-base font-bold text-[#14191F]">Complete booking</h2>
-                <p className="text-xs text-[#4A525D]">
-                  {checkIn} to {checkOut} · {stayQuote.nights} nights · {guests}{" "}
-                  {guests === 1 ? "occupant" : "occupants"}
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label="Close booking dialog"
-                onClick={() => setCheckoutOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4A525D] hover:bg-[#F2EEE8]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <form
-              onSubmit={handleConfirmAndPay}
-              noValidate
-              className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5 pb-[max(20px,env(safe-area-inset-bottom))]"
-            >
-              <div className="rounded-xl border border-[#D6D1C7] bg-[#F7F6F2] p-4 text-sm">
-                <p className="font-semibold text-[#14191F]">{listing.title}</p>
-                <p className="mt-1 flex justify-between text-xs text-[#4A525D]">
-                  <span>Total due at payment ({cheques} cheque plan)</span>
-                  <span className="tabular-nums font-mono font-bold text-[#14191F]">
-                    {formatAed(stayQuote.totalDueNowAed)}
-                  </span>
-                </p>
-              </div>
-
-              <div>
-                <label htmlFor="bk-name" className="block text-xs font-semibold text-[#14191F]">
-                  Full Name
-                </label>
-                <input
-                  id="bk-name"
-                  name="name"
-                  autoComplete="name"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Amina Tariq…"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-white px-3 text-base sm:text-sm text-[#14191F] focus-visible:outline-2 focus-visible:outline-[#0F5C5C]"
-                />
-                {formErrors.name && (
-                  <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
-                    {formErrors.name}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="bk-email" className="block text-xs font-semibold text-[#14191F]">
-                  Email Address
-                </label>
-                <input
-                  id="bk-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  spellCheck={false}
-                  value={guestEmail}
-                  onChange={(e) => setGuestEmail(e.target.value)}
-                  placeholder="name@university.ac.ae…"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-white px-3 text-base sm:text-sm text-[#14191F] focus-visible:outline-2 focus-visible:outline-[#0F5C5C]"
-                />
-                {formErrors.email && (
-                  <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
-                    {formErrors.email}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#111827]">
-                  Dubai Phone
-                </label>
-                <input
-                  id="bk-phone"
-                  name="tel"
-                  type="tel"
-                  autoComplete="tel"
-                  value={guestPhone}
-                  onChange={(e) => setGuestPhone(e.target.value)}
-                  placeholder="+971 50 123 4567…"
-                  className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-white px-3 text-base sm:text-sm text-[#14191F] focus-visible:outline-2 focus-visible:outline-[#0F5C5C]"
-                />
-                {formErrors.phone && (
-                  <p aria-live="polite" className="mt-1 text-xs font-medium text-[#C13515]">
-                    {formErrors.phone}
-                  </p>
-                )}
-              </div>
-
-              {paymentStatus === "failed" && (
-                <div
-                  role="alert"
-                  className="rounded-xl border border-[#E5B8AF] bg-[#FDF4F2] p-4 text-sm text-[#7A2011]"
-                >
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#C13515]" aria-hidden="true" />
-                    <div>
-                      <p className="font-semibold">
-                        Booking failed: Payment gateway unavailable (503)
-                      </p>
-                      <p className="mt-1 text-xs leading-5 text-[#7A2011]/90">
-                        Online card and Apple Pay processing is disabled in this prototype. No
-                        charge was made. Message the verified host directly to hold these dates.
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <Link
-                          href={`/messages?thread=${listing.landlord.threadId}`}
-                          className="btn-tactile inline-flex h-9 items-center rounded-lg bg-[#14191F] px-3 text-xs font-semibold text-white"
-                        >
-                          Message {listing.landlord.name}
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => toggleSavedListing(listing.id)}
-                          className="btn-tactile inline-flex h-9 items-center rounded-lg border border-[#C8C0B4] bg-white px-3 text-xs font-semibold text-[#14191F]"
-                        >
-                          {isSaved ? "Saved in shortlist" : "Save to shortlist"}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={paymentStatus === "processing"}
-                className="btn-tactile h-12 w-full rounded-lg bg-[#0F5C5C] px-4 text-sm font-semibold text-white hover:bg-[#0B4747] disabled:opacity-60"
-              >
-                {paymentStatus === "processing"
-                  ? "Connecting to Dubai payment gateway…"
-                  : `Confirm & pay ${formatAed(stayQuote.totalDueNowAed)}`}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Booking Checkout Modal / Mobile Sheet rendered via Portal into document.body for exact viewport centering */}
+      {checkoutModal && typeof document !== "undefined"
+        ? createPortal(checkoutModal, document.body)
+        : null}
     </>
   );
 }
