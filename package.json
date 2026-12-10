@@ -7,9 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx src/db/seed.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^0.511.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
@@ -24,8 +28,10 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "drizzle-kit": "^0.31.11",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4.1.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.0",
     "vitest": "^3.1.4"
   }

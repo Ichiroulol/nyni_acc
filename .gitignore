@@ -4,10 +4,12 @@ node_modules/
 .env
 .env.*
 !.env.example
-data/
+/data/
 out/
 coverage/
 .superpowers/
 .taste-skill/
 *.log
 .DS_Store
+
+.env*
