@@ -592,16 +592,16 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   if (authLoading) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F7F7F5] p-6 md:min-h-[calc(100dvh-72px)]">
+      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F3EFE7] p-6 md:min-h-[calc(100dvh-72px)]">
         <div
           role="status"
           aria-label="Loading messages"
-          className="w-full max-w-md rounded-2xl border border-[#E6E4DF] bg-white p-8 shadow-flat-card"
+          className="w-full max-w-md rounded-2xl border border-[#DDD6C9] bg-white p-8 shadow-flat-card"
         >
-          <div className="h-6 w-40 animate-pulse rounded bg-[#F2F1EE]" />
-          <div className="mt-4 h-4 w-full animate-pulse rounded bg-[#F2F1EE]" />
-          <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-[#F2F1EE]" />
-          <div className="mt-6 h-11 w-48 animate-pulse rounded-full bg-[#ECF5F5]" />
+          <div className="h-6 w-40 animate-pulse rounded bg-[#EFECE4]" />
+          <div className="mt-4 h-4 w-full animate-pulse rounded bg-[#EFECE4]" />
+          <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-[#EFECE4]" />
+          <div className="mt-6 h-11 w-48 animate-pulse rounded-full bg-[#E2F1F0]" />
         </div>
       </div>
     );
@@ -609,19 +609,19 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
   if (!authUser) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F7F7F5] p-6 md:min-h-[calc(100dvh-72px)]">
-        <div className="w-full max-w-md rounded-2xl border border-[#E6E4DF] bg-white p-8 shadow-corporate-card">
+      <div className="mx-auto flex min-h-[calc(100dvh-120px)] max-w-[1440px] items-center justify-center bg-[#F3EFE7] p-6 md:min-h-[calc(100dvh-72px)]">
+        <div className="w-full max-w-md rounded-2xl border border-[#DDD6C9] bg-white p-8 shadow-corporate-card">
           <img
             src="/brand/propsearch-logo.png"
             alt=""
             width={44}
             height={44}
-            className="h-11 w-11 rounded-xl border border-[#E6E4DF] bg-white object-cover"
+            className="h-11 w-11 rounded-xl border border-[#DDD6C9] bg-white object-cover"
           />
-          <h1 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
             Sign in to access PropSearch Messages
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#4B5563]">
+          <p className="mt-2 text-sm leading-6 text-[#3F3F46]">
             Dubai Community Chat, roommate threads, and landlord inquiries require
             a free PropSearch account so every message is tied to a real member.
           </p>
@@ -634,7 +634,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             </Link>
             <Link
               href="/explore"
-              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full border border-[#E6E4DF] bg-[#F7F7F5] px-5 text-sm font-semibold text-[#111827] hover:border-[#0B5D5D]"
+              className="btn-tactile inline-flex h-11 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#F3EFE7] px-5 text-sm font-semibold text-[#18181B] hover:border-[#0B5D5D]"
             >
               Browse listings
             </Link>
@@ -648,17 +648,17 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     <div
       className={`${
         mobileShowThread ? "h-dvh" : "h-[calc(100dvh-120px)]"
-      } md:h-[calc(100dvh-72px)] mx-auto flex max-w-[1440px] bg-white md:border-x md:border-[#E6E4DF]`}
+      } md:h-[calc(100dvh-72px)] mx-auto flex max-w-[1440px] bg-white md:border-x md:border-[#DDD6C9]`}
     >
       {/* Left Inbox Pane: Full screen on Phone until thread chosen, 340px fixed rail on PC */}
       <aside
         className={`${
           mobileShowThread ? "hidden md:flex" : "flex"
-        } w-full flex-col border-r border-[#E6E4DF] bg-white md:w-[340px] shrink-0`}
+        } w-full flex-col border-r border-[#DDD6C9] bg-white md:w-[340px] shrink-0`}
       >
-        <div className="border-b border-[#E6E4DF] p-4">
+        <div className="border-b border-[#DDD6C9] p-4">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-lg font-bold text-[#111827]">Messages</h1>
+            <h1 className="text-lg font-bold text-[#18181B]">Messages</h1>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -673,7 +673,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 <button
                   type="button"
                   onClick={cycleActingAs}
-                  className="btn-tactile h-11 rounded-full border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
+                  className="btn-tactile h-11 rounded-full border border-[#C9C0B0] bg-[#F3EFE7] px-3 text-[11px] font-semibold text-[#18181B] hover:border-[#0B5D5D]"
                   title="Switch demo sender for live multi-person testing"
                 >
                   Acting as: {currentActor?.label ?? "You"}
@@ -684,7 +684,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
           <div className="relative mt-3">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#57534E]"
               aria-hidden="true"
             />
             <input
@@ -693,7 +693,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               value={inboxQuery}
               onChange={(e) => setInboxQuery(e.target.value)}
               placeholder="Search chats…"
-              className="h-10 w-full rounded-full border border-[#E6E4DF] bg-[#F7F7F5] pl-9 pr-3 text-base md:text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+              className="h-10 w-full rounded-full border border-[#DDD6C9] bg-[#F3EFE7] pl-9 pr-3 text-base md:text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
             />
           </div>
 
@@ -712,8 +712,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 onClick={() => setInboxFilter(tab.id)}
                 className={`btn-tactile rounded-full px-3 py-2 text-xs font-semibold ${
                   inboxFilter === tab.id
-                    ? "bg-[#111827] text-white"
-                    : "bg-[#F7F7F5] text-[#4B5563] hover:text-[#111827]"
+                    ? "bg-[#18181B] text-white"
+                    : "bg-[#F3EFE7] text-[#3F3F46] hover:text-[#18181B]"
                 }`}
               >
                 {tab.label}
@@ -735,8 +735,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 onClick={() => void selectThread(thread.id)}
                 className={`btn-tactile flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${
                   isActive
-                    ? "bg-[#ECF5F5]/60 border-l-2 border-l-[#0B5D5D]"
-                    : "bg-white hover:bg-[#F7F7F5]"
+                    ? "bg-[#E2F1F0]/60 border-l-2 border-l-[#0B5D5D]"
+                    : "bg-white hover:bg-[#F3EFE7]"
                 }`}
               >
                 <div className="relative shrink-0">
@@ -760,21 +760,21 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       <p
                         className={`truncate text-sm ${
                           thread.unreadCount > 0
-                            ? "font-bold text-[#111827]"
-                            : "font-semibold text-[#111827]"
+                            ? "font-bold text-[#18181B]"
+                            : "font-semibold text-[#18181B]"
                         }`}
                       >
                         {thread.participantName}
                       </p>
                       {(thread.isPermanent ||
                         thread.id === "group-dubai-community") && (
-                        <span className="shrink-0 rounded-full bg-[#ECF5F5] px-2 py-1 text-[10px] font-semibold leading-none text-[#0B5D5D]">
+                        <span className="shrink-0 rounded-full bg-[#E2F1F0] px-2 py-1 text-[10px] font-semibold leading-none text-[#0B5D5D]">
                           Public
                         </span>
                       )}
                     </div>
                     {lastMsg && (
-                      <span className="tabular-nums shrink-0 font-mono text-[11px] text-[#6B7280]">
+                      <span className="tabular-nums shrink-0 font-mono text-[11px] text-[#57534E]">
                         {formatRelativeTime(lastMsg.createdAt)}
                       </span>
                     )}
@@ -783,8 +783,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     <p
                       className={`truncate text-xs ${
                         thread.unreadCount > 0
-                          ? "font-semibold text-[#111827]"
-                          : "text-[#6B7280]"
+                          ? "font-semibold text-[#18181B]"
+                          : "text-[#57534E]"
                       }`}
                     >
                       {lastMsg ? lastMsg.body : thread.participantSubtitle}
@@ -806,18 +806,18 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
       <section
         className={`${
           mobileShowThread ? "flex" : "hidden md:flex"
-        } min-w-0 flex-1 flex-col bg-[#F7F7F5]`}
+        } min-w-0 flex-1 flex-col bg-[#F3EFE7]`}
       >
         {activeThread ? (
           <>
             {/* Thread Header */}
-            <header className="flex h-14 md:h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E6E4DF] bg-white px-3 md:px-5">
+            <header className="flex h-14 md:h-16 shrink-0 items-center justify-between gap-3 border-b border-[#DDD6C9] bg-white px-3 md:px-5">
               <div className="flex min-w-0 items-center gap-3">
                 <button
                   type="button"
                   aria-label="Back to inbox"
                   onClick={() => setMobileShowThread(false)}
-                  className="md:hidden flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#111827] hover:bg-[#F7F7F5]"
+                  className="md:hidden flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#18181B] hover:bg-[#F3EFE7]"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -831,22 +831,22 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="truncate text-sm font-bold text-[#111827]">
+                    <p className="truncate text-sm font-bold text-[#18181B]">
                       {activeThread.participantName}
                     </p>
                     {(activeThread.isPermanent ||
                       activeThread.id === "group-dubai-community") && (
-                      <span className="shrink-0 rounded-full bg-[#ECF5F5] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
+                      <span className="shrink-0 rounded-full bg-[#E2F1F0] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
                         Public
                       </span>
                     )}
                     {activeThread.kind === "group" && activeThread.members && (
-                      <span className="shrink-0 rounded-full bg-[#ECF5F5] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
+                      <span className="shrink-0 rounded-full bg-[#E2F1F0] px-2 py-1 text-[11px] font-semibold text-[#0B5D5D]">
                         {activeThread.members.length} members
                       </span>
                     )}
                   </div>
-                  <p className="truncate text-xs text-[#6B7280]">
+                  <p className="truncate text-xs text-[#57534E]">
                     {activeThread.kind === "group" && activeThread.members
                       ? `${activeThread.members
                           .map((m) => (m.id === "me" ? "You" : m.name.split(" ")[0]))
@@ -866,8 +866,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                   onClick={() => setAutoReplyDemo((v) => !v)}
                   className={`hidden sm:inline-flex h-9 items-center rounded-full border px-3 text-xs font-medium ${
                     autoReplyDemo
-                      ? "border-[#0B5D5D] bg-[#F7F7F5] text-[#0B5D5D]"
-                      : "border-[#E6E4DF] text-[#6B7280]"
+                      ? "border-[#0B5D5D] bg-[#F3EFE7] text-[#0B5D5D]"
+                      : "border-[#DDD6C9] text-[#57534E]"
                   }`}
                 >
                   Auto-reply: {autoReplyDemo ? "On" : "Off"}
@@ -877,7 +877,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                   aria-label="Toggle thread details"
                   aria-expanded={infoOpen}
                   onClick={() => setInfoOpen((o) => !o)}
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-[#111827] hover:bg-[#F7F7F5]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-[#18181B] hover:bg-[#F3EFE7]"
                 >
                   <Info className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -888,7 +888,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 md:px-6">
               <div className="mx-auto max-w-3xl">
                 <div className="mb-4 text-center">
-                  <span className="rounded-full bg-[#F2F1EE] px-3 py-1 text-[11px] font-medium text-[#6B7280]">
+                  <span className="rounded-full bg-[#EFECE4] px-3 py-1 text-[11px] font-medium text-[#57534E]">
                     Today
                   </span>
                 </div>
@@ -968,14 +968,14 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     >
                       {activeThread.avatarInitials}
                     </div>
-                    <div className="flex items-center gap-1 rounded-full border border-[#E6E4DF] bg-[#F2F1EE] px-4 py-3">
-                      <span className="motion-typing-dot h-2 w-2 rounded-full bg-[#4B5563]" />
+                    <div className="flex items-center gap-1 rounded-full border border-[#DDD6C9] bg-[#EFECE4] px-4 py-3">
+                      <span className="motion-typing-dot h-2 w-2 rounded-full bg-[#3F3F46]" />
                       <span
-                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#4B5563]"
+                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#3F3F46]"
                         style={{ animationDelay: "150ms" }}
                       />
                       <span
-                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#4B5563]"
+                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#3F3F46]"
                         style={{ animationDelay: "300ms" }}
                       />
                     </div>
@@ -987,18 +987,18 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             </div>
 
             {/* Composer */}
-            <div className="relative shrink-0 border-t border-[#E6E4DF] bg-white px-3 py-3 md:px-5 pb-[max(12px,env(safe-area-inset-bottom))]">
+            <div className="relative shrink-0 border-t border-[#DDD6C9] bg-white px-3 py-3 md:px-5 pb-[max(12px,env(safe-area-inset-bottom))]">
               {shareOpen && (
-                <div className="mb-3 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3">
+                <div className="mb-3 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-3">
                   <div className="flex items-center justify-between pb-2">
-                    <p className="text-xs font-semibold text-[#111827]">
+                    <p className="text-xs font-semibold text-[#18181B]">
                       Share a verified Dubai home in chat
                     </p>
                     <button
                       type="button"
                       aria-label="Close listing picker"
                       onClick={() => setShareOpen(false)}
-                      className="p-1 text-[#6B7280]"
+                      className="p-1 text-[#57534E]"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -1010,13 +1010,13 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                         type="button"
                         aria-label={`Share ${item.title}`}
                         onClick={() => void sendPayload(`Check out ${item.title}`, item.id)}
-                        className="btn-tactile flex items-center justify-between gap-2 rounded-lg border border-[#E6E4DF] bg-white px-3 py-2 text-left hover:border-[#0B5D5D]"
+                        className="btn-tactile flex items-center justify-between gap-2 rounded-lg border border-[#DDD6C9] bg-white px-3 py-2 text-left hover:border-[#0B5D5D]"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-[#111827]">
+                          <p className="truncate text-xs font-semibold text-[#18181B]">
                             {item.title}
                           </p>
-                          <p className="truncate text-[11px] text-[#6B7280]">
+                          <p className="truncate text-[11px] text-[#57534E]">
                             {item.neighborhood}
                           </p>
                         </div>
@@ -1030,13 +1030,13 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               )}
 
               {replyingTo && (
-                <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border-l-2 border-[#0B5D5D] bg-[#F7F7F5] px-3 py-2 text-xs text-[#4B5563]">
+                <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border-l-2 border-[#0B5D5D] bg-[#F3EFE7] px-3 py-2 text-xs text-[#3F3F46]">
                   <span className="truncate">Replying to: {replyingTo.body}</span>
                   <button
                     type="button"
                     aria-label="Cancel reply"
                     onClick={() => setReplyingTo(null)}
-                    className="p-1 text-[#6B7280]"
+                    className="p-1 text-[#57534E]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -1054,7 +1054,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                   type="button"
                   aria-label="Share listing"
                   onClick={() => setShareOpen((o) => !o)}
-                  className="btn-tactile flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E6E4DF] bg-[#F7F7F5] text-[#111827] hover:border-[#0B5D5D]"
+                  className="btn-tactile flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
                 >
                   <Building2 className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
                 </button>
@@ -1065,7 +1065,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                   value={composerText}
                   onChange={(e) => handleInputChange(e.target.value)}
                   placeholder="Message…"
-                  className="h-11 min-w-0 flex-1 rounded-full border border-[#E6E4DF] bg-[#F7F7F5] px-4 text-base md:text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                  className="h-11 min-w-0 flex-1 rounded-full border border-[#DDD6C9] bg-[#F3EFE7] px-4 text-base md:text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                 />
 
                 <button
@@ -1085,7 +1085,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             </div>
           </>
         ) : (
-          <div className="flex flex-1 items-center justify-center p-8 text-sm text-[#6B7280]">
+          <div className="flex flex-1 items-center justify-center p-8 text-sm text-[#57534E]">
             Select a conversation to start messaging.
           </div>
         )}
@@ -1093,14 +1093,14 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
       {/* Optional Info Side Panel (Desktop) */}
       {infoOpen && activeThread && (
-        <aside className="hidden lg:flex w-[290px] shrink-0 flex-col border-l border-[#E6E4DF] bg-white p-5">
+        <aside className="hidden lg:flex w-[290px] shrink-0 flex-col border-l border-[#DDD6C9] bg-white p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#111827]">Details</h2>
+            <h2 className="text-sm font-bold text-[#18181B]">Details</h2>
             <button
               type="button"
               aria-label="Close details"
               onClick={() => setInfoOpen(false)}
-              className="p-1 text-[#6B7280]"
+              className="p-1 text-[#57534E]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1114,36 +1114,36 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               {activeThread.avatarInitials}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-[#111827]">
+              <p className="truncate text-sm font-bold text-[#18181B]">
                 {activeThread.participantName}
               </p>
-              <p className="truncate text-xs text-[#6B7280]">
+              <p className="truncate text-xs text-[#57534E]">
                 {activeThread.participantSubtitle}
               </p>
             </div>
           </div>
 
           {linkedRoommate && (
-            <div className="mt-5 space-y-3 border-t border-[#E6E4DF] pt-4 text-xs text-[#4B5563]">
+            <div className="mt-5 space-y-3 border-t border-[#DDD6C9] pt-4 text-xs text-[#3F3F46]">
               <p className="flex items-center gap-2 font-semibold text-[#0B5D5D]">
                 <UserCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Verified Student / Pro</span>
               </p>
               <p>{linkedRoommate.bio}</p>
               <p>
-                <strong className="text-[#111827]">Schedule:</strong> {linkedRoommate.sleepSchedule}{" "}
+                <strong className="text-[#18181B]">Schedule:</strong> {linkedRoommate.sleepSchedule}{" "}
                 · {linkedRoommate.noiseLevel}
               </p>
               <p>
-                <strong className="text-[#111827]">Budget:</strong> Up to{" "}
+                <strong className="text-[#18181B]">Budget:</strong> Up to{" "}
                 {formatAed(linkedRoommate.budgetMaxAed)}/mo
               </p>
             </div>
           )}
 
           {activeThread.kind === "group" && activeThread.members && (
-            <div className="mt-5 border-t border-[#E6E4DF] pt-4">
-              <p className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
+            <div className="mt-5 border-t border-[#DDD6C9] pt-4">
+              <p className="flex items-center gap-2 text-xs font-semibold text-[#18181B]">
                 <Users className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
                 <span>Group Members ({activeThread.members.length})</span>
               </p>
@@ -1156,7 +1156,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     >
                       {member.avatarInitials}
                     </div>
-                    <span className="truncate text-xs font-medium text-[#111827]">
+                    <span className="truncate text-xs font-medium text-[#18181B]">
                       {member.name}
                     </span>
                   </li>
@@ -1166,14 +1166,14 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
           )}
 
           {linkedListing && (
-            <div className="mt-5 border-t border-[#E6E4DF] pt-4">
-              <p className="text-xs font-semibold text-[#6B7280]">Property Inquiry</p>
+            <div className="mt-5 border-t border-[#DDD6C9] pt-4">
+              <p className="text-xs font-semibold text-[#57534E]">Property Inquiry</p>
               <Link
                 href={`/listings/${linkedListing.id}`}
-                className="mt-2 block rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3 hover:border-[#0B5D5D]"
+                className="mt-2 block rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-3 hover:border-[#0B5D5D]"
               >
-                <p className="text-sm font-semibold text-[#111827]">{linkedListing.title}</p>
-                <p className="mt-1 text-xs text-[#4B5563]">{linkedListing.neighborhood}</p>
+                <p className="text-sm font-semibold text-[#18181B]">{linkedListing.title}</p>
+                <p className="mt-1 text-xs text-[#3F3F46]">{linkedListing.neighborhood}</p>
               </Link>
             </div>
           )}
@@ -1188,14 +1188,14 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
           aria-label="Start a new chat"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[#E6E4DF] bg-white p-5 shadow-flat-card">
+          <div className="w-full max-w-lg rounded-2xl border border-[#DDD6C9] bg-white p-5 shadow-flat-card">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#111827]">New conversation</h2>
+              <h2 className="text-base font-bold text-[#18181B]">New conversation</h2>
               <button
                 type="button"
                 aria-label="Close new chat modal"
                 onClick={() => setNewChatOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[#6B7280] hover:bg-[#F7F7F5] hover:text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#57534E] hover:bg-[#F3EFE7] hover:text-[#18181B]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -1210,8 +1210,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 }}
                 className={`btn-tactile h-11 flex-1 rounded-full px-4 text-xs font-semibold ${
                   newChatMode === "dm"
-                    ? "bg-[#111827] text-white"
-                    : "border border-[#E6E4DF] bg-[#F7F7F5] text-[#4B5563]"
+                    ? "bg-[#18181B] text-white"
+                    : "border border-[#DDD6C9] bg-[#F3EFE7] text-[#3F3F46]"
                 }`}
               >
                 1:1 Direct Message
@@ -1224,8 +1224,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 }}
                 className={`btn-tactile h-11 flex-1 rounded-full px-4 text-xs font-semibold ${
                   newChatMode === "group"
-                    ? "bg-[#111827] text-white"
-                    : "border border-[#E6E4DF] bg-[#F7F7F5] text-[#4B5563]"
+                    ? "bg-[#18181B] text-white"
+                    : "border border-[#DDD6C9] bg-[#F3EFE7] text-[#3F3F46]"
                 }`}
               >
                 New Group Chat
@@ -1235,7 +1235,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             {newChatMode === "dm" ? (
               <div className="mt-4 max-h-80 space-y-4 overflow-y-auto overscroll-contain pr-1">
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-[#6B7280]">
+                  <p className="mb-2 text-xs font-semibold text-[#57534E]">
                     Verified Dubai Roommates
                   </p>
                   <div className="space-y-2">
@@ -1245,7 +1245,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                         type="button"
                         disabled={newChatSubmitting}
                         onClick={() => void handleStartDm(`roommate-${rm.id}`)}
-                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3 text-left hover:border-[#0B5D5D]"
+                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-3 text-left hover:border-[#0B5D5D]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div
@@ -1255,10 +1255,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                             {rm.avatarInitials}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#111827]">
+                            <p className="truncate text-sm font-semibold text-[#18181B]">
                               {rm.name}
                             </p>
-                            <p className="truncate text-xs text-[#6B7280]">
+                            <p className="truncate text-xs text-[#57534E]">
                               {rm.institutionOrCompany} · {rm.neighborhood}
                             </p>
                           </div>
@@ -1272,7 +1272,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 </div>
 
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-[#6B7280]">
+                  <p className="mb-2 text-xs font-semibold text-[#57534E]">
                     Verified Dubai Landlords
                   </p>
                   <div className="space-y-2">
@@ -1282,17 +1282,17 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                         type="button"
                         disabled={newChatSubmitting}
                         onClick={() => void handleStartDm(`landlord-${listing.id}`)}
-                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3 text-left hover:border-[#0B5D5D]"
+                        className="btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] p-3 text-left hover:border-[#0B5D5D]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C86D4B] text-xs font-bold text-white">
                             {listing.landlord.avatarInitials}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#111827]">
+                            <p className="truncate text-sm font-semibold text-[#18181B]">
                               {listing.landlord.name}
                             </p>
-                            <p className="truncate text-xs text-[#6B7280]">
+                            <p className="truncate text-xs text-[#57534E]">
                               {listing.title} · {listing.area}
                             </p>
                           </div>
@@ -1310,7 +1310,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 <div>
                   <label
                     htmlFor="group-chat-name"
-                    className="mb-2 block text-xs font-semibold text-[#111827]"
+                    className="mb-2 block text-xs font-semibold text-[#18181B]"
                   >
                     Group name
                   </label>
@@ -1323,16 +1323,16 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       if (newChatError) setNewChatError("");
                     }}
                     placeholder="e.g. Marina 3BR Flatmate Search"
-                    className="h-11 w-full rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] px-4 text-sm text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                    className="h-11 w-full rounded-xl border border-[#DDD6C9] bg-[#F3EFE7] px-4 text-sm text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
                   />
                 </div>
 
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#111827]">
+                    <span className="text-xs font-semibold text-[#18181B]">
                       Select 2+ roommates
                     </span>
-                    <span className="text-xs font-medium text-[#6B7280]">
+                    <span className="text-xs font-medium text-[#57534E]">
                       {selectedMemberIds.length} selected
                     </span>
                   </div>
@@ -1347,8 +1347,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                           aria-pressed={selected}
                           className={`btn-tactile flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left ${
                             selected
-                              ? "border-[#0B5D5D] bg-[#ECF5F5]/60"
-                              : "border-[#E6E4DF] bg-[#F7F7F5] hover:border-[#0B5D5D]"
+                              ? "border-[#0B5D5D] bg-[#E2F1F0]/60"
+                              : "border-[#DDD6C9] bg-[#F3EFE7] hover:border-[#0B5D5D]"
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
@@ -1359,10 +1359,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                               {rm.avatarInitials}
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-[#111827]">
+                              <p className="truncate text-sm font-semibold text-[#18181B]">
                                 {rm.name}
                               </p>
-                              <p className="truncate text-xs text-[#6B7280]">
+                              <p className="truncate text-xs text-[#57534E]">
                                 {rm.neighborhood}
                               </p>
                             </div>
@@ -1371,7 +1371,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                               selected
                                 ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                                : "border-[#D1CEC7] bg-white"
+                                : "border-[#C9C0B0] bg-white"
                             }`}
                           >
                             {selected && <Check className="h-4 w-4" aria-hidden="true" />}

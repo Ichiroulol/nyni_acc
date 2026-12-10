@@ -97,6 +97,9 @@ describe("Explore page", () => {
       </AppStateProvider>
     );
 
+    // Default Explore layout is Grid; open Split Map to view and select listings on map
+    await user.click(screen.getByRole("button", { name: /split map/i }));
+
     const mapSelect = screen.getByLabelText(/select listing on map/i);
     await user.selectOptions(mapSelect, "dubai-business-bay-studio");
 

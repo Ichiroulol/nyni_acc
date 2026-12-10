@@ -95,9 +95,10 @@ export function UaeMapPanel({
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E4DF] bg-white shadow-corporate-card">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EBEBEB] px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#111827]">
+    <div className="clay-card flex h-full flex-col overflow-hidden rounded-3xl border border-[#DDD6C9] bg-white">
+      {/* Pinned compact header */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C9] bg-white px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#18181B]">
           <MapPin className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
           <span className="truncate">
             {activeRoute
@@ -112,7 +113,7 @@ export function UaeMapPanel({
               <button
                 type="button"
                 onClick={() => setRouteState(null)}
-                className="rounded-full border border-[#E6E4DF] bg-[#F7F7F5] px-3 py-1 text-xs font-medium text-[#111827] hover:border-[#0B5D5D]"
+                className="whitespace-nowrap rounded-full border border-[#C9C0B0] bg-[#EFECE4] px-3 py-1 text-xs font-semibold text-[#18181B] hover:border-[#18181B]"
               >
                 Pin view
               </button>
@@ -120,7 +121,7 @@ export function UaeMapPanel({
                 href={externalDirectionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full bg-[#0B5D5D] px-3 py-1 text-xs font-semibold text-white hover:bg-[#084949]"
+                className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-[#0B5D5D] px-3 py-1 text-xs font-semibold text-white hover:bg-[#084949]"
               >
                 <span>Open in Google Maps</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -131,7 +132,7 @@ export function UaeMapPanel({
             active && (
               <Link
                 href={`/listings/${active.id}`}
-                className="text-xs font-semibold text-[#0B5D5D] hover:underline"
+                className="whitespace-nowrap rounded-full border border-[#C9C0B0] bg-[#F3EFE7] px-3 py-1 text-xs font-semibold text-[#0B5D5D] hover:border-[#0B5D5D]"
               >
                 View home
               </Link>
@@ -140,8 +141,9 @@ export function UaeMapPanel({
         </div>
       </div>
 
+      {/* Pinned listing selector */}
       {!singleListingMode && listings.length > 0 && (
-        <div className="border-b border-[#EBEBEB] bg-[#F7F7F5] px-4 py-2">
+        <div className="shrink-0 border-b border-[#DDD6C9] bg-[#F3EFE7] px-4 py-2">
           <select
             aria-label="Select listing on map"
             value={active?.id ?? ""}
@@ -149,7 +151,7 @@ export function UaeMapPanel({
               onSelectListing?.(e.target.value);
               setRouteState(null);
             }}
-            className="h-9 w-full rounded-xl border border-[#E6E4DF] bg-white px-3 text-xs font-semibold text-[#111827] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+            className="h-9 w-full rounded-xl border border-[#C9C0B0] bg-white px-3 text-xs font-semibold text-[#18181B] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
           >
             {listings.map((item) => {
               const plan = item.conditions.acceptedCheques.includes(4)
@@ -166,168 +168,171 @@ export function UaeMapPanel({
         </div>
       )}
 
-      <div className="relative min-h-[260px] flex-1 bg-[#F2F1EE]">
-        <iframe
-          title="Dubai Google Map"
-          src={mapSrc}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-full min-h-[260px] w-full border-0"
-        />
-      </div>
-
-      <div className="border-t border-[#EBEBEB] bg-white p-4">
-        <div
-          role="tablist"
-          aria-label="Nearby map details"
-          className="mb-3 flex items-center gap-1 rounded-full bg-[#F2F1EE] p-1"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={detailsTab === "transit"}
-            onClick={() => setDetailsTab("transit")}
-            className={`inline-flex flex-1 h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
-              detailsTab === "transit"
-                ? "bg-white text-[#111827] shadow-corporate-card"
-                : "text-[#4B5563] hover:text-[#111827]"
-            }`}
-          >
-            <Train className="h-3 w-3 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
-            <span>Public Transport</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={detailsTab === "places"}
-            onClick={() => setDetailsTab("places")}
-            className={`inline-flex flex-[1.35] h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
-              detailsTab === "places"
-                ? "bg-white text-[#111827] shadow-corporate-card"
-                : "text-[#4B5563] hover:text-[#111827]"
-            }`}
-          >
-            <Store className="h-3 w-3 shrink-0 text-[#B85635]" aria-hidden="true" />
-            <span>Stores, Cafes &amp; Services</span>
-          </button>
+      {/* Scrollable body: spacious Google Map + calm hairline transit/places section */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div className="h-[280px] sm:h-[320px] w-full bg-[#EFECE4]">
+          <iframe
+            title="Dubai Google Map"
+            src={mapSrc}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+          />
         </div>
 
-        {detailsTab === "transit" ? (
-          <div>
-            <div className="flex items-center justify-between text-xs text-[#6B7280]">
-              <h3 className="font-semibold text-[#4B5563]">Nearest Dubai Public Transport</h3>
-              {active && <span className="truncate">{active.area}</span>}
-            </div>
+        <div className="border-t border-[#DDD6C9] bg-white p-4">
+          <div
+            role="tablist"
+            aria-label="Nearby map details"
+            className="mb-3 flex items-center gap-1 rounded-full border border-[#DDD6C9] bg-[#EFECE4] p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={detailsTab === "transit"}
+              onClick={() => setDetailsTab("transit")}
+              className={`inline-flex flex-1 h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
+                detailsTab === "transit"
+                  ? "bg-white text-[#18181B] shadow-corporate-card"
+                  : "text-[#3F3F46] hover:text-[#18181B]"
+              }`}
+            >
+              <Train className="h-3 w-3 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
+              <span>Public Transport</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={detailsTab === "places"}
+              onClick={() => setDetailsTab("places")}
+              className={`inline-flex flex-[1.35] h-8 items-center justify-center gap-1 rounded-full px-3 whitespace-nowrap text-[11px] sm:text-xs font-semibold transition-colors ${
+                detailsTab === "places"
+                  ? "bg-white text-[#18181B] shadow-corporate-card"
+                  : "text-[#3F3F46] hover:text-[#18181B]"
+              }`}
+            >
+              <Store className="h-3 w-3 shrink-0 text-[#C24D32]" aria-hidden="true" />
+              <span>Stores, Cafes &amp; Services</span>
+            </button>
+          </div>
 
-            <ul className="mt-2 divide-y divide-[#EBEBEB]">
-              {nearbyTransit.map(({ station, distanceLabel, walkMinutes }) => {
-                const isSelected =
-                  activeRoute?.kind === "transit" && activeRoute.targetId === station.id;
-                return (
-                  <li
-                    key={station.id}
-                    className="flex items-center justify-between gap-3 py-2"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`h-2 w-2 shrink-0 rounded-full ${LINE_DOT_CLASSES[station.line]}`}
-                          aria-hidden="true"
-                        />
-                        <p className="truncate text-xs font-semibold text-[#111827]">
-                          {station.name}
+          {detailsTab === "transit" ? (
+            <div>
+              <div className="flex items-center justify-between text-xs text-[#57534E]">
+                <h3 className="font-semibold text-[#3F3F46]">Nearest Dubai Public Transport</h3>
+                {active && <span className="truncate">{active.area}</span>}
+              </div>
+
+              <ul className="mt-2 divide-y divide-[#DDD6C9]">
+                {nearbyTransit.map(({ station, distanceLabel, walkMinutes }) => {
+                  const isSelected =
+                    activeRoute?.kind === "transit" && activeRoute.targetId === station.id;
+                  return (
+                    <li
+                      key={station.id}
+                      className="flex items-center justify-between gap-3 py-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`h-2 w-2 shrink-0 rounded-full ${LINE_DOT_CLASSES[station.line]}`}
+                            aria-hidden="true"
+                          />
+                          <p className="truncate text-xs font-semibold text-[#18181B]">
+                            {station.name}
+                          </p>
+                        </div>
+                        <p className="mt-1 tabular-nums text-[11px] text-[#57534E]">
+                          {station.line} · {distanceLabel} · {walkMinutes} min walk · Every{" "}
+                          {station.frequencyMinutes}m
                         </p>
                       </div>
-                      <p className="mt-1 tabular-nums text-[11px] text-[#6B7280]">
-                        {station.line} · {distanceLabel} · {walkMinutes} min walk · Every{" "}
-                        {station.frequencyMinutes}m
-                      </p>
-                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        toggleRoute("transit", station.id, station.name, station.lat, station.lng)
-                      }
-                      aria-pressed={isSelected}
-                      className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
-                        isSelected
-                          ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#0B5D5D]"
-                      }`}
-                    >
-                      <Navigation className="h-3 w-3" aria-hidden="true" />
-                      <span>{isSelected ? "Active" : "Transit route"}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : (
-          <div>
-            <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
-              <h3 className="font-semibold text-[#4B5563]">Nearby Stores, Cafes &amp; Services</h3>
-              {active && <span className="truncate">{active.area}</span>}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toggleRoute("transit", station.id, station.name, station.lat, station.lng)
+                        }
+                        aria-pressed={isSelected}
+                        className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
+                          isSelected
+                            ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                            : "border-[#C9C0B0] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                        }`}
+                      >
+                        <Navigation className="h-3 w-3" aria-hidden="true" />
+                        <span>{isSelected ? "Active" : "Transit route"}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs text-[#57534E]">
+                <h3 className="font-semibold text-[#3F3F46]">Nearby Stores, Cafes &amp; Services</h3>
+                {active && <span className="truncate">{active.area}</span>}
+              </div>
 
-            <div className="mt-2 flex flex-wrap gap-1">
-              {PLACE_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={placeCategory === category}
-                  onClick={() => setPlaceCategory(category)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                    placeCategory === category
-                      ? "bg-[#111827] text-white"
-                      : "bg-[#F7F7F5] text-[#4B5563] hover:text-[#111827]"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            <ul className="mt-2 divide-y divide-[#EBEBEB]">
-              {nearbyPlaces.map(({ place, distanceLabel, walkMinutes }) => {
-                const isSelected =
-                  activeRoute?.kind === "place" && activeRoute.targetId === place.id;
-                return (
-                  <li
-                    key={place.id}
-                    className="flex items-center justify-between gap-3 py-2"
+              <div className="mt-2 flex flex-wrap gap-1">
+                {PLACE_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={placeCategory === category}
+                    onClick={() => setPlaceCategory(category)}
+                    className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+                      placeCategory === category
+                        ? "border-[#18181B] bg-[#18181B] text-white"
+                        : "border-[#DDD6C9] bg-[#F3EFE7] text-[#3F3F46] hover:text-[#18181B]"
+                    }`}
                   >
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-[#111827]">
-                        {place.name}
-                      </p>
-                      <p className="mt-1 tabular-nums text-[11px] text-[#6B7280]">
-                        {place.category} · {distanceLabel} · {walkMinutes} min walk
-                      </p>
-                    </div>
+                    {category}
+                  </button>
+                ))}
+              </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        toggleRoute("place", place.id, place.name, place.lat, place.lng)
-                      }
-                      aria-pressed={isSelected}
-                      className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
-                        isSelected
-                          ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                          : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#0B5D5D]"
-                      }`}
+              <ul className="mt-2 divide-y divide-[#DDD6C9]">
+                {nearbyPlaces.map(({ place, distanceLabel, walkMinutes }) => {
+                  const isSelected =
+                    activeRoute?.kind === "place" && activeRoute.targetId === place.id;
+                  return (
+                    <li
+                      key={place.id}
+                      className="flex items-center justify-between gap-3 py-2"
                     >
-                      <Navigation className="h-3 w-3" aria-hidden="true" />
-                      <span>{isSelected ? "Active" : "Walk route"}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-semibold text-[#18181B]">
+                          {place.name}
+                        </p>
+                        <p className="mt-1 tabular-nums text-[11px] text-[#57534E]">
+                          {place.category} · {distanceLabel} · {walkMinutes} min walk
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toggleRoute("place", place.id, place.name, place.lat, place.lng)
+                        }
+                        aria-pressed={isSelected}
+                        className={`btn-tactile inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
+                          isSelected
+                            ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                            : "border-[#C9C0B0] bg-[#F3EFE7] text-[#18181B] hover:border-[#0B5D5D]"
+                        }`}
+                      >
+                        <Navigation className="h-3 w-3" aria-hidden="true" />
+                        <span>{isSelected ? "Active" : "Walk route"}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

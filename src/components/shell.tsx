@@ -69,7 +69,7 @@ export function Shell({
   }, [isShortlistOpen, setShortlistOpen]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-white text-[#111827]">
+    <div className="min-h-dvh flex flex-col bg-[#F3EFE7] text-[#18181B]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0B5D5D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
@@ -77,13 +77,13 @@ export function Shell({
         Skip to main content
       </a>
 
-      {/* Top Nav: standard bar on mobile, floating glassmorphism capsule on PC */}
+      {/* Top Nav: standard bar on mobile, high-contrast floating glassmorphism capsule on PC */}
       <header
         className={`${
           hideMobileChrome ? "hidden md:block" : "block"
-        } sticky top-0 z-40 border-b border-[#EBEBEB] bg-white/95 backdrop-blur-md md:top-3 md:border-b-0 md:bg-transparent md:px-6 md:backdrop-blur-none md:pointer-events-none`}
+        } sticky top-0 z-40 border-b border-[#DDD6C9] bg-white/95 backdrop-blur-md md:top-4 md:border-b-0 md:bg-transparent md:px-6 md:backdrop-blur-none md:pointer-events-none`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:pointer-events-auto md:h-16 md:max-w-6xl md:rounded-full md:border md:border-white/70 md:bg-white/75 md:px-5 md:backdrop-blur-xl md:shadow-[0_8px_30px_rgba(17,24,39,0.08)] md:ring-1 md:ring-[#111827]/5">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:pointer-events-auto md:h-16 md:max-w-6xl md:rounded-full md:border md:border-[#C9C0B0] md:bg-white/85 md:px-5 md:backdrop-blur-xl md:clay-pill">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-3 rounded-full pl-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D]"
@@ -93,11 +93,11 @@ export function Shell({
               alt=""
               width={34}
               height={34}
-              className="h-8 w-8 rounded-full border border-[#E6E4DF] bg-white object-cover"
+              className="h-8 w-8 rounded-full border border-[#DDD6C9] bg-white object-cover"
             />
             <span
               translate="no"
-              className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#111827]"
+              className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#18181B]"
             >
               PropSearch
             </span>
@@ -105,7 +105,7 @@ export function Shell({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:inline-flex items-center gap-1 rounded-full bg-[#111827]/5 p-1"
+            className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#DDD6C9] bg-[#EFECE4] p-1"
           >
             {NAV_ITEMS.map((item) => {
               const active = pathname.startsWith(item.href);
@@ -114,15 +114,19 @@ export function Shell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
+                  className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
                     active
-                      ? "bg-white font-semibold text-[#111827] shadow-corporate-card"
-                      : "font-medium text-[#4B5563] hover:bg-white/50 hover:text-[#111827]"
+                      ? "clay-teal bg-[#0B5D5D] font-semibold text-white"
+                      : "font-medium text-[#27272A] hover:bg-white hover:text-[#18181B]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {isMessages && unreadMessagesCount > 0 && (
-                    <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0B5D5D] px-2 font-mono text-[11px] font-semibold text-white">
+                    <span
+                      className={`tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full px-2 font-mono text-[11px] font-semibold ${
+                        active ? "bg-white text-[#0B5D5D]" : "bg-[#0B5D5D] text-white"
+                      }`}
+                    >
                       {unreadMessagesCount}
                     </span>
                   )}
@@ -134,7 +138,7 @@ export function Shell({
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/host"
-              className="btn-tactile hidden lg:inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-[#4B5563] hover:bg-white/70 hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile hidden lg:inline-flex h-9 items-center gap-2 rounded-full border border-[#DDD6C9] bg-[#F3EFE7] px-3 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <PlusSquare className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>List home</span>
@@ -143,7 +147,7 @@ export function Shell({
             <Link
               href="/account"
               aria-label="Account"
-              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#E6E4DF]/80 bg-white/85 px-3 text-sm font-medium text-[#111827] hover:bg-white hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#C9C0B0] bg-white px-3 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               {authUser ? (
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5D5D] text-xs font-semibold text-white">
@@ -161,11 +165,11 @@ export function Shell({
               type="button"
               aria-label="Saved shortlist"
               onClick={() => setShortlistOpen(true)}
-              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#E6E4DF]/80 bg-white/85 px-3 sm:px-4 text-sm font-medium text-[#111827] hover:bg-white hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex h-9 items-center gap-2 rounded-full border border-[#C9C0B0] bg-white px-3 sm:px-4 text-sm font-medium whitespace-nowrap text-[#18181B] hover:border-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
-              <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+              <Bookmark className="h-4 w-4 text-[#C24D32]" aria-hidden="true" />
               <span className="hidden sm:inline">Saved</span>
-              <span className="tabular-nums rounded-full bg-[#F2F1EE] px-2 py-0 font-mono text-xs font-semibold leading-5 text-[#111827]">
+              <span className="tabular-nums rounded-full bg-[#EFECE4] px-2 py-0 font-mono text-xs font-semibold leading-5 text-[#18181B]">
                 {savedTotal}
               </span>
             </button>
