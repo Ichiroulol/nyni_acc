@@ -138,7 +138,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
     if (!guestEmail.trim() || !guestEmail.includes("@")) {
       errors.email = "Please enter a valid email address.";
     }
-    if (!guestPhone.trim()) errors.phone = "Please enter a UAE phone number.";
+    if (!guestPhone.trim()) errors.phone = "Please enter a Dubai phone number.";
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
@@ -163,7 +163,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               {formatAed(monthlyCost.trueMonthlyAed)}
               <span className="font-sans text-sm font-normal text-[#6E7781]"> /mo true cost</span>
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#0F5C5C]">
+            <p className="mt-1 flex items-center gap-2 text-xs font-medium text-[#0B5D5D]">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>Zero hidden fees · Verified math</span>
             </p>
@@ -207,8 +207,8 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
         {/* Hotel/Airbnb-Style Interactive Availability Calendar */}
         <div className="mt-5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-[#14191F]">
-              <Calendar className="h-3.5 w-3.5 text-[#0F5C5C]" aria-hidden="true" />
+            <span className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
+              <Calendar className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>{currentMonth.label}</span>
             </span>
             <div className="flex items-center gap-1">
@@ -303,7 +303,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               onClick={() => setGuests((g) => Math.max(1, g - 1))}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E0D8] text-[#14191F] disabled:opacity-40"
             >
-              <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
             <span className="tabular-nums w-5 text-center font-mono text-sm font-semibold">
               {guests}
@@ -315,7 +315,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               onClick={() => setGuests((g) => Math.min(listing.maxGuests, g + 1))}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E0D8] text-[#14191F] disabled:opacity-40"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -392,7 +392,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
           </div>
         </dl>
 
-        <div className="mt-5 space-y-2.5">
+        <div className="mt-5 space-y-3">
           <button
             type="button"
             disabled={!readyToReserve}
@@ -470,7 +470,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               noValidate
               className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5 pb-[max(20px,env(safe-area-inset-bottom))]"
             >
-              <div className="rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3.5 text-sm">
+              <div className="rounded-xl border border-[#D6D1C7] bg-[#F7F6F2] p-4 text-sm">
                 <p className="font-semibold text-[#14191F]">{listing.title}</p>
                 <p className="mt-1 flex justify-between text-xs text-[#4A525D]">
                   <span>Total due at payment ({cheques} cheque plan)</span>
@@ -523,8 +523,8 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
               </div>
 
               <div>
-                <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#14191F]">
-                  UAE Phone
+                <label htmlFor="bk-phone" className="block text-xs font-semibold text-[#111827]">
+                  Dubai Phone
                 </label>
                 <input
                   id="bk-phone"
@@ -548,8 +548,8 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
                   role="alert"
                   className="rounded-xl border border-[#E5B8AF] bg-[#FDF4F2] p-4 text-sm text-[#7A2011]"
                 >
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C13515]" aria-hidden="true" />
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#C13515]" aria-hidden="true" />
                     <div>
                       <p className="font-semibold">
                         Booking failed: Payment gateway unavailable (503)
@@ -584,7 +584,7 @@ export function CostBreakdownCard({ listing }: { listing: Listing }) {
                 className="btn-tactile h-12 w-full rounded-lg bg-[#0F5C5C] px-4 text-sm font-semibold text-white hover:bg-[#0B4747] disabled:opacity-60"
               >
                 {paymentStatus === "processing"
-                  ? "Connecting to UAE payment gateway…"
+                  ? "Connecting to Dubai payment gateway…"
                   : `Confirm & pay ${formatAed(stayQuote.totalDueNowAed)}`}
               </button>
             </form>

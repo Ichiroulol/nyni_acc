@@ -84,7 +84,7 @@ export function ChatBubble({
         <div className="min-w-0 flex-1">
           {replyToMessage && (
             <div
-              className={`mb-1 rounded-lg border-l-2 border-[#0F5C5C] bg-white/90 px-2.5 py-1 text-xs text-[#4A525D] ${
+              className={`mb-1 rounded-lg border-l-2 border-[#0B5D5D] bg-white px-3 py-1 text-xs text-[#374151] ${
                 isOwn ? "ml-auto text-right" : ""
               }`}
             >
@@ -94,7 +94,7 @@ export function ChatBubble({
 
           <div
             onDoubleClick={() => onReact(message.id, "❤️")}
-            className={`relative px-3.5 py-2.5 text-sm leading-5 break-words ${bubbleRadius} ${
+            className={`relative px-4 py-3 text-sm leading-5 break-words ${bubbleRadius} ${
               isOwn
                 ? "bg-[#0F5C5C] text-white"
                 : "border border-[#E5E0D8] bg-[#EFECE6] text-[#14191F]"
@@ -116,14 +116,14 @@ export function ChatBubble({
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="p-2.5">
-                  <p className="truncate text-xs font-semibold text-[#14191F]">
+                <div className="p-3">
+                  <p className="truncate text-xs font-semibold text-[#111827]">
                     {sharedListing.title}
                   </p>
-                  <p className="mt-0.5 truncate text-[11px] text-[#4A525D]">
+                  <p className="mt-1 truncate text-[11px] text-[#374151]">
                     {sharedListing.neighborhood} · {sharedListing.transit.walkMinutes} min transit
                   </p>
-                  <p className="mt-1 tabular-nums font-mono text-xs font-bold text-[#0F5C5C]">
+                  <p className="mt-1 tabular-nums font-mono text-xs font-bold text-[#0B5D5D]">
                     {formatAed(sharedMonthly)}/mo true cost
                   </p>
                 </div>
@@ -142,7 +142,7 @@ export function ChatBubble({
                   key={emoji}
                   type="button"
                   onClick={() => onReact(message.id, emoji)}
-                  className="motion-pop inline-flex items-center gap-1 rounded-full border border-[#E5E0D8] bg-white px-2 py-0.5 text-xs text-[#14191F] shadow-flat-card"
+                  className="motion-pop inline-flex items-center gap-1 rounded-full border border-[#D6D1C7] bg-white px-2 py-1 text-xs text-[#111827] shadow-flat-card"
                 >
                   <span>{emoji}</span>
                   {users.length > 1 && (
@@ -164,7 +164,7 @@ export function ChatBubble({
             onClick={() => onReply(message)}
             className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E7781] hover:bg-white hover:text-[#14191F]"
           >
-            <Reply className="h-3.5 w-3.5" aria-hidden="true" />
+            <Reply className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -172,7 +172,7 @@ export function ChatBubble({
             onClick={() => onReact(message.id, "❤️")}
             className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E7781] hover:bg-white hover:text-[#C86D4B]"
           >
-            <Heart className="h-3.5 w-3.5" aria-hidden="true" />
+            <Heart className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -180,7 +180,7 @@ export function ChatBubble({
             onClick={() => setPickerOpen((o) => !o)}
             className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E7781] hover:bg-white hover:text-[#14191F]"
           >
-            <SmilePlus className="h-3.5 w-3.5" aria-hidden="true" />
+            <SmilePlus className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -207,12 +207,12 @@ export function ChatBubble({
         <span className="mt-1 flex items-center gap-1 pr-1 text-[11px] text-[#6E7781]">
           {message.status === "seen" ? (
             <>
-              <CheckCheck className="h-3.5 w-3.5 text-[#0F5C5C]" aria-hidden="true" />
+              <CheckCheck className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>Seen</span>
             </>
           ) : (
             <>
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <Check className="h-4 w-4" aria-hidden="true" />
               <span>Delivered</span>
             </>
           )}

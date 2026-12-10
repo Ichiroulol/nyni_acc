@@ -60,13 +60,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sakan — Verified UAE Housing, Roommates & Everyday Living",
+  title: "PropSearch Dubai — Verified Dubai Housing, Roommates & Everyday Living",
   description:
-    "Find verified student and young-professional housing across Dubai, Abu Dhabi, and Sharjah with upfront AED cost breakdowns, roommate matching, and transit guides.",
+    "Find verified student and young-professional housing across Dubai with upfront AED cost breakdowns, roommate matching, and transit guides.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF8F5",
+  themeColor: "#F7F6F2",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

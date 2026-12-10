@@ -158,7 +158,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
     }
 
     if (typeof BroadcastChannel !== "undefined") {
-      const bc = new BroadcastChannel("sakan-chat");
+      const bc = new BroadcastChannel("propsearch-chat");
       channelRef.current = bc;
       bc.onmessage = (msg) => {
         applyRealtimeEvent(msg.data as ChatRealtimeEvent);
@@ -372,7 +372,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             <button
               type="button"
               onClick={() => setActingAs((a) => (a === "me" ? "partner" : "me"))}
-              className="btn-tactile rounded-full border border-[#E5E0D8] bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-semibold text-[#14191F] hover:border-[#0F5C5C]"
+              className="btn-tactile rounded-full border border-[#BDB7AC] bg-[#F7F6F2] px-3 py-1 text-[11px] font-semibold text-[#111827] hover:border-[#0B5D5D]"
               title="Switch demo sender for live two-way testing"
             >
               Acting as: {actingAs === "me" ? "You" : "Partner"}
@@ -394,7 +394,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
             />
           </div>
 
-          <div className="mt-3 flex gap-1.5">
+          <div className="mt-3 flex gap-2">
             {(
               [
                 { id: "all", label: "All" },
@@ -429,8 +429,10 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 key={thread.id}
                 type="button"
                 onClick={() => void selectThread(thread.id)}
-                className={`btn-tactile flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors ${
-                  isActive ? "bg-[#FAF8F5]" : "bg-white hover:bg-[#FAF8F5]"
+                className={`btn-tactile flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${
+                  isActive
+                    ? "bg-[#E6F2F2]/60 border-l-2 border-l-[#0B5D5D]"
+                    : "bg-white hover:bg-[#F7F6F2]"
                 }`}
               >
                 <div className="relative shrink-0">
@@ -443,7 +445,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                   {thread.activeNow && (
                     <span
                       aria-label="Active now"
-                      className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#009A44]"
+                      className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#009A44]"
                     />
                   )}
                 </div>
@@ -465,7 +467,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 flex items-center justify-between gap-2">
+                  <div className="mt-1 flex items-center justify-between gap-2">
                     <p
                       className={`truncate text-xs ${
                         thread.unreadCount > 0
@@ -476,7 +478,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                       {lastMsg ? lastMsg.body : thread.participantSubtitle}
                     </p>
                     {thread.unreadCount > 0 && (
-                      <span className="tabular-nums inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#0F5C5C] px-1.5 font-mono text-[10px] font-bold text-white">
+                      <span className="tabular-nums inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#0B5D5D] px-2 font-mono text-[10px] font-bold text-white">
                         {thread.unreadCount}
                       </span>
                     )}
@@ -498,7 +500,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
           <>
             {/* Thread Header */}
             <header className="flex h-14 md:h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E5E0D8] bg-white px-3 md:px-5">
-              <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-3">
                 <button
                   type="button"
                   aria-label="Back to inbox"
@@ -526,7 +528,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setAutoReplyDemo((v) => !v)}
@@ -618,14 +620,14 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     >
                       {activeThread.avatarInitials}
                     </div>
-                    <div className="flex items-center gap-1 rounded-full border border-[#E5E0D8] bg-[#EFECE6] px-3.5 py-2.5">
-                      <span className="motion-typing-dot h-1.5 w-1.5 rounded-full bg-[#4A525D]" />
+                    <div className="flex items-center gap-1 rounded-full border border-[#D6D1C7] bg-[#EFECE6] px-4 py-3">
+                      <span className="motion-typing-dot h-2 w-2 rounded-full bg-[#374151]" />
                       <span
-                        className="motion-typing-dot h-1.5 w-1.5 rounded-full bg-[#4A525D]"
+                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#374151]"
                         style={{ animationDelay: "150ms" }}
                       />
                       <span
-                        className="motion-typing-dot h-1.5 w-1.5 rounded-full bg-[#4A525D]"
+                        className="motion-typing-dot h-2 w-2 rounded-full bg-[#374151]"
                         style={{ animationDelay: "300ms" }}
                       />
                     </div>
@@ -641,8 +643,8 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               {shareOpen && (
                 <div className="mb-3 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3">
                   <div className="flex items-center justify-between pb-2">
-                    <p className="text-xs font-semibold text-[#14191F]">
-                      Share a verified UAE home in chat
+                    <p className="text-xs font-semibold text-[#111827]">
+                      Share a verified Dubai home in chat
                     </p>
                     <button
                       type="button"
@@ -680,7 +682,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               )}
 
               {replyingTo && (
-                <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border-l-2 border-[#0F5C5C] bg-[#FAF8F5] px-3 py-1.5 text-xs text-[#4A525D]">
+                <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border-l-2 border-[#0B5D5D] bg-[#F7F6F2] px-3 py-2 text-xs text-[#374151]">
                   <span className="truncate">Replying to: {replyingTo.body}</span>
                   <button
                     type="button"
@@ -688,7 +690,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
                     onClick={() => setReplyingTo(null)}
                     className="p-1 text-[#6E7781]"
                   >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               )}
@@ -728,7 +730,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
               </form>
 
               {composerError && (
-                <p aria-live="polite" className="mt-1.5 pl-14 text-xs font-medium text-[#C13515]">
+                <p aria-live="polite" className="mt-2 pl-14 text-xs font-medium text-[#C13515]">
                   {composerError}
                 </p>
               )}
@@ -775,7 +777,7 @@ export function MessagesShell({ initialThreadId }: { initialThreadId?: string })
 
           {linkedRoommate && (
             <div className="mt-5 space-y-3 border-t border-[#E5E0D8] pt-4 text-xs text-[#4A525D]">
-              <p className="flex items-center gap-1.5 font-semibold text-[#0F5C5C]">
+              <p className="flex items-center gap-2 font-semibold text-[#0B5D5D]">
                 <UserCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Verified Student / Pro</span>
               </p>

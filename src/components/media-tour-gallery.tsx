@@ -29,13 +29,13 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
             type="button"
             aria-pressed={mode === "photos"}
             onClick={() => setMode("photos")}
-            className={`btn-tactile inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold ${
+            className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-md px-3 text-xs font-semibold ${
               mode === "photos"
                 ? "bg-[#14191F] text-white"
                 : "text-[#4A525D] hover:text-[#14191F]"
             }`}
           >
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+            <Camera className="h-4 w-4" aria-hidden="true" />
             <span>Photos ({photos.length})</span>
           </button>
           {listing.verified.hasVideoTour && chapters.length > 0 && (
@@ -43,20 +43,20 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
               type="button"
               aria-pressed={mode === "video"}
               onClick={() => setMode("video")}
-              className={`btn-tactile inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-semibold ${
+              className={`btn-tactile inline-flex h-9 items-center gap-2 rounded-md px-3 text-xs font-semibold ${
                 mode === "video"
                   ? "bg-[#0F5C5C] text-white"
                   : "text-[#4A525D] hover:text-[#14191F]"
               }`}
             >
-              <Video className="h-3.5 w-3.5" aria-hidden="true" />
+              <Video className="h-4 w-4" aria-hidden="true" />
               <span>Video Tour ({chapters.length} chapters)</span>
             </button>
           )}
         </div>
 
-        <p className="flex items-center gap-1.5 text-xs text-[#4A525D]">
-          <ShieldCheck className="h-4 w-4 text-[#0F5C5C]" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-xs text-[#374151]">
+          <ShieldCheck className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
           <span>
             Inspected {listing.verified.inspectedAt} by {listing.verified.inspectorName}
           </span>
@@ -103,7 +103,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                 </button>
               </>
             )}
-            <span className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#14191F]/80 px-2.5 py-1 font-mono text-xs text-white">
+            <span className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#111827]/85 px-3 py-1 font-mono text-xs text-white">
               {activePhotoIndex + 1} / {photos.length}
             </span>
           </div>
@@ -167,7 +167,7 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
               />
               <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#14191F]/80 via-transparent to-[#14191F]/30 p-4 text-white">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F5C5C] px-2.5 py-1 font-semibold">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#0B5D5D] px-3 py-1 font-semibold">
                     <Play className="h-3 w-3 fill-white" aria-hidden="true" />
                     Verified Walkthrough
                   </span>
@@ -200,12 +200,12 @@ export function MediaTourGallery({ listing }: { listing: Listing }) {
                           : "border-[#E5E0D8] bg-white hover:bg-[#FAF8F5]"
                       }`}
                     >
-                      <span className="tabular-nums shrink-0 rounded bg-[#F2EEE8] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#14191F]">
+                      <span className="tabular-nums shrink-0 rounded bg-[#EFECE6] px-2 py-1 font-mono text-[11px] font-semibold text-[#111827]">
                         {chapter.timestamp}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#14191F]">{chapter.title}</p>
-                        <p className="mt-0.5 text-xs text-[#4A525D]">{chapter.summary}</p>
+                        <p className="text-sm font-semibold text-[#111827]">{chapter.title}</p>
+                        <p className="mt-1 text-xs text-[#374151]">{chapter.summary}</p>
                       </div>
                     </button>
                   );

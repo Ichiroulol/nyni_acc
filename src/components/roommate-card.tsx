@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { MessageCircle, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
-import type { Emirate, RoommateProfile, UserLifestyleProfile } from "@/lib/types";
+import type { DubaiArea, RoommateProfile, UserLifestyleProfile } from "@/lib/types";
+import { DUBAI_AREAS } from "@/lib/types";
 import { formatAed } from "@/lib/domain";
 
 const ALL_INTERESTS = [
@@ -47,14 +48,14 @@ export function RoommateCard({
             </div>
           </div>
 
-          <span className="tabular-nums shrink-0 rounded-full bg-[#E8F1F1] px-2.5 py-1 font-mono text-xs font-bold text-[#0F5C5C]">
+          <span className="tabular-nums shrink-0 rounded-full bg-[#E6F2F2] px-3 py-1 font-mono text-xs font-bold text-[#0B5D5D]">
             {score}% match
           </span>
         </div>
 
-        <p className="mt-3 text-sm leading-6 text-[#4A525D]">{profile.bio}</p>
+        <p className="mt-3 text-sm leading-6 text-[#374151]">{profile.bio}</p>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-2">
           <span className="rounded-md bg-[#FAF8F5] border border-[#E5E0D8] px-2 py-1 text-xs font-medium text-[#14191F]">
             {profile.sleepSchedule}
           </span>
@@ -68,8 +69,8 @@ export function RoommateCard({
 
         <ul className="mt-4 space-y-1 border-t border-[#E5E0D8] pt-3">
           {reasons.map((reason) => (
-            <li key={reason} className="flex items-center gap-1.5 text-xs text-[#0F5C5C]">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <li key={reason} className="flex items-center gap-2 text-xs text-[#0B5D5D]">
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{reason}</span>
             </li>
           ))}
@@ -84,7 +85,7 @@ export function RoommateCard({
 
         <Link
           href={`/messages?thread=${profile.threadId}`}
-          className="btn-tactile inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-[#0F5C5C] px-4 text-xs font-semibold text-white hover:bg-[#0B4747]"
+          className="btn-tactile inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-[#0B5D5D] px-4 text-xs font-semibold text-white hover:bg-[#084949]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Message</span>
@@ -131,16 +132,16 @@ export function LifestyleProfileModal({
         className="motion-scrim fixed inset-0 bg-[#14191F]/45"
       />
       <div className="motion-sheet-up relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-w-lg md:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#E5E0D8] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#D6D1C7] px-5 py-4">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-[#0F5C5C]" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#14191F]">Edit match profile</h2>
+            <SlidersHorizontal className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#111827]">Edit match profile</h2>
           </div>
           <button
             type="button"
             aria-label="Close match profile"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4A525D]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#374151]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -156,20 +157,22 @@ export function LifestyleProfileModal({
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="rm-emirate" className="block text-xs font-semibold text-[#14191F]">
-                Preferred Emirate
+              <label htmlFor="rm-area" className="block text-xs font-semibold text-[#111827]">
+                Preferred Dubai Area
               </label>
               <select
-                id="rm-emirate"
-                value={draft.preferredEmirate}
+                id="rm-area"
+                value={draft.preferredArea}
                 onChange={(e) =>
-                  setDraft((p) => ({ ...p, preferredEmirate: e.target.value as Emirate }))
+                  setDraft((p) => ({ ...p, preferredArea: e.target.value as DubaiArea }))
                 }
-                className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base md:text-sm"
+                className="mt-1 h-11 w-full rounded-lg border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-base md:text-sm"
               >
-                <option value="Dubai">Dubai</option>
-                <option value="Abu Dhabi">Abu Dhabi</option>
-                <option value="Sharjah">Sharjah</option>
+                {DUBAI_AREAS.map((area) => (
+                  <option key={area} value={area}>
+                    {area}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -244,7 +247,7 @@ export function LifestyleProfileModal({
                     key={tag}
                     type="button"
                     onClick={() => toggleInterest(tag)}
-                    className={`btn-tactile rounded-full border px-3 py-1.5 text-xs font-medium ${
+                    className={`btn-tactile rounded-full border px-3 py-2 text-xs font-medium ${
                       selected
                         ? "border-[#0F5C5C] bg-[#0F5C5C] text-white"
                         : "border-[#E5E0D8] bg-[#FAF8F5] text-[#14191F]"

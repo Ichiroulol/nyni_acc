@@ -58,7 +58,7 @@ export const INITIAL_THREADS: ChatThread[] = [
     kind: "roommate",
     participantId: "rm-hana",
     participantName: "Hana Al Qasimi",
-    participantSubtitle: "NYU Abu Dhabi · Al Reem Island",
+    participantSubtitle: "Middlesex Dubai · Business Bay",
     avatarInitials: "HQ",
     avatarTone: "#8C4A32",
     activeNow: false,

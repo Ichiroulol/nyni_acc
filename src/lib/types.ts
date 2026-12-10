@@ -1,4 +1,17 @@
-export type Emirate = "Dubai" | "Abu Dhabi" | "Sharjah";
+export type DubaiArea = string;
+
+export const DUBAI_AREAS = [
+  "JLT",
+  "Dubai Marina",
+  "Barsha Heights",
+  "Business Bay",
+  "DIFC",
+  "Dubai Academic City",
+  "Knowledge Park",
+  "Al Nahda 1",
+  "Discovery Gardens",
+  "Dubai Silicon Oasis",
+] as const;
 
 export type HousingType = "Studio" | "Private Room" | "Shared Room" | "1BR Apartment";
 
@@ -9,7 +22,7 @@ export type TransitLine = "Red" | "Green" | "Tram" | "Bus";
 export interface Listing {
   id: string;
   title: string;
-  emirate: Emirate;
+  area: DubaiArea;
   neighborhood: string;
   addressSummary: string;
   coordinates: { x: number; y: number };
@@ -66,7 +79,7 @@ export interface Listing {
 
 export interface ListingFilters {
   query?: string;
-  emirate?: Emirate | "All";
+  area?: DubaiArea | "All";
   housingType?: HousingType | "All";
   maxMonthlyAed?: number;
   billsIncludedOnly?: boolean;
@@ -84,7 +97,7 @@ export interface UserLifestyleProfile {
   smoking: boolean;
   petsOk: boolean;
   budgetMaxAed: number;
-  preferredEmirate: Emirate;
+  preferredArea: DubaiArea;
   interests: string[];
 }
 
@@ -102,9 +115,41 @@ export interface RoommateProfile extends UserLifestyleProfile {
   avatarTone: string;
 }
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  role: "student" | "host";
+  isVerifiedStudent: boolean;
+  createdAt: string;
+}
+
+export interface BookingRecord {
+  id: string;
+  listingId: string;
+  userId?: string | null;
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  cheques: ChequePlan;
+  totalDueAed: number;
+  status: "payment_failed" | "inquiry_hold" | "cancelled";
+  createdAt: string;
+}
+
+export interface ChatMember {
+  id: string;
+  name: string;
+  avatarInitials: string;
+  avatarTone: string;
+}
+
 export interface ChatThread {
   id: string;
-  kind: "roommate" | "landlord";
+  kind: "roommate" | "landlord" | "group";
   participantId: string;
   participantName: string;
   participantSubtitle: string;
@@ -115,12 +160,15 @@ export interface ChatThread {
   unreadCount: number;
   listingId?: string;
   roommateId?: string;
+  members?: ChatMember[];
 }
 
 export interface ChatMessage {
   id: string;
   threadId: string;
   senderId: string;
+  senderName?: string;
+  senderTone?: string;
   body: string;
   createdAt: string;
   replyToId?: string;
@@ -139,7 +187,7 @@ export interface TransitRoute {
   id: string;
   fromArea: string;
   toHub: string;
-  emirate: Emirate;
+  area: DubaiArea;
   durationMinutes: number;
   nolFareAed: number;
   studentFareAed: number;
@@ -154,8 +202,7 @@ export interface TransitRoute {
 export interface FoodSpot {
   id: string;
   name: string;
-  area: string;
-  emirate: Emirate;
+  area: DubaiArea;
   cuisine: string;
   avgMealAed: number;
   studentCombo: string;
@@ -167,8 +214,7 @@ export interface DiscountStore {
   id: string;
   brand: string;
   category: "Groceries" | "Laundry" | "Fitness" | "Cafes" | "Pharmacy";
-  area: string;
-  emirate: Emirate;
+  area: DubaiArea;
   discountLabel: string;
   promoCode: string;
   eligibility: string;

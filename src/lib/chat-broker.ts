@@ -12,19 +12,19 @@ interface BrokerState {
 }
 
 const globalForChat = globalThis as unknown as {
-  __sakanChatState?: BrokerState;
+  __propsearchChatState?: BrokerState;
 };
 
 // shortcut: in-memory store resets on server restart; swap for Redis/DB when scaling multi-instance
 function getState(): BrokerState {
-  if (!globalForChat.__sakanChatState) {
-    globalForChat.__sakanChatState = {
+  if (!globalForChat.__propsearchChatState) {
+    globalForChat.__propsearchChatState = {
       threads: structuredClone(INITIAL_THREADS),
       messages: structuredClone(INITIAL_MESSAGES),
       listeners: new Set(),
     };
   }
-  return globalForChat.__sakanChatState;
+  return globalForChat.__propsearchChatState;
 }
 
 function ensureThread(threadId: string): ChatThread | null {
@@ -123,7 +123,7 @@ export const chatBroker = {
       id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       threadId: input.threadId,
       senderId: input.senderId,
-      body: trimmed || "Shared a verified UAE listing",
+      body: trimmed || "Shared a verified Dubai listing",
       createdAt: new Date().toISOString(),
       replyToId: input.replyToId,
       sharedListingId: input.sharedListingId,

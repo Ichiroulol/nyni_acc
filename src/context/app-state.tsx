@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { UserLifestyleProfile } from "@/lib/types";
 
-const STORAGE_KEY = "sakan_uae_state_v1";
+const STORAGE_KEY = "propsearch_uae_state_v1";
 
 export const DEFAULT_USER_PROFILE: UserLifestyleProfile = {
   name: "You (Demo Student)",
@@ -13,7 +13,7 @@ export const DEFAULT_USER_PROFILE: UserLifestyleProfile = {
   smoking: false,
   petsOk: false,
   budgetMaxAed: 3200,
-  preferredEmirate: "Dubai",
+  preferredArea: "JLT",
   interests: ["Running", "Specialty Coffee", "Tech & Startups", "Cooking"],
 };
 

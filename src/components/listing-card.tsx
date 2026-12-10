@@ -42,11 +42,11 @@ export function ListingCard({
     <article
       className={`card-hover-lift group relative flex flex-col rounded-[14px] border bg-white p-3 ${
         isHighlighted
-          ? "border-[#0F5C5C] shadow-flat-card"
-          : "border-[#E5E0D8] hover:border-[#C8C0B4]"
+          ? "border-[#0B5D5D] shadow-flat-card"
+          : "border-[#D6D1C7] hover:border-[#BDB7AC]"
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#EAE4DB]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#EFECE6]">
         <Link
           href={`/listings/${listing.id}`}
           tabIndex={-1}
@@ -70,13 +70,13 @@ export function ListingCard({
           )}
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#14191F] shadow-flat-card">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0F5C5C]" aria-hidden="true" />
+        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-flat-card">
+            <ShieldCheck className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
             Verified
           </span>
           {listing.verified.hasVideoTour && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#14191F]/85 px-2.5 py-1 text-[11px] font-medium text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#111827]/85 px-3 py-1 text-[11px] font-medium text-white">
               <Video className="h-3 w-3" aria-hidden="true" />
               Tour
             </span>
@@ -90,11 +90,11 @@ export function ListingCard({
           onClick={handleSave}
           className={`btn-tactile ${
             popping ? "motion-pop" : ""
-          } absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#14191F] shadow-flat-card hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0F5C5C]`}
+          } absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#111827] shadow-flat-card hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0B5D5D]`}
         >
           <Heart
             className={`h-4 w-4 ${
-              isSaved ? "fill-[#C86D4B] text-[#C86D4B]" : "text-[#14191F]"
+              isSaved ? "fill-[#B85635] text-[#B85635]" : "text-[#111827]"
             }`}
             aria-hidden="true"
           />
@@ -106,40 +106,40 @@ export function ListingCard({
           <div className="flex items-start justify-between gap-2">
             <Link
               href={`/listings/${listing.id}`}
-              className="truncate text-base font-semibold text-[#14191F] hover:text-[#0F5C5C] focus-visible:outline-2 focus-visible:outline-[#0F5C5C] rounded"
+              className="truncate text-base font-semibold text-[#111827] hover:text-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-[#0B5D5D] rounded"
             >
               {listing.title}
             </Link>
           </div>
-          <p className="mt-1 truncate text-sm text-[#4A525D]">
-            {listing.neighborhood}, {listing.emirate} · {listing.housingType}
+          <p className="mt-1 truncate text-sm text-[#374151]">
+            {listing.neighborhood}, Dubai · {listing.housingType}
           </p>
-          <div className="mt-2 flex items-center gap-2 text-xs text-[#4A525D]">
+          <div className="mt-2 flex items-center gap-2 text-xs text-[#374151]">
             <span
               className={`inline-block h-2 w-2 shrink-0 rounded-full ${LINE_COLORS[listing.transit.line]}`}
               aria-hidden="true"
             />
-            <Train className="h-3.5 w-3.5 shrink-0 text-[#6E7781]" aria-hidden="true" />
+            <Train className="h-4 w-4 shrink-0 text-[#525C68]" aria-hidden="true" />
             <span className="truncate">
               {listing.transit.walkMinutes} min walk · {listing.transit.nearestStation}
             </span>
           </div>
         </div>
 
-        <div className="flex items-end justify-between border-t border-[#E5E0D8] pt-3">
+        <div className="flex items-end justify-between border-t border-[#D6D1C7] pt-3">
           <div>
-            <p className="tabular-nums font-mono text-base font-semibold text-[#14191F]">
+            <p className="tabular-nums font-mono text-base font-semibold text-[#111827]">
               {formatAed(cost.trueMonthlyAed)}
-              <span className="font-sans text-xs font-normal text-[#6E7781]">/mo</span>
+              <span className="font-sans text-xs font-normal text-[#525C68]">/mo</span>
             </p>
-            <p className="text-xs text-[#6E7781]">
+            <p className="text-xs text-[#525C68]">
               {listing.costs.billsIncluded
                 ? "All bills included"
                 : `Base ${formatAed(cost.baseMonthlyAed)} + utilities`}
             </p>
           </div>
 
-          <span className="rounded-md bg-[#F2EEE8] px-2 py-1 text-xs font-medium text-[#14191F]">
+          <span className="rounded-md bg-[#EFECE6] px-2 py-1 text-xs font-medium text-[#111827]">
             {listing.conditions.genderPolicy}
           </span>
         </div>

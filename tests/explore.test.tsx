@@ -24,20 +24,20 @@ describe("Explore page", () => {
       screen.getByRole("link", { name: "Furnished Studio in JLT Cluster D" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Waterfront Studio on Al Reem Island" })
+      screen.getByRole("link", { name: "Canal-View Studio in Business Bay" })
     ).toBeInTheDocument();
 
-    // Filter to Abu Dhabi
-    await user.selectOptions(screen.getByLabelText(/emirate/i), "Abu Dhabi");
+    // Filter to Business Bay
+    await user.selectOptions(screen.getByLabelText(/dubai area/i), "Business Bay");
     expect(screen.getByText(/1 verified home/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Waterfront Studio on Al Reem Island" })
+      screen.getByRole("link", { name: "Canal-View Studio in Business Bay" })
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: "Furnished Studio in JLT Cluster D" })
     ).not.toBeInTheDocument();
 
-    // Combine incompatible filters (Abu Dhabi + Max AED 1,500 + Studio)
+    // Combine incompatible filters (Business Bay + Max AED 1,500 + Studio)
     await user.selectOptions(screen.getByLabelText(/max monthly budget/i), "1500");
     await user.selectOptions(screen.getByLabelText(/housing type/i), "Studio");
     expect(screen.getByText(/no homes match these filters/i)).toBeInTheDocument();

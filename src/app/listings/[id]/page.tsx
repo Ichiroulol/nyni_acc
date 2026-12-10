@@ -20,7 +20,7 @@ export default async function ListingDetailPage({
     <div className="mx-auto max-w-6xl px-4 py-6 pb-28 md:px-8 md:py-8 md:pb-12">
       <Link
         href="/explore"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#4A525D] hover:text-[#14191F]"
+        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#4A525D] hover:text-[#14191F]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         <span>Back to all homes</span>
@@ -31,13 +31,13 @@ export default async function ListingDetailPage({
           <h1 className="text-2xl font-bold tracking-tight text-[#14191F] md:text-3xl">
             {listing.title}
           </h1>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-[#4A525D]">
+          <p className="mt-1 flex items-center gap-2 text-sm text-[#4A525D]">
             <MapPin className="h-4 w-4 text-[#0F5C5C]" aria-hidden="true" />
             <span>{listing.addressSummary}</span>
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#14191F]">
+        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#E5E0D8] bg-white px-3 py-2 text-xs font-semibold text-[#14191F]">
           <ShieldCheck className="h-4 w-4 text-[#0F5C5C]" aria-hidden="true" />
           <span>Zero hidden fees audited</span>
         </span>
@@ -68,39 +68,39 @@ export default async function ListingDetailPage({
             <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Minimum stay</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.minStayMonths}{" "}
                   {listing.conditions.minStayMonths === 1 ? "month" : "months"}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Notice period</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.noticePeriodDays} days
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Gender policy</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.genderPolicy}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Furnishing &amp; Parking</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.furnished ? "Furnished" : "Unfurnished"} ·{" "}
                   {listing.conditions.parkingIncluded ? "Parking included" : "No parking"}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Visitor policy</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.guestsAllowed}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[#6E7781]">Curfew</dt>
-                <dd className="mt-0.5 font-semibold text-[#14191F]">
+                <dd className="mt-1 font-semibold text-[#14191F]">
                   {listing.conditions.curfew}
                 </dd>
               </div>
@@ -126,7 +126,7 @@ export default async function ListingDetailPage({
                   className="rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] p-3"
                 >
                   <p className="text-sm font-semibold text-[#14191F]">{commute.hub}</p>
-                  <p className="mt-0.5 tabular-nums text-xs text-[#4A525D]">
+                  <p className="mt-1 tabular-nums text-xs text-[#4A525D]">
                     {commute.minutes} min · {commute.mode}
                   </p>
                 </div>

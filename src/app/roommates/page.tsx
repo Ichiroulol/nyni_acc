@@ -5,17 +5,18 @@ import { SlidersHorizontal } from "lucide-react";
 import { ROOMMATES } from "@/data/roommates";
 import { calculateCompatibility, formatAed } from "@/lib/domain";
 import { useAppState } from "@/context/app-state";
+import { DUBAI_AREAS } from "@/lib/types";
 import { LifestyleProfileModal, RoommateCard } from "@/components/roommate-card";
 
 export default function RoommatesPage() {
   const { userProfile, setUserProfile } = useAppState();
-  const [emirateFilter, setEmirateFilter] = useState<string>("All");
+  const [areaFilter, setAreaFilter] = useState<string>("All");
   const [sleepFilter, setSleepFilter] = useState<string>("All");
   const [modalOpen, setModalOpen] = useState(false);
 
   const scoredRoommates = useMemo(() => {
     return ROOMMATES.filter((rm) => {
-      if (emirateFilter !== "All" && rm.preferredEmirate !== emirateFilter) return false;
+      if (areaFilter !== "All" && rm.preferredArea !== areaFilter) return false;
       if (sleepFilter !== "All" && rm.sleepSchedule !== sleepFilter) return false;
       return true;
     })
@@ -24,22 +25,22 @@ export default function RoommatesPage() {
         compatibility: calculateCompatibility(userProfile, profile),
       }))
       .sort((a, b) => b.compatibility.score - a.compatibility.score);
-  }, [userProfile, emirateFilter, sleepFilter]);
+  }, [userProfile, areaFilter, sleepFilter]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
-      <div className="flex flex-col gap-4 rounded-[14px] border border-[#E5E0D8] bg-white p-5 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 rounded-[14px] border border-[#D6D1C7] bg-white p-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#14191F] md:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] md:text-3xl">
             Compatible Roommates
           </h1>
-          <p className="mt-1 text-sm text-[#4A525D]">
+          <p className="mt-1 text-sm text-[#374151]">
             Matching for{" "}
-            <strong className="font-semibold text-[#14191F]">
-              {userProfile.preferredEmirate}
+            <strong className="font-semibold text-[#111827]">
+              {userProfile.preferredArea}
             </strong>{" "}
             · {userProfile.sleepSchedule} · {userProfile.noiseLevel} · Up to{" "}
-            <span className="tabular-nums font-mono font-semibold text-[#14191F]">
+            <span className="tabular-nums font-mono font-semibold text-[#111827]">
               {formatAed(userProfile.budgetMaxAed)}
             </span>
           </p>
@@ -48,7 +49,7 @@ export default function RoommatesPage() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="btn-tactile inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0F5C5C] px-4 text-sm font-semibold text-white hover:bg-[#0B4747]"
+          className="btn-tactile inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0B5D5D] px-4 text-sm font-semibold text-white hover:bg-[#084949]"
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>Edit my match profile</span>
@@ -57,22 +58,24 @@ export default function RoommatesPage() {
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <select
-          aria-label="Filter roommates by emirate"
-          value={emirateFilter}
-          onChange={(e) => setEmirateFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#E5E0D8] bg-white px-3 text-sm font-medium text-[#14191F]"
+          aria-label="Filter roommates by Dubai area"
+          value={areaFilter}
+          onChange={(e) => setAreaFilter(e.target.value)}
+          className="h-10 rounded-lg border border-[#BDB7AC] bg-white px-3 text-sm font-medium text-[#111827]"
         >
-          <option value="All">All Emirates</option>
-          <option value="Dubai">Dubai</option>
-          <option value="Abu Dhabi">Abu Dhabi</option>
-          <option value="Sharjah">Sharjah</option>
+          <option value="All">All Dubai Areas</option>
+          {DUBAI_AREAS.map((area) => (
+            <option key={area} value={area}>
+              {area}
+            </option>
+          ))}
         </select>
 
         <select
           aria-label="Filter roommates by sleep schedule"
           value={sleepFilter}
           onChange={(e) => setSleepFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#E5E0D8] bg-white px-3 text-sm font-medium text-[#14191F]"
+          className="h-10 rounded-lg border border-[#BDB7AC] bg-white px-3 text-sm font-medium text-[#111827]"
         >
           <option value="All">Any sleep schedule</option>
           <option value="Early Bird">Early Bird</option>

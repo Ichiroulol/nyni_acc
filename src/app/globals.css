@@ -5,16 +5,16 @@
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  --color-canvas: #FAF8F5;
+  --color-canvas: #F7F6F2;
   --color-surface: #FFFFFF;
-  --color-surface-soft: #F2EEE8;
-  --color-hairline: #E5E0D8;
-  --color-ink: #14191F;
-  --color-ink-secondary: #4A525D;
-  --color-ink-muted: #6E7781;
-  --color-teal: #0F5C5C;
-  --color-teal-active: #0B4747;
-  --color-terracotta: #C86D4B;
+  --color-surface-soft: #EFECE6;
+  --color-hairline: #D6D1C7;
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-ink-muted: #525C68;
+  --color-teal: #0B5D5D;
+  --color-teal-active: #084949;
+  --color-terracotta: #B85635;
   --color-metro-red: #E21B22;
   --color-metro-green: #009A44;
   --color-tram-orange: #F58220;
@@ -23,9 +23,9 @@
 
 @layer base {
   html {
-    background-color: #FAF8F5;
-    color: #14191F;
-    -webkit-tap-highlight-color: rgba(15, 92, 92, 0.12);
+    background-color: #F7F6F2;
+    color: #111827;
+    -webkit-tap-highlight-color: rgba(11, 93, 93, 0.14);
   }
 
   @media (pointer: fine) {
@@ -35,8 +35,8 @@
   }
 
   body {
-    background-color: #FAF8F5;
-    color: #14191F;
+    background-color: #F7F6F2;
+    color: #111827;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }

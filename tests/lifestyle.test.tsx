@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-describe("Everyday UAE Living hub", () => {
+describe("Everyday Dubai Living hub", () => {
   it("filters transit routes, affordable food spots, and toggles/copies student discounts", async () => {
     const user = userEvent.setup();
     render(
@@ -23,9 +23,9 @@ describe("Everyday UAE Living hub", () => {
     expect(
       screen.getByRole("heading", { name: /JLT \/ Dubai Marina/i })
     ).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText(/from area/i), "Al Reem Island");
+    await user.selectOptions(screen.getByLabelText(/from area/i), "Business Bay");
     expect(
-      screen.getByRole("heading", { name: /NYU Abu Dhabi \/ Saadiyat/i })
+      screen.getByRole("heading", { name: /DIFC \/ Downtown Dubai/i })
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: /Al Nahda 1/i })
@@ -40,7 +40,7 @@ describe("Everyday UAE Living hub", () => {
 
     // Switch to Student Discounts tab
     await user.click(screen.getByRole("tab", { name: /student discounts/i }));
-    const copyBtn = screen.getByRole("button", { name: /copy code viva15sakan/i });
+    const copyBtn = screen.getByRole("button", { name: /copy code viva15prop/i });
     await user.click(copyBtn);
     expect(screen.getByText(/copied/i)).toBeInTheDocument();
 

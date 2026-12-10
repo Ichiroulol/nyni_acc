@@ -36,7 +36,7 @@ describe("Shell and AppStateProvider", () => {
     const skipLink = screen.getByRole("link", { name: /skip to main content/i });
     expect(skipLink).toHaveAttribute("href", "#main-content");
 
-    expect(screen.getAllByText("Sakan").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("PropSearch").length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /explore/i })[0]).toHaveAttribute("href", "/explore");
     expect(screen.getAllByRole("link", { name: /roommates/i })[0]).toHaveAttribute("href", "/roommates");
     expect(screen.getAllByRole("link", { name: /messages/i })[0]).toHaveAttribute("href", "/messages");

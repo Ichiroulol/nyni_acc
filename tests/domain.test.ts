@@ -14,7 +14,7 @@ import type { Listing, RoommateProfile, TransitRoute } from "@/lib/types";
 const inclusiveListing: Listing = {
   id: "test-inclusive",
   title: "Academic City Private Room",
-  emirate: "Dubai",
+  area: "Dubai Academic City",
   neighborhood: "Dubai Academic City",
   addressSummary: "Academic City, Dubai",
   coordinates: { x: 64, y: 42 },
@@ -73,7 +73,7 @@ const itemizedListing: Listing = {
   ...inclusiveListing,
   id: "test-itemized",
   title: "DIFC Gate Avenue 1BR",
-  emirate: "Dubai",
+  area: "DIFC",
   neighborhood: "DIFC",
   housingType: "1BR Apartment",
   monthlyRentAed: 6000,
@@ -120,7 +120,7 @@ const candidate: RoommateProfile = {
   smoking: false,
   petsOk: false,
   budgetMaxAed: 3000,
-  preferredEmirate: "Dubai",
+  preferredArea: "JLT",
   interests: ["Running", "Reading", "Coffee"],
 };
 
@@ -180,7 +180,7 @@ describe("Domain engines", () => {
         smoking: true,
         petsOk: true,
         budgetMaxAed: 1200,
-        preferredEmirate: "Abu Dhabi",
+        preferredArea: "Business Bay",
         interests: ["Gaming"],
       },
       candidate
@@ -199,7 +199,7 @@ describe("Domain engines", () => {
         id: "r1",
         fromArea: "JLT",
         toHub: "Knowledge Park",
-        emirate: "Dubai",
+        area: "JLT",
         durationMinutes: 22,
         nolFareAed: 5,
         studentFareAed: 2.5,
@@ -209,6 +209,6 @@ describe("Domain engines", () => {
     ];
     expect(findTransitRoutes(routes, "jlt", "knowledge")).toHaveLength(1);
     expect(findTransitRoutes(routes, "All", "All")).toHaveLength(1);
-    expect(findTransitRoutes(routes, "Abu Dhabi", "All")).toHaveLength(0);
+    expect(findTransitRoutes(routes, "Business Bay", "All")).toHaveLength(0);
   });
 });

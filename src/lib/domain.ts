@@ -110,7 +110,7 @@ export function filterListings(listings: Listing[], filters: ListingFilters): Li
   const query = (filters.query ?? "").trim().toLowerCase();
 
   const filtered = listings.filter((item) => {
-    if (filters.emirate && filters.emirate !== "All" && item.emirate !== filters.emirate) {
+    if (filters.area && filters.area !== "All" && item.area !== filters.area) {
       return false;
     }
     if (
@@ -145,7 +145,7 @@ export function filterListings(listings: Listing[], filters: ListingFilters): Li
       }
     }
     if (query) {
-      const haystack = `${item.title} ${item.neighborhood} ${item.emirate} ${item.transit.nearestStation} ${item.housingType}`.toLowerCase();
+      const haystack = `${item.title} ${item.neighborhood} ${item.area} ${item.transit.nearestStation} ${item.housingType}`.toLowerCase();
       if (!haystack.includes(query)) return false;
     }
     return true;
@@ -226,9 +226,9 @@ export function calculateCompatibility(
     score += 4;
   }
 
-  if (user.preferredEmirate && user.preferredEmirate === candidate.preferredEmirate) {
+  if (user.preferredArea && user.preferredArea === candidate.preferredArea) {
     score += 6;
-    reasons.push(`Looking in ${candidate.preferredEmirate}`);
+    reasons.push(`Looking in ${candidate.preferredArea}`);
   }
 
   if (typeof user.budgetMaxAed === "number") {

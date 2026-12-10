@@ -58,7 +58,7 @@ describe("Listing detail components", () => {
     // Fill valid guest info -> payment gateway fails gracefully
     await user.type(screen.getByLabelText(/full name/i), "Amina Tariq");
     await user.type(screen.getByLabelText(/email address/i), "amina@student.ac.ae");
-    await user.type(screen.getByLabelText(/uae phone/i), "+971 50 123 4567");
+    await user.type(screen.getByLabelText(/dubai phone/i), "+971 50 123 4567");
     await user.click(screen.getByRole("button", { name: /confirm & pay/i }));
 
     const alert = await screen.findByRole("alert");

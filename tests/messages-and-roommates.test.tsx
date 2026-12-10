@@ -53,7 +53,7 @@ describe("Roommates hub and real-time Instagram DM messages", () => {
     await user.click(screen.getByRole("button", { name: /edit my match profile/i }));
     expect(screen.getByRole("dialog", { name: /edit match profile/i })).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText(/^Preferred Emirate$/i), "Abu Dhabi");
+    await user.selectOptions(screen.getByLabelText(/^Preferred Dubai Area$/i), "Business Bay");
     await user.selectOptions(screen.getByLabelText(/^Sleep Schedule$/i), "Early Bird");
     await user.click(screen.getByRole("button", { name: /save preferences/i }));
 
@@ -95,7 +95,7 @@ describe("Roommates hub and real-time Instagram DM messages", () => {
 
     // Share a verified listing inside chat
     await user.click(screen.getByRole("button", { name: /share listing/i }));
-    await user.click(screen.getByRole("button", { name: /share waterfront studio on al reem island/i }));
-    expect((await screen.findAllByText("Waterfront Studio on Al Reem Island")).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: /share canal-view studio in business bay/i }));
+    expect((await screen.findAllByText("Canal-View Studio in Business Bay")).length).toBeGreaterThan(0);
   });
 });
