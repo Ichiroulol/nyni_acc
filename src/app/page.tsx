@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, Compass, MessageCircle, Search, Users } from 
 import { LISTINGS } from "@/data/listings";
 import { ROOMMATES } from "@/data/roommates";
 import { ListingCard } from "@/components/listing-card";
+import { HeroPropScatter } from "@/components/hero-prop-scatter";
 import { useAppState } from "@/context/app-state";
 import { DUBAI_AREAS } from "@/lib/types";
 
@@ -138,22 +139,8 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-5 lg:relative">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E6E4DF] bg-[#F2F1EE] shadow-corporate-card lg:aspect-auto lg:absolute lg:inset-0">
-              <img
-                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
-                alt="Bright furnished studio apartment in Dubai"
-                width={900}
-                height={1125}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-x-4 bottom-4 rounded-xl border border-[#E6E4DF] bg-white/95 px-4 py-3 backdrop-blur-sm shadow-corporate-card">
-                <p className="text-xs font-semibold text-[#111827]">
-                  JLT Cluster D · 4 min to DMCC Metro
-                </p>
-                <p className="mt-1 tabular-nums font-mono text-xs text-[#4B5563]">
-                  AED 5,200/mo true cost · Chiller-free
-                </p>
-              </div>
+            <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:absolute lg:inset-0">
+              <HeroPropScatter />
             </div>
           </div>
         </div>
