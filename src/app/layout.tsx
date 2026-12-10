@@ -3,7 +3,40 @@ import type { ReactNode } from "react";
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppStateProvider } from "@/context/app-state";
-import { Shell } from "@/components/shell";
+import { Shell, type ShortlistSummaryItem } from "@/components/shell";
+import { LISTINGS } from "@/data/listings";
+import { DISCOUNT_STORES } from "@/data/lifestyle";
+import { calculateTrueCost, formatAed } from "@/lib/domain";
+
+const LISTING_INDEX: Record<string, ShortlistSummaryItem> = Object.fromEntries(
+  LISTINGS.map((item) => {
+    const plan = item.conditions.acceptedCheques.includes(4)
+      ? 4
+      : item.conditions.acceptedCheques[0];
+    const monthly = calculateTrueCost(item, plan).trueMonthlyAed;
+    return [
+      item.id,
+      {
+        id: item.id,
+        title: item.title,
+        subtitle: `${item.neighborhood} · ${formatAed(monthly)}/mo`,
+        href: `/listings/${item.id}`,
+      },
+    ];
+  })
+);
+
+const DEAL_INDEX: Record<string, ShortlistSummaryItem> = Object.fromEntries(
+  DISCOUNT_STORES.map((deal) => [
+    deal.id,
+    {
+      id: deal.id,
+      title: deal.brand,
+      subtitle: `${deal.discountLabel} (${deal.promoCode})`,
+      href: "/lifestyle?tab=deals",
+    },
+  ])
+);
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -47,7 +80,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="antialiased">
         <AppStateProvider>
-          <Shell>{children}</Shell>
+          <Shell listingIndex={LISTING_INDEX} dealIndex={DEAL_INDEX}>
+            {children}
+          </Shell>
         </AppStateProvider>
       </body>
     </html>
