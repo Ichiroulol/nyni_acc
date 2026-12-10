@@ -144,6 +144,15 @@ function ExploreContent() {
     setSortBy("recommended");
   };
 
+  const handleFocusMap = (id: string) => {
+    setActiveListingId(id);
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setMobileView("map");
+    } else if (viewMode === "grid") {
+      setViewMode("split");
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -462,6 +471,7 @@ function ExploreContent() {
                   listing={listing}
                   isSaved={savedListingIds.includes(listing.id)}
                   onToggleSave={toggleSavedListing}
+                  onFocusMap={handleFocusMap}
                   isHighlighted={activeListingId === listing.id}
                 />
               ))}

@@ -88,4 +88,37 @@ describe("Explore page", () => {
     );
     expect(screen.getAllByRole("link", { name: /open in google maps/i }).length).toBeGreaterThan(0);
   });
+
+  it("switches active listing on map, updates nearest transit, and plots walking routes to nearby stores/cafes", async () => {
+    const user = userEvent.setup();
+    render(
+      <AppStateProvider>
+        <ExplorePage />
+      </AppStateProvider>
+    );
+
+    const mapSelect = screen.getByLabelText(/select listing on map/i);
+    await user.selectOptions(mapSelect, "dubai-business-bay-studio");
+
+    expect(screen.getAllByTitle("Dubai Google Map")[0]).toHaveAttribute(
+      "src",
+      expect.stringContaining("25.1865,55.2644")
+    );
+    expect(screen.getByText(/Business Bay Metro Station/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /stores, cafes & services/i }));
+    expect(screen.getByText(/Nearby Stores, Cafes & Services/i)).toBeInTheDocument();
+    expect(screen.getByText(/Spinneys Bay Avenue Business Bay/i)).toBeInTheDocument();
+
+    const walkBtns = screen.getAllByRole("button", { name: /walk route/i });
+    await user.click(walkBtns[0]);
+    expect(screen.getAllByTitle("Dubai Google Map")[0]).toHaveAttribute(
+      "src",
+      expect.stringContaining("dirflg=w")
+    );
+    expect(screen.getByRole("link", { name: /open in google maps/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("travelmode=walking")
+    );
+  });
 });

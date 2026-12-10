@@ -8,6 +8,7 @@ import {
   findTransitRoutes,
   formatAed,
   formatDistance,
+  getNearestDubaiPlaces,
   getNearestDubaiTransit,
   isDateBlocked,
   rangeHasBlockedDate,
@@ -226,5 +227,16 @@ describe("Domain engines", () => {
     expect(nearestToJlt[0].station.name).toMatch(/DMCC Metro/i);
     expect(nearestToJlt[0].distanceMeters).toBeLessThanOrEqual(500);
     expect(nearestToJlt[0].walkMinutes).toBeGreaterThanOrEqual(1);
+  });
+
+  it("finds nearest real Dubai stores, cafes & services and filters by category", () => {
+    const nearbyAll = getNearestDubaiPlaces(25.0695, 55.1413, "All", 3);
+    expect(nearbyAll).toHaveLength(3);
+    expect(nearbyAll[0].distanceMeters).toBeLessThanOrEqual(300);
+
+    const nearbyGroceries = getNearestDubaiPlaces(25.0695, 55.1413, "Groceries", 3);
+    expect(nearbyGroceries).toHaveLength(3);
+    expect(nearbyGroceries.every((item) => item.place.category === "Groceries")).toBe(true);
+    expect(nearbyGroceries[0].place.name).toMatch(/Carrefour Market JLT/i);
   });
 });

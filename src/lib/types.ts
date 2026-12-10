@@ -230,3 +230,16 @@ export interface DubaiTransitStation {
   frequencyMinutes: number;
   nolZone: string;
 }
+
+export type NearbyPlaceCategory = "Groceries" | "Cafe & Food" | "Pharmacy" | "Services";
+
+export interface DubaiNearbyPlace {
+  id: string;
+  name: string;
+  category: NearbyPlaceCategory;
+  area: DubaiArea;
+  lat: number;
+  lng: number;
+  hours: string;
+  note: string;
+}

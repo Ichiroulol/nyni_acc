@@ -31,8 +31,8 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       {/* Hero Section: Pure white gallery canvas, left-aligned, zero pill above h1, 1 main CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <section className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#111827] sm:text-5xl lg:text-[52px] text-balance leading-[1.08]">
               Verified Dubai housing with real monthly costs
@@ -137,8 +137,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] lg:aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E6E4DF] bg-[#F2F1EE] shadow-corporate-card">
+          <div className="lg:col-span-5 lg:relative">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E6E4DF] bg-[#F2F1EE] shadow-corporate-card lg:aspect-auto lg:absolute lg:inset-0">
               <img
                 src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
                 alt="Bright furnished studio apartment in Dubai"

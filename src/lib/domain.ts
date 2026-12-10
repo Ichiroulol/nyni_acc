@@ -1,9 +1,11 @@
-import { DUBAI_TRANSIT_STATIONS } from "@/data/lifestyle";
+import { DUBAI_NEARBY_PLACES, DUBAI_TRANSIT_STATIONS } from "@/data/lifestyle";
 import type {
   ChequePlan,
+  DubaiNearbyPlace,
   DubaiTransitStation,
   Listing,
   ListingFilters,
+  NearbyPlaceCategory,
   RoommateProfile,
   TransitRoute,
   UserLifestyleProfile,
@@ -325,6 +327,38 @@ export function getNearestDubaiTransit(
       walkMinutes: Math.max(1, Math.round(distanceMeters / 75)),
     };
   })
+    .sort((a, b) => a.distanceMeters - b.distanceMeters)
+    .slice(0, limit);
+}
+
+export interface NearbyPlaceResult {
+  place: DubaiNearbyPlace;
+  distanceMeters: number;
+  distanceLabel: string;
+  walkMinutes: number;
+}
+
+export function getNearestDubaiPlaces(
+  lat: number,
+  lng: number,
+  category: NearbyPlaceCategory | "All" = "All",
+  limit = 4
+): NearbyPlaceResult[] {
+  const pool =
+    category === "All"
+      ? DUBAI_NEARBY_PLACES
+      : DUBAI_NEARBY_PLACES.filter((place) => place.category === category);
+
+  return pool
+    .map((place) => {
+      const distanceMeters = calculateDistanceMeters(lat, lng, place.lat, place.lng);
+      return {
+        place,
+        distanceMeters,
+        distanceLabel: formatDistance(distanceMeters),
+        walkMinutes: Math.max(1, Math.round(distanceMeters / 75)),
+      };
+    })
     .sort((a, b) => a.distanceMeters - b.distanceMeters)
     .slice(0, limit);
 }

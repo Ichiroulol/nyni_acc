@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Heart, ShieldCheck, Train, Video } from "lucide-react";
+import { Heart, MapPin, ShieldCheck, Train, Video } from "lucide-react";
 import type { Listing, TransitLine } from "@/lib/types";
 import { calculateTrueCost, formatAed } from "@/lib/domain";
 
@@ -17,11 +17,13 @@ export function ListingCard({
   listing,
   isSaved,
   onToggleSave,
+  onFocusMap,
   isHighlighted = false,
 }: {
   listing: Listing;
   isSaved: boolean;
   onToggleSave: (id: string) => void;
+  onFocusMap?: (id: string) => void;
   isHighlighted?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
@@ -139,9 +141,22 @@ export function ListingCard({
             </p>
           </div>
 
-          <span className="rounded-lg bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
-            {listing.conditions.genderPolicy}
-          </span>
+          <div className="flex items-center gap-2">
+            {onFocusMap && (
+              <button
+                type="button"
+                aria-label={`Show ${listing.title} on map`}
+                onClick={() => onFocusMap(listing.id)}
+                className="btn-tactile inline-flex items-center gap-1 rounded-lg border border-[#E6E4DF] bg-white px-2 py-1 text-xs font-semibold text-[#111827] hover:border-[#0B5D5D] hover:text-[#0B5D5D]"
+              >
+                <MapPin className="h-3 w-3 text-[#0B5D5D]" aria-hidden="true" />
+                <span>Map</span>
+              </button>
+            )}
+            <span className="rounded-lg bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
+              {listing.conditions.genderPolicy}
+            </span>
+          </div>
         </div>
       </div>
     </article>

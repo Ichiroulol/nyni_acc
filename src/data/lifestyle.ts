@@ -1,4 +1,4 @@
-import type { DiscountStore, DubaiTransitStation, FoodSpot, TransitRoute } from "@/lib/types";
+import type { DiscountStore, DubaiNearbyPlace, DubaiTransitStation, FoodSpot, TransitRoute } from "@/lib/types";
 
 export const TRANSIT_ROUTES: TransitRoute[] = [
   {
@@ -290,4 +290,40 @@ export const DUBAI_TRANSIT_STATIONS: DubaiTransitStation[] = [
   { id: "st-jbr-1", name: "Jumeirah Beach Residence 1 Tram", line: "Tram", lat: 25.0779, lng: 55.1333, frequencyMinutes: 6, nolZone: "Zone 2" },
   { id: "st-academic-city-bus", name: "Dubai Academic City Bus Hub (F29)", line: "Bus", lat: 25.1225, lng: 55.4148, frequencyMinutes: 12, nolZone: "Zone 3" },
   { id: "st-dso-hq", name: "DSO Headquarters Bus Stop (320/X25)", line: "Bus", lat: 25.1211, lng: 55.3779, frequencyMinutes: 10, nolZone: "Zone 3" },
+];
+
+export const DUBAI_NEARBY_PLACES: DubaiNearbyPlace[] = [
+  { id: "pl-jlt-carrefour", name: "Carrefour Market JLT Cluster D", category: "Groceries", area: "JLT", lat: 25.0699, lng: 55.1422, hours: "7:00 AM – 12:00 AM", note: "10% student basket discount" },
+  { id: "pl-jlt-alreef", name: "Al Reef Lebanese Bakery JLT", category: "Cafe & Food", area: "JLT", lat: 25.0702, lng: 55.1419, hours: "Open 24 hours", note: "Fresh manakeesh · AED 15 combo" },
+  { id: "pl-jlt-aster", name: "Aster Pharmacy JLT Cluster D", category: "Pharmacy", area: "JLT", lat: 25.0691, lng: 55.1408, hours: "8:00 AM – 11:30 PM", note: "15% off essentials with Youth Pass" },
+  { id: "pl-marina-spinneys", name: "Spinneys Dubai Marina Walk", category: "Groceries", area: "Dubai Marina", lat: 25.0781, lng: 55.1362, hours: "7:00 AM – 11:30 PM", note: "Fresh staples & student meal deals" },
+  { id: "pl-marina-opfalafel", name: "Operation:Falafel Marina / JBR", category: "Cafe & Food", area: "Dubai Marina", lat: 25.0764, lng: 55.1328, hours: "7:00 AM – 2:00 AM", note: "Platter + lemonade AED 26" },
+  { id: "pl-marina-life", name: "Life Pharmacy Dubai Marina", category: "Pharmacy", area: "Dubai Marina", lat: 25.0775, lng: 55.1355, hours: "Open 24 hours", note: "24/7 health & essentials" },
+  { id: "pl-barsha-carrefour", name: "Carrefour Market Barsha Heights", category: "Groceries", area: "Barsha Heights", lat: 25.0978, lng: 55.1749, hours: "7:00 AM – 12:00 AM", note: "PROPSEARCH10 accepted" },
+  { id: "pl-barsha-tims", name: "Tim Hortons Barsha Heights", category: "Cafe & Food", area: "Barsha Heights", lat: 25.0989, lng: 55.1736, hours: "6:00 AM – 1:00 AM", note: "Study Wi-Fi & coffee" },
+  { id: "pl-barsha-aster", name: "Aster Pharmacy Barsha Heights", category: "Pharmacy", area: "Barsha Heights", lat: 25.0981, lng: 55.1731, hours: "8:00 AM – 12:00 AM", note: "ASTER15EDU discount" },
+  { id: "pl-barsha-gym", name: "GymNation Al Barsha", category: "Services", area: "Barsha Heights", lat: 25.1021, lng: 55.1825, hours: "Open 24 hours", note: "AED 149/mo student rate" },
+  { id: "pl-kp-nightjar", name: "Nightjar Coffee Roasters KP", category: "Cafe & Food", area: "Knowledge Park", lat: 25.1035, lng: 55.1631, hours: "7:30 AM – 9:00 PM", note: "20% off weekday study coffee" },
+  { id: "pl-kp-zoom", name: "Zoom Mini Mart Knowledge Park", category: "Groceries", area: "Knowledge Park", lat: 25.1024, lng: 55.1629, hours: "6:30 AM – 11:00 PM", note: "Quick groceries & Nol top-up" },
+  { id: "pl-kp-life", name: "Life Pharmacy Media City", category: "Pharmacy", area: "Knowledge Park", lat: 25.1018, lng: 55.1642, hours: "8:00 AM – 11:00 PM", note: "Walk-in pharmacy" },
+  { id: "pl-bb-spinneys", name: "Spinneys Bay Avenue Business Bay", category: "Groceries", area: "Business Bay", lat: 25.1882, lng: 55.2636, hours: "7:00 AM – 11:30 PM", note: "DXBSTUDY10 10% off staples" },
+  { id: "pl-bb-zahrat", name: "Zahrat Lebnan Business Bay", category: "Cafe & Food", area: "Business Bay", lat: 25.1874, lng: 55.2651, hours: "8:00 AM – 2:30 AM", note: "Shish tawook + soup AED 24" },
+  { id: "pl-bb-life", name: "Life Pharmacy Bay Avenue", category: "Pharmacy", area: "Business Bay", lat: 25.1886, lng: 55.2641, hours: "Open 24 hours", note: "24/7 pharmacy & clinic" },
+  { id: "pl-bb-washmen", name: "Washmen Locker Business Bay", category: "Services", area: "Business Bay", lat: 25.1859, lng: 55.2639, hours: "Open 24 hours", note: "25% off Wash & Fold bags" },
+  { id: "pl-difc-almaya", name: "Al Maya Supermarket DIFC", category: "Groceries", area: "DIFC", lat: 25.2122, lng: 55.2809, hours: "Open 24 hours", note: "24/7 fresh produce & pantry" },
+  { id: "pl-difc-costa", name: "Costa Coffee Gate Avenue DIFC", category: "Cafe & Food", area: "DIFC", lat: 25.2112, lng: 55.2819, hours: "6:30 AM – 10:30 PM", note: "Quiet work seating" },
+  { id: "pl-difc-binsina", name: "BinSina Pharmacy Gate Avenue", category: "Pharmacy", area: "DIFC", lat: 25.2119, lng: 55.2821, hours: "8:00 AM – 11:00 PM", note: "Skincare & wellness" },
+  { id: "pl-diac-mart", name: "Academic City Campus Mart", category: "Groceries", area: "Dubai Academic City", lat: 25.1219, lng: 55.4134, hours: "7:00 AM – 11:30 PM", note: "Student essentials & snacks" },
+  { id: "pl-diac-calicut", name: "Calicut Paragon Express DIAC", category: "Cafe & Food", area: "Dubai Academic City", lat: 25.1221, lng: 55.4119, hours: "7:00 AM – 11:30 PM", note: "Veg thali + chai AED 19" },
+  { id: "pl-diac-aster", name: "Aster Clinic & Pharmacy DIAC", category: "Pharmacy", area: "Dubai Academic City", lat: 25.1206, lng: 55.4139, hours: "8:00 AM – 10:30 PM", note: "Student medical & pharmacy" },
+  { id: "pl-nahda-lulu", name: "LuLu Express Al Nahda 1", category: "Groceries", area: "Al Nahda 1", lat: 25.2875, lng: 55.3672, hours: "7:30 AM – 12:00 AM", note: "12% off starter kits" },
+  { id: "pl-nahda-aster", name: "Aster Pharmacy Al Nahda 1", category: "Pharmacy", area: "Al Nahda 1", lat: 25.2862, lng: 55.3684, hours: "8:00 AM – 12:00 AM", note: "15% off with Youth Pass" },
+  { id: "pl-nahda-laundry", name: "Al Nahda Student Print & Laundry", category: "Services", area: "Al Nahda 1", lat: 25.2865, lng: 55.3669, hours: "8:00 AM – 11:00 PM", note: "Same-day wash & thesis print" },
+  { id: "pl-dg-viva", name: "VIVA Supermarket Discovery Gardens", category: "Groceries", area: "Discovery Gardens", lat: 25.0424, lng: 55.1375, hours: "7:00 AM – 12:00 AM", note: "AED 15 off orders over AED 90" },
+  { id: "pl-dg-aster", name: "Aster Pharmacy Zen Cluster", category: "Pharmacy", area: "Discovery Gardens", lat: 25.0415, lng: 55.1388, hours: "8:00 AM – 11:30 PM", note: "Neighborhood pharmacy" },
+  { id: "pl-dg-chai", name: "Discovery Gardens Chai & Bakery", category: "Cafe & Food", area: "Discovery Gardens", lat: 25.0428, lng: 55.1391, hours: "6:00 AM – 1:00 AM", note: "Karak, parathas & shawarma" },
+  { id: "pl-dso-carrefour", name: "Carrefour Silicon Central DSO", category: "Groceries", area: "Dubai Silicon Oasis", lat: 25.1249, lng: 55.3832, hours: "8:00 AM – 12:00 AM", note: "Full hypermarket + Nol desk" },
+  { id: "pl-dso-aroos", name: "Aroos Damascus DSO", category: "Cafe & Food", area: "Dubai Silicon Oasis", lat: 25.1262, lng: 55.3814, hours: "10:00 AM – 1:30 AM", note: "Student grill box AED 21" },
+  { id: "pl-dso-life", name: "Life Pharmacy Silicon Gates", category: "Pharmacy", area: "Dubai Silicon Oasis", lat: 25.1252, lng: 55.3819, hours: "Open 24 hours", note: "24/7 pharmacy" },
+  { id: "pl-dso-gym", name: "GymNation Silicon Oasis", category: "Services", area: "Dubai Silicon Oasis", lat: 25.1241, lng: 55.3840, hours: "Open 24 hours", note: "AED 149/mo student rate" },
 ];
