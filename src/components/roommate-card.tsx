@@ -28,7 +28,7 @@ export function RoommateCard({
   reasons: string[];
 }) {
   return (
-    <article className="card-hover-lift flex flex-col justify-between rounded-[14px] border border-[#E5E0D8] bg-white p-5">
+    <article className="card-hover-lift flex flex-col justify-between rounded-2xl border border-[#E6E4DF] bg-white p-6 shadow-corporate-card">
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -39,35 +39,35 @@ export function RoommateCard({
               {profile.avatarInitials}
             </div>
             <div className="min-w-0">
-              <h2 className="truncate text-base font-bold text-[#14191F]">
+              <h2 className="truncate text-base font-bold text-[#111827]">
                 {profile.name}, {profile.age}
               </h2>
-              <p className="truncate text-xs text-[#4A525D]">
+              <p className="truncate text-xs text-[#4B5563]">
                 {profile.role} · {profile.institutionOrCompany}
               </p>
             </div>
           </div>
 
-          <span className="tabular-nums shrink-0 rounded-full bg-[#E6F2F2] px-3 py-1 font-mono text-xs font-bold text-[#0B5D5D]">
+          <span className="tabular-nums shrink-0 rounded-full bg-[#ECF5F5] px-3 py-1 font-mono text-xs font-semibold text-[#0B5D5D]">
             {score}% match
           </span>
         </div>
 
-        <p className="mt-3 text-sm leading-6 text-[#374151]">{profile.bio}</p>
+        <p className="mt-3 text-sm leading-6 text-[#4B5563]">{profile.bio}</p>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          <span className="rounded-md bg-[#FAF8F5] border border-[#E5E0D8] px-2 py-1 text-xs font-medium text-[#14191F]">
+          <span className="rounded-md bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
             {profile.sleepSchedule}
           </span>
-          <span className="rounded-md bg-[#FAF8F5] border border-[#E5E0D8] px-2 py-1 text-xs font-medium text-[#14191F]">
+          <span className="rounded-md bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 text-xs font-medium text-[#111827]">
             {profile.noiseLevel}
           </span>
-          <span className="tabular-nums rounded-md bg-[#FAF8F5] border border-[#E5E0D8] px-2 py-1 font-mono text-xs font-medium text-[#14191F]">
+          <span className="tabular-nums rounded-md bg-[#F7F7F5] border border-[#E6E4DF] px-2 py-1 font-mono text-xs font-medium text-[#111827]">
             Max {formatAed(profile.budgetMaxAed)}
           </span>
         </div>
 
-        <ul className="mt-4 space-y-1 border-t border-[#E5E0D8] pt-3">
+        <ul className="mt-4 space-y-1 border-t border-[#E6E4DF] pt-3">
           {reasons.map((reason) => (
             <li key={reason} className="flex items-center gap-2 text-xs text-[#0B5D5D]">
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -77,9 +77,9 @@ export function RoommateCard({
         </ul>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#E5E0D8] pt-4">
-        <div className="min-w-0 text-xs text-[#6E7781]">
-          <p className="truncate font-medium text-[#14191F]">{profile.neighborhood}</p>
+      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#E6E4DF] pt-4">
+        <div className="min-w-0 text-xs text-[#6B7280]">
+          <p className="truncate font-medium text-[#111827]">{profile.neighborhood}</p>
           <p>Move-in: {profile.moveInWindow}</p>
         </div>
 
@@ -129,10 +129,10 @@ export function LifestyleProfileModal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="motion-scrim fixed inset-0 bg-[#14191F]/45"
+        className="motion-scrim fixed inset-0 bg-[#111827]/45"
       />
       <div className="motion-sheet-up relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-w-lg md:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#D6D1C7] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E6E4DF] px-5 py-4">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
             <h2 className="text-base font-bold text-[#111827]">Edit match profile</h2>
@@ -141,7 +141,7 @@ export function LifestyleProfileModal({
             type="button"
             aria-label="Close match profile"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#374151]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#4B5563]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -166,7 +166,7 @@ export function LifestyleProfileModal({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, preferredArea: e.target.value as DubaiArea }))
                 }
-                className="mt-1 h-11 w-full rounded-lg border border-[#BDB7AC] bg-[#F7F6F2] px-3 text-base md:text-sm"
+                className="mt-1 h-11 w-full rounded-lg border border-[#D1CEC7] bg-[#F7F7F5] px-3 text-base md:text-sm"
               >
                 {DUBAI_AREAS.map((area) => (
                   <option key={area} value={area}>
@@ -177,7 +177,7 @@ export function LifestyleProfileModal({
             </div>
 
             <div>
-              <label htmlFor="rm-sleep" className="block text-xs font-semibold text-[#14191F]">
+              <label htmlFor="rm-sleep" className="block text-xs font-semibold text-[#111827]">
                 Sleep Schedule
               </label>
               <select
@@ -189,7 +189,7 @@ export function LifestyleProfileModal({
                     sleepSchedule: e.target.value as UserLifestyleProfile["sleepSchedule"],
                   }))
                 }
-                className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base md:text-sm"
+                className="mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] px-3 text-base md:text-sm"
               >
                 <option value="Early Bird">Early Bird</option>
                 <option value="Balanced">Balanced</option>
@@ -198,7 +198,7 @@ export function LifestyleProfileModal({
             </div>
 
             <div>
-              <label htmlFor="rm-noise" className="block text-xs font-semibold text-[#14191F]">
+              <label htmlFor="rm-noise" className="block text-xs font-semibold text-[#111827]">
                 Home Atmosphere
               </label>
               <select
@@ -210,7 +210,7 @@ export function LifestyleProfileModal({
                     noiseLevel: e.target.value as UserLifestyleProfile["noiseLevel"],
                   }))
                 }
-                className="mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 text-base md:text-sm"
+                className="mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] px-3 text-base md:text-sm"
               >
                 <option value="Quiet">Quiet</option>
                 <option value="Moderate">Moderate</option>
@@ -219,7 +219,7 @@ export function LifestyleProfileModal({
             </div>
 
             <div>
-              <label htmlFor="rm-budget" className="block text-xs font-semibold text-[#14191F]">
+              <label htmlFor="rm-budget" className="block text-xs font-semibold text-[#111827]">
                 Max Monthly Budget (AED)
               </label>
               <input
@@ -232,13 +232,13 @@ export function LifestyleProfileModal({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, budgetMaxAed: Number(e.target.value) || 2500 }))
                 }
-                className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#E5E0D8] bg-[#FAF8F5] px-3 font-mono text-base md:text-sm"
+                className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] px-3 font-mono text-base md:text-sm"
               />
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[#14191F]">Shared Interests</p>
+            <p className="text-xs font-semibold text-[#111827]">Shared Interests</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {ALL_INTERESTS.map((tag) => {
                 const selected = draft.interests.includes(tag);
@@ -249,8 +249,8 @@ export function LifestyleProfileModal({
                     onClick={() => toggleInterest(tag)}
                     className={`btn-tactile rounded-full border px-3 py-2 text-xs font-medium ${
                       selected
-                        ? "border-[#0F5C5C] bg-[#0F5C5C] text-white"
-                        : "border-[#E5E0D8] bg-[#FAF8F5] text-[#14191F]"
+                        ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
+                        : "border-[#E6E4DF] bg-[#F7F7F5] text-[#111827]"
                     }`}
                   >
                     {tag}
@@ -262,7 +262,7 @@ export function LifestyleProfileModal({
 
           <button
             type="submit"
-            className="btn-tactile h-12 w-full rounded-lg bg-[#0F5C5C] px-4 text-sm font-semibold text-white hover:bg-[#0B4747]"
+            className="btn-tactile h-12 w-full rounded-lg bg-[#0B5D5D] px-4 text-sm font-semibold text-white hover:bg-[#0B4747]"
           >
             Save preferences
           </button>

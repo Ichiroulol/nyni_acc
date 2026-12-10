@@ -32,7 +32,7 @@ function getBookingStatusLabel(status: BookingRecord["status"]): string {
 
 function getBookingStatusStyle(status: BookingRecord["status"]): string {
   if (status === "cancelled") {
-    return "border-[#D6D1C7] bg-[#EFECE6] text-[#525C68]";
+    return "border-[#E6E4DF] bg-[#F2F1EE] text-[#6B7280]";
   }
   if (status === "payment_failed") {
     return "border-[#B85635]/30 bg-[#B85635]/10 text-[#B85635]";
@@ -190,30 +190,39 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111827]">
+    <div className="min-h-screen bg-[#F7F7F5] text-[#111827]">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="mb-8 flex flex-col gap-2 border-b border-[#D6D1C7] pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5D5D]">
-            PropSearch Dubai · Account
-          </p>
-          <h1 className="font-serif text-3xl text-[#111827] sm:text-4xl">
+        <header className="mb-8 flex flex-col gap-2 border-b border-[#E6E4DF] pb-6">
+          <div className="flex items-center gap-3">
+            <img
+              src="/brand/propsearch-logo.png"
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-xl border border-[#E6E4DF] bg-white object-cover"
+            />
+            <p className="text-xs font-semibold text-[#0B5D5D]">
+              PropSearch Dubai · Account
+            </p>
+          </div>
+          <h1 className="text-3xl font-semibold tracking-[-0.02em] text-[#111827] sm:text-4xl">
             {user ? `Welcome, ${user.name}` : "Sign in to PropSearch"}
           </h1>
-          <p className="text-sm text-[#525C68]">
+          <p className="text-sm text-[#6B7280]">
             Manage your Dubai student verification, saved properties, and booking inquiries.
           </p>
         </header>
 
         {loading ? (
-          <div className="rounded-xl border border-[#D6D1C7] bg-[#FFFFFF] p-6">
-            <p className="text-sm text-[#525C68]">Checking session...</p>
+          <div className="rounded-xl border border-[#E6E4DF] bg-[#FFFFFF] p-6">
+            <p className="text-sm text-[#6B7280]">Checking session...</p>
           </div>
         ) : !user ? (
-          <div className="mx-auto max-w-lg rounded-xl border border-[#D6D1C7] bg-[#FFFFFF] p-6 shadow-flat-card">
+          <div className="mx-auto max-w-lg rounded-xl border border-[#E6E4DF] bg-[#FFFFFF] p-6 shadow-flat-card">
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="mb-6 grid grid-cols-2 gap-2 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-1"
+              className="mb-6 grid grid-cols-2 gap-2 rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] p-1"
             >
               <button
                 type="button"
@@ -226,7 +235,7 @@ export default function AccountPage() {
                 className={`h-11 rounded-md text-sm font-semibold transition-colors ${
                   mode === "login"
                     ? "bg-[#FFFFFF] text-[#111827] shadow-sm"
-                    : "text-[#525C68] hover:text-[#111827]"
+                    : "text-[#6B7280] hover:text-[#111827]"
                 }`}
               >
                 Sign In
@@ -242,7 +251,7 @@ export default function AccountPage() {
                 className={`h-11 rounded-md text-sm font-semibold transition-colors ${
                   mode === "register"
                     ? "bg-[#FFFFFF] text-[#111827] shadow-sm"
-                    : "text-[#525C68] hover:text-[#111827]"
+                    : "text-[#6B7280] hover:text-[#111827]"
                 }`}
               >
                 Create Account
@@ -275,7 +284,7 @@ export default function AccountPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Amina Al Mansoori"
-                      className="h-11 rounded-lg border border-[#BDB7AC] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#525C68] focus:border-[#0B5D5D] focus:outline-none"
+                      className="h-11 rounded-lg border border-[#D1CEC7] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B5D5D] focus:outline-none"
                     />
                   </div>
 
@@ -290,7 +299,7 @@ export default function AccountPage() {
                         className={`flex h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${
                           role === "student"
                             ? "border-[#0B5D5D] bg-[#0B5D5D]/10 text-[#0B5D5D]"
-                            : "border-[#BDB7AC] bg-[#FFFFFF] text-[#374151] hover:bg-[#F7F6F2]"
+                            : "border-[#D1CEC7] bg-[#FFFFFF] text-[#4B5563] hover:bg-[#F7F7F5]"
                         }`}
                       >
                         <UserCheck className="h-4 w-4" />
@@ -302,7 +311,7 @@ export default function AccountPage() {
                         className={`flex h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${
                           role === "host"
                             ? "border-[#0B5D5D] bg-[#0B5D5D]/10 text-[#0B5D5D]"
-                            : "border-[#BDB7AC] bg-[#FFFFFF] text-[#374151] hover:bg-[#F7F6F2]"
+                            : "border-[#D1CEC7] bg-[#FFFFFF] text-[#4B5563] hover:bg-[#F7F7F5]"
                         }`}
                       >
                         <Building2 className="h-4 w-4" />
@@ -327,10 +336,10 @@ export default function AccountPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@hw.ac.ae"
-                  className="h-11 rounded-lg border border-[#BDB7AC] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#525C68] focus:border-[#0B5D5D] focus:outline-none"
+                  className="h-11 rounded-lg border border-[#D1CEC7] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B5D5D] focus:outline-none"
                 />
                 {mode === "register" ? (
-                  <p className="text-xs text-[#525C68]">
+                  <p className="text-xs text-[#6B7280]">
                     UAE university emails ending in <span className="font-mono">.ac.ae</span> or{" "}
                     <span className="font-mono">.edu</span> receive automatic Verified Student status.
                   </p>
@@ -352,7 +361,7 @@ export default function AccountPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="h-11 rounded-lg border border-[#BDB7AC] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#525C68] focus:border-[#0B5D5D] focus:outline-none"
+                  className="h-11 rounded-lg border border-[#D1CEC7] bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B5D5D] focus:outline-none"
                 />
               </div>
 
@@ -371,15 +380,15 @@ export default function AccountPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <section className="flex flex-col gap-4 rounded-xl border border-[#D6D1C7] bg-[#FFFFFF] p-6 shadow-flat-card lg:col-span-1">
+            <section className="flex flex-col gap-4 rounded-xl border border-[#E6E4DF] bg-[#FFFFFF] p-6 shadow-flat-card lg:col-span-1">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-semibold text-[#111827]">
                     {user.name}
                   </h2>
-                  <p className="text-sm text-[#525C68]">{user.email}</p>
+                  <p className="text-sm text-[#6B7280]">{user.email}</p>
                 </div>
-                <span className="rounded-md border border-[#D6D1C7] bg-[#F7F6F2] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#374151]">
+                <span className="rounded-md border border-[#E6E4DF] bg-[#F7F7F5] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
                   {user.role}
                 </span>
               </div>
@@ -390,23 +399,23 @@ export default function AccountPage() {
                   <span>Verified Student (.ac.ae / .edu)</span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] px-3 py-2 text-xs text-[#525C68]">
+                <div className="flex items-center gap-2 rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] px-3 py-2 text-xs text-[#6B7280]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Standard PropSearch Account</span>
                 </div>
               )}
 
-              <div className="mt-2 flex flex-col gap-2 border-t border-[#D6D1C7] pt-4">
+              <div className="mt-2 flex flex-col gap-2 border-t border-[#E6E4DF] pt-4">
                 <Link
                   href="/explore"
-                  className="flex h-11 items-center justify-between rounded-lg border border-[#D6D1C7] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#F7F6F2]"
+                  className="flex h-11 items-center justify-between rounded-lg border border-[#E6E4DF] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#F7F7F5]"
                 >
                   <span>Explore Dubai Listings</span>
                   <ArrowRight className="h-4 w-4 text-[#0B5D5D]" />
                 </Link>
                 <Link
                   href="/host"
-                  className="flex h-11 items-center justify-between rounded-lg border border-[#D6D1C7] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#F7F6F2]"
+                  className="flex h-11 items-center justify-between rounded-lg border border-[#E6E4DF] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#F7F7F5]"
                 >
                   <span>Host Dashboard</span>
                   <ArrowRight className="h-4 w-4 text-[#0B5D5D]" />
@@ -415,7 +424,7 @@ export default function AccountPage() {
                   type="button"
                   onClick={handleLogout}
                   disabled={submitting}
-                  className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg border border-[#D6D1C7] bg-[#EFECE6] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#D6D1C7]/60 disabled:opacity-60"
+                  className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg border border-[#E6E4DF] bg-[#F2F1EE] px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#E6E4DF]/60 disabled:opacity-60"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Sign Out</span>
@@ -423,17 +432,17 @@ export default function AccountPage() {
               </div>
             </section>
 
-            <section className="flex flex-col gap-4 rounded-xl border border-[#D6D1C7] bg-[#FFFFFF] p-6 shadow-flat-card lg:col-span-2">
-              <div className="flex items-center justify-between gap-4 border-b border-[#D6D1C7] pb-4">
+            <section className="flex flex-col gap-4 rounded-xl border border-[#E6E4DF] bg-[#FFFFFF] p-6 shadow-flat-card lg:col-span-2">
+              <div className="flex items-center justify-between gap-4 border-b border-[#E6E4DF] pb-4">
                 <div>
                   <h2 className="text-lg font-semibold text-[#111827]">
                     My Booking Inquiries
                   </h2>
-                  <p className="text-sm text-[#525C68]">
+                  <p className="text-sm text-[#6B7280]">
                     Inquiries saved against your Dubai PropSearch account.
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#525C68]">
+                <span className="font-mono text-xs font-semibold text-[#6B7280]">
                   {bookings.length} total
                 </span>
               </div>
@@ -448,15 +457,15 @@ export default function AccountPage() {
               ) : null}
 
               {bookingsLoading ? (
-                <p className="py-6 text-sm text-[#525C68]">
+                <p className="py-6 text-sm text-[#6B7280]">
                   Loading your booking inquiries...
                 </p>
               ) : bookings.length === 0 ? (
-                <div className="flex flex-col items-start gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-6">
+                <div className="flex flex-col items-start gap-3 rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] p-6">
                   <p className="text-sm font-medium text-[#111827]">
                     No booking inquiries yet.
                   </p>
-                  <p className="text-sm text-[#525C68]">
+                  <p className="text-sm text-[#6B7280]">
                     Browse verified Dubai studios and rooms to submit a booking inquiry.
                   </p>
                   <Link
@@ -477,7 +486,7 @@ export default function AccountPage() {
                     return (
                       <div
                         key={booking.id}
-                        className="flex flex-col gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-4 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] p-4 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex flex-col gap-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -495,7 +504,7 @@ export default function AccountPage() {
                               {getBookingStatusLabel(booking.status)}
                             </span>
                           </div>
-                          <div className="flex flex-wrap items-center gap-3 text-xs text-[#525C68]">
+                          <div className="flex flex-wrap items-center gap-3 text-xs text-[#6B7280]">
                             <span className="inline-flex items-center gap-1">
                               <Calendar className="h-3 w-3" />
                               {booking.checkIn} to {booking.checkOut}
@@ -517,7 +526,7 @@ export default function AccountPage() {
                             type="button"
                             onClick={() => handleCancelBooking(booking.id)}
                             disabled={cancellingId === booking.id}
-                            className="h-11 shrink-0 rounded-lg border border-[#D6D1C7] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#B85635] transition-colors hover:bg-[#B85635]/10 disabled:opacity-60"
+                            className="h-11 shrink-0 rounded-lg border border-[#E6E4DF] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#B85635] transition-colors hover:bg-[#B85635]/10 disabled:opacity-60"
                           >
                             {cancellingId === booking.id
                               ? "Cancelling..."

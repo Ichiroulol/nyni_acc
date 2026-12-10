@@ -57,8 +57,8 @@ export function UaeMapPanel({
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[14px] border border-[#D6D1C7] bg-white">
-      <div className="flex items-center justify-between gap-2 border-b border-[#D6D1C7] bg-white px-4 py-3">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E4DF] bg-white">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E6E4DF] bg-white px-4 py-3">
         <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#111827]">
           <MapPin className="h-4 w-4 shrink-0 text-[#0B5D5D]" aria-hidden="true" />
           <span className="truncate">
@@ -72,7 +72,7 @@ export function UaeMapPanel({
               <button
                 type="button"
                 onClick={() => setRouteState(null)}
-                className="rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] px-2 py-1 text-xs font-medium text-[#111827] transition-colors hover:border-[#0B5D5D]"
+                className="rounded-lg border border-[#E6E4DF] bg-[#F7F7F5] px-2 py-1 text-xs font-medium text-[#111827] transition-colors hover:border-[#0B5D5D]"
               >
                 Pin view
               </button>
@@ -87,7 +87,7 @@ export function UaeMapPanel({
               </a>
             </>
           ) : (
-            <span className="tabular-nums font-mono text-xs text-[#525C68]">
+            <span className="tabular-nums font-mono text-xs text-[#6B7280]">
               {singleListingMode ? active?.area ?? "Dubai" : `${listings.length} pins`}
             </span>
           )}
@@ -97,7 +97,7 @@ export function UaeMapPanel({
       {!singleListingMode && listings.length > 0 && (
         <div
           aria-label="Dubai listing locations"
-          className="flex gap-2 overflow-x-auto border-b border-[#D6D1C7] bg-[#F7F6F2] px-4 py-2"
+          className="flex gap-2 overflow-x-auto border-b border-[#E6E4DF] bg-[#F7F7F5] px-4 py-2"
         >
           {listings.map((item) => {
             const plan = item.conditions.acceptedCheques.includes(4)
@@ -115,7 +115,7 @@ export function UaeMapPanel({
                 className={`btn-tactile shrink-0 rounded-full border px-3 py-1 font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
                   isActive
                     ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                    : "border-[#D6D1C7] bg-white text-[#111827] hover:border-[#0B5D5D]"
+                    : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#0B5D5D]"
                 }`}
               >
                 {formatAed(monthly)} · {item.area}
@@ -125,7 +125,7 @@ export function UaeMapPanel({
         </div>
       )}
 
-      <div className="relative min-h-[240px] flex-1 bg-[#EFECE6]">
+      <div className="relative min-h-[240px] flex-1 bg-[#F2F1EE]">
         <iframe
           title="Dubai Google Map"
           src={mapSrc}
@@ -135,12 +135,12 @@ export function UaeMapPanel({
         />
       </div>
 
-      <div className="border-t border-[#D6D1C7] bg-white p-4">
+      <div className="border-t border-[#E6E4DF] bg-white p-4">
         {!singleListingMode && active && (
-          <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#D6D1C7] pb-3">
+          <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#E6E4DF] pb-3">
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-[#111827]">{active.title}</p>
-              <p className="truncate text-xs text-[#374151]">{active.neighborhood}, Dubai</p>
+              <p className="truncate text-xs text-[#4B5563]">{active.neighborhood}, Dubai</p>
             </div>
             <Link
               href={`/listings/${active.id}`}
@@ -152,12 +152,12 @@ export function UaeMapPanel({
         )}
 
         <div className="flex items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#374151]">
+          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
             <Train className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
             <span>Nearest Dubai Public Transport</span>
           </h3>
           {active && (
-            <span className="truncate text-xs text-[#525C68]">{active.area}</span>
+            <span className="truncate text-xs text-[#6B7280]">{active.area}</span>
           )}
         </div>
 
@@ -169,8 +169,8 @@ export function UaeMapPanel({
                 key={station.id}
                 className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 ${
                   isSelected
-                    ? "border-[#0B5D5D] bg-[#F7F6F2]"
-                    : "border-[#D6D1C7] bg-[#F7F6F2]"
+                    ? "border-[#0B5D5D] bg-[#F7F7F5]"
+                    : "border-[#E6E4DF] bg-[#F7F7F5]"
                 }`}
               >
                 <div className="min-w-0 flex-1">
@@ -186,7 +186,7 @@ export function UaeMapPanel({
                       {station.name}
                     </p>
                   </div>
-                  <p className="mt-1 tabular-nums text-[11px] text-[#525C68]">
+                  <p className="mt-1 tabular-nums text-[11px] text-[#6B7280]">
                     {distanceLabel} · {walkMinutes} min walk · Every {station.frequencyMinutes} min ·{" "}
                     {station.nolZone}
                   </p>
@@ -199,7 +199,7 @@ export function UaeMapPanel({
                   className={`btn-tactile inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
                     isSelected
                       ? "border-[#0B5D5D] bg-[#0B5D5D] text-white"
-                      : "border-[#D6D1C7] bg-white text-[#111827] hover:border-[#0B5D5D]"
+                      : "border-[#E6E4DF] bg-white text-[#111827] hover:border-[#0B5D5D]"
                   }`}
                 >
                   <Navigation className="h-3 w-3" aria-hidden="true" />

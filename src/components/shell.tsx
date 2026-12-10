@@ -6,7 +6,6 @@ import { useEffect, type ReactNode } from "react";
 import {
   Bookmark,
   Compass,
-  Home,
   MessageCircle,
   PlusSquare,
   Search,
@@ -70,7 +69,7 @@ export function Shell({
   }, [isShortlistOpen, setShortlistOpen]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F7F6F2] text-[#111827]">
+    <div className="min-h-dvh flex flex-col bg-white text-[#111827]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0B5D5D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
@@ -78,25 +77,34 @@ export function Shell({
         Skip to main content
       </a>
 
-      {/* Top Navigation: 72px on desktop/tablet, 56px on phone (hidden inside active mobile DM thread) */}
+      {/* Top Navigation: 80px on desktop/tablet, 64px on phone (hidden inside active mobile DM thread) */}
       <header
         className={`${
           hideMobileChrome ? "hidden md:block" : "block"
-        } sticky top-0 z-40 border-b border-[#D6D1C7] bg-[#F7F6F2]/95 backdrop-blur-sm`}
+        } sticky top-0 z-40 border-b border-[#EBEBEB] bg-white/95 backdrop-blur-md`}
       >
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-[72px] md:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-20 md:px-8">
           <div className="flex items-center gap-8">
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-bold tracking-tight text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D] rounded"
+              className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5D5D]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B5D5D] text-white">
-                <Home className="h-4 w-4" aria-hidden="true" />
+              <img
+                src="/brand/propsearch-logo.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-xl border border-[#E6E4DF] bg-white object-cover"
+              />
+              <span
+                translate="no"
+                className="text-lg font-semibold tracking-[-0.02em] text-[#111827]"
+              >
+                PropSearch
               </span>
-              <span translate="no">PropSearch</span>
             </Link>
 
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2">
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
               {NAV_ITEMS.map((item) => {
                 const active = pathname.startsWith(item.href);
                 const isMessages = item.href === "/messages";
@@ -104,10 +112,10 @@ export function Shell({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`btn-tactile relative inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
+                    className={`btn-tactile relative inline-flex h-20 items-center gap-2 px-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D] ${
                       active
-                        ? "bg-[#EFECE6] text-[#111827] font-semibold"
-                        : "text-[#374151] hover:bg-[#EFECE6] hover:text-[#111827]"
+                        ? "font-semibold text-[#111827]"
+                        : "font-medium text-[#4B5563] hover:text-[#111827]"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -115,6 +123,12 @@ export function Shell({
                       <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0B5D5D] px-2 font-mono text-[11px] font-semibold text-white">
                         {unreadMessagesCount}
                       </span>
+                    )}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#0B5D5D]"
+                      />
                     )}
                   </Link>
                 );
@@ -125,7 +139,7 @@ export function Shell({
           <div className="flex items-center gap-2">
             <Link
               href="/host"
-              className="btn-tactile hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-[#4B5563] hover:bg-[#F7F7F5] hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <PlusSquare className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>List home</span>
@@ -134,7 +148,7 @@ export function Shell({
             <Link
               href="/account"
               aria-label="Account"
-              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E6E4DF] bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <User className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span className="hidden sm:inline">
@@ -146,11 +160,11 @@ export function Shell({
               type="button"
               aria-label="Saved shortlist"
               onClick={() => setShortlistOpen(true)}
-              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6D1C7] bg-white px-3 sm:px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#0B5D5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E6E4DF] bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:border-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D5D]"
             >
               <Bookmark className="h-4 w-4 text-[#0B5D5D]" aria-hidden="true" />
               <span>Saved</span>
-              <span className="tabular-nums rounded-full bg-[#EFECE6] px-2 py-1 font-mono text-xs font-semibold text-[#111827]">
+              <span className="tabular-nums rounded-full bg-[#F2F1EE] px-2 py-1 font-mono text-xs font-semibold text-[#111827]">
                 {savedTotal}
               </span>
             </button>
@@ -166,20 +180,29 @@ export function Shell({
       </main>
 
       {!isMessagesRoute && (
-        <footer className="hidden md:block border-t border-[#D6D1C7] bg-white">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-8 py-12 md:grid-cols-3">
-            <div>
-              <p className="text-base font-bold text-[#111827]" translate="no">
-                PropSearch Dubai
-              </p>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-[#374151]">
+        <footer className="hidden md:block border-t border-[#EBEBEB] bg-[#F7F7F5]">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-8 py-12 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/brand/propsearch-logo.png"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 rounded-lg border border-[#E6E4DF] bg-white object-cover"
+                />
+                <p className="text-base font-semibold tracking-[-0.02em] text-[#111827]" translate="no">
+                  PropSearch Dubai
+                </p>
+              </div>
+              <p className="mt-3 max-w-sm text-sm leading-6 text-[#4B5563]">
                 Verified housing, true AED monthly cost breakdowns, roommate matching, and everyday
                 Dubai student resources.
               </p>
             </div>
             <div>
               <p className="text-sm font-semibold text-[#111827]">Explore</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#374151]">
+              <ul className="mt-3 space-y-2 text-sm text-[#4B5563]">
                 <li>
                   <Link href="/explore" className="hover:text-[#111827]">
                     Verified accommodations
@@ -195,11 +218,16 @@ export function Shell({
                     Real-time messages
                   </Link>
                 </li>
+                <li>
+                  <Link href="/host" className="hover:text-[#111827]">
+                    List a Dubai property
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
               <p className="text-sm font-semibold text-[#111827]">Dubai Living</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#374151]">
+              <ul className="mt-3 space-y-2 text-sm text-[#4B5563]">
                 <li>
                   <Link href="/lifestyle?tab=transit" className="hover:text-[#111827]">
                     Metro, Tram &amp; Bus routes
@@ -218,8 +246,8 @@ export function Shell({
               </ul>
             </div>
           </div>
-          <div className="border-t border-[#D6D1C7] px-8 py-4 text-xs text-[#525C68] max-w-7xl mx-auto flex justify-between">
-            <span>Prototype build — curated Dubai sample listings</span>
+          <div className="border-t border-[#EBEBEB] px-8 py-4 text-xs text-[#6B7280] max-w-7xl mx-auto flex justify-between">
+            <span>PropSearch Dubai · Verified sample &amp; host listings</span>
             <span>JLT · Marina · Business Bay · DIFC · DSO</span>
           </div>
         </footer>
@@ -229,7 +257,7 @@ export function Shell({
       {!hideBottomBar && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#D6D1C7] bg-white/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]"
+          className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#EBEBEB] bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-4 px-2 py-1">
             {NAV_ITEMS.map((item) => {
@@ -241,9 +269,15 @@ export function Shell({
                   key={item.href}
                   href={item.href}
                   className={`btn-tactile relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-[#0B5D5D] ${
-                    active ? "text-[#0B5D5D] font-semibold" : "text-[#374151]"
+                    active ? "text-[#0B5D5D] font-semibold" : "text-[#4B5563]"
                   }`}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 h-[2px] w-8 rounded-full bg-[#0B5D5D]"
+                    />
+                  )}
                   <span className="relative">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                     {isMessages && unreadMessagesCount > 0 && (
@@ -276,11 +310,11 @@ export function Shell({
             onClick={() => setShortlistOpen(false)}
             className="motion-scrim fixed inset-0 bg-[#111827]/40"
           />
-          <div className="motion-sheet-up md:motion-drawer-right relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white shadow-flat-card md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-[#D6D1C7]">
-            <div className="flex items-center justify-between border-b border-[#D6D1C7] px-5 py-4">
+          <div className="motion-sheet-up md:motion-drawer-right relative z-10 flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-white shadow-corporate-hover md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-[#EBEBEB]">
+            <div className="flex items-center justify-between border-b border-[#EBEBEB] px-6 py-4">
               <div>
                 <h2 className="text-base font-semibold text-[#111827]">Saved Shortlist</h2>
-                <p className="text-xs text-[#525C68]">
+                <p className="text-xs text-[#6B7280]">
                   {savedTotal} {savedTotal === 1 ? "item" : "items"} saved on this device
                 </p>
               </div>
@@ -288,19 +322,19 @@ export function Shell({
                 type="button"
                 aria-label="Close shortlist"
                 onClick={() => setShortlistOpen(false)}
-                className="btn-tactile flex h-11 w-11 items-center justify-center rounded-lg text-[#374151] hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
+                className="btn-tactile flex h-11 w-11 items-center justify-center rounded-full text-[#4B5563] hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-[#0B5D5D]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-6 space-y-6">
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#525C68]">
-                  Saved Homes ({savedListingIds.length})
+                <h3 className="text-xs font-semibold text-[#6B7280]">
+                  Saved homes ({savedListingIds.length})
                 </h3>
                 {savedListingIds.length === 0 ? (
-                  <p className="mt-2 text-sm text-[#374151]">
+                  <p className="mt-2 text-sm text-[#4B5563]">
                     No saved homes yet.{" "}
                     <Link
                       href="/explore"
@@ -317,7 +351,7 @@ export function Shell({
                       return (
                         <li
                           key={id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-3"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3"
                         >
                           <div className="min-w-0 flex-1">
                             <Link
@@ -328,14 +362,14 @@ export function Shell({
                               {info?.title ?? id}
                             </Link>
                             {info?.subtitle && (
-                              <p className="truncate text-xs text-[#374151]">{info.subtitle}</p>
+                              <p className="truncate text-xs text-[#4B5563]">{info.subtitle}</p>
                             )}
                           </div>
                           <button
                             type="button"
                             aria-label={`Remove ${info?.title ?? id} from shortlist`}
                             onClick={() => toggleSavedListing(id)}
-                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#525C68] hover:bg-white hover:text-[#111827]"
+                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#6B7280] hover:bg-white hover:text-[#111827]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -347,11 +381,11 @@ export function Shell({
               </section>
 
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#525C68]">
-                  Saved Student Deals ({savedDealIds.length})
+                <h3 className="text-xs font-semibold text-[#6B7280]">
+                  Saved student deals ({savedDealIds.length})
                 </h3>
                 {savedDealIds.length === 0 ? (
-                  <p className="mt-2 text-sm text-[#374151]">
+                  <p className="mt-2 text-sm text-[#4B5563]">
                     No saved deals yet.{" "}
                     <Link
                       href="/lifestyle?tab=deals"
@@ -368,7 +402,7 @@ export function Shell({
                       return (
                         <li
                           key={id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#D6D1C7] bg-[#F7F6F2] p-3"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-[#E6E4DF] bg-[#F7F7F5] p-3"
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-2">
                             <Tag className="h-4 w-4 shrink-0 text-[#B85635]" aria-hidden="true" />
@@ -381,7 +415,7 @@ export function Shell({
                                 {info?.title ?? id}
                               </Link>
                               {info?.subtitle && (
-                                <p className="truncate text-xs text-[#374151]">{info.subtitle}</p>
+                                <p className="truncate text-xs text-[#4B5563]">{info.subtitle}</p>
                               )}
                             </div>
                           </div>
@@ -389,7 +423,7 @@ export function Shell({
                             type="button"
                             aria-label={`Remove ${info?.title ?? id} deal`}
                             onClick={() => toggleSavedDeal(id)}
-                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#525C68] hover:bg-white hover:text-[#111827]"
+                            className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#6B7280] hover:bg-white hover:text-[#111827]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
